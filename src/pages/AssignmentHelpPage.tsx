@@ -1,0 +1,255 @@
+import { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { ChevronDown, MessageCircle, Search, ArrowRight } from 'lucide-react';
+import { SeoHead } from '../components/SeoHead';
+import { assignmentHelpCategories } from '../data/servicesData';
+import { siteConfig, buildServiceEnquiryUrl, buildWhatsAppUrl } from '../config/siteConfig';
+
+export function AssignmentHelpPage() {
+  const [expandedIds, setExpandedIds] = useState<string[]>(['management', 'engineering']);
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredCategories = useMemo(() => {
+    const query = searchTerm.trim().toLowerCase();
+    if (!query) return assignmentHelpCategories;
+    return assignmentHelpCategories.filter(
+      (cat) =>
+        cat.name.toLowerCase().includes(query) ||
+        cat.summary.toLowerCase().includes(query) ||
+        cat.subjects.some((subj) => subj.toLowerCase().includes(query)),
+    );
+  }, [searchTerm]);
+
+  const toggleCategory = (id: string) => {
+    setExpandedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  const expandAll = () => setExpandedIds(filteredCategories.map((c) => c.id));
+  const collapseAll = () => setExpandedIds([]);
+
+  return (
+    <>
+      <SeoHead
+        title="Assignment Help by Subject – Starting at ₹50 | Record Writing 4YLL Hyderabad"
+        description="Subject-wise academic assignment help in Hyderabad across Management, Finance, Nursing, Law, Psychology, Programming, SPSS, Engineering, CS, Math, Science & Commerce. Starting from ₹50."
+        keywords="Assignment Writing Services Hyderabad, Academic Assignment Assistance, Engineering Assignments, Nursing Assignments, Management Assignments, Programming Assignments, Statistics SPSS Help"
+      />
+
+      {/* Page Header */}
+      <section className="bg-gradient-to-b from-[#0a1730] to-[#071124] border-b border-white/10 py-14 sm:py-18">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium text-amber-300">
+                Subject-Wise Academic Support · Starting at ₹50 per Assignment
+              </p>
+              <h1 className="mt-2 font-display text-3xl sm:text-5xl font-semibold text-white tracking-tight">
+                Assignment Help Across All Academic Subjects
+              </h1>
+              <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Expand any discipline below to browse supported subjects and send a direct WhatsApp
+                enquiry. Starting assignment assistance begins at{' '}
+                <span className="text-amber-300 font-semibold tabular-nums">₹50</span>; final
+                pricing depends on subject, length, format (handwritten or typed), and submission
+                date.
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-[#0d1d3a] border border-amber-400/35 px-5 py-4 shrink-0">
+              <p className="text-xs text-slate-400">Assignments Starting Price</p>
+              <p className="mt-1 font-display text-2xl font-semibold text-white tabular-nums">
+                From <span className="text-amber-300">₹50</span> / assignment
+              </p>
+              <p className="mt-1 text-xs text-slate-400">
+                Exact rate shared upon reviewing requirements
+              </p>
+            </div>
+          </div>
+
+          {/* Search and Expand/Collapse Controls */}
+          <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="relative flex-1 max-w-md">
+              <Search
+                className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Filter by category or subject (e.g., Python, SPSS, Law)..."
+                aria-label="Filter assignment categories"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0d1d3a] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:border-amber-400"
+              />
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={expandAll}
+                className="px-3.5 py-2 rounded-lg bg-[#0d1d3a] border border-white/15 text-xs font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
+              >
+                Expand All
+              </button>
+              <button
+                type="button"
+                onClick={collapseAll}
+                className="px-3.5 py-2 rounded-lg bg-[#0d1d3a] border border-white/15 text-xs font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
+              >
+                Collapse All
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Expandable 13 Categories Accordion */}
+      <section className="py-14 sm:py-16 bg-[#071124]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5">
+          {filteredCategories.length === 0 ? (
+            <div className="rounded-2xl bg-[#0d1d3a] border border-white/10 p-10 text-center">
+              <p className="text-base font-medium text-white">
+                No subject categories matched &ldquo;{searchTerm}&rdquo;.
+              </p>
+              <p className="mt-2 text-sm text-slate-400">
+                We still support custom academic subjects—message us on WhatsApp directly with your
+                syllabus or assignment sheet.
+              </p>
+              <a
+                href={buildWhatsAppUrl(
+                  `Hello ${siteConfig.businessName}, I need assignment help for: ${searchTerm}`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f6c445] text-[#071124] text-sm font-semibold hover:bg-amber-300 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>Enquire About This Subject</span>
+              </a>
+            </div>
+          ) : (
+            filteredCategories.map((category, index) => {
+              const isOpen = expandedIds.includes(category.id) || searchTerm.trim().length > 0;
+              const panelId = `category-panel-${category.id}`;
+
+              return (
+                <div
+                  key={category.id}
+                  className="rounded-2xl bg-[#0d1d3a] border border-white/10 overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleCategory(category.id)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="w-full px-5 sm:px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-white/[0.03] transition-colors"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-slate-400">
+                        <span className="font-semibold text-amber-300 tabular-nums">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{category.subjects.length} key subject areas</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="tabular-nums">Starting from ₹50</span>
+                      </div>
+                      <h2 className="mt-1 font-display text-xl sm:text-2xl font-semibold text-white">
+                        {category.name}
+                      </h2>
+                      <p className="mt-1 text-xs sm:text-sm text-slate-300">{category.summary}</p>
+                    </div>
+                    <ChevronDown
+                      className={`w-5 h-5 text-amber-300 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <div
+                      id={panelId}
+                      className="px-5 sm:px-6 pb-6 pt-4 border-t border-white/10 bg-[#08152c]"
+                    >
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {category.subjects.map((subject) => (
+                          <li
+                            key={subject}
+                            className="flex items-center justify-between gap-3 rounded-xl bg-[#0d1d3a] border border-white/10 px-4 py-3"
+                          >
+                            <span className="text-sm text-slate-200">{subject}</span>
+                            <a
+                              href={buildServiceEnquiryUrl(subject, `${category.name} Assignment Help`)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-xs font-semibold text-amber-300 hover:text-amber-200 whitespace-nowrap shrink-0"
+                            >
+                              Enquire
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p className="text-xs text-slate-400">
+                          Starting price: ₹50 per assignment. Final pricing depends on word count,
+                          diagrams, format, and deadline.
+                        </p>
+                        <a
+                          href={buildServiceEnquiryUrl(
+                            `${category.name} Assignment`,
+                            'Assignment Help',
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#f6c445] text-[#071124] text-xs font-semibold hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Enquire for {category.name}</span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* Helpful Distinction Footer Note */}
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+          <div className="rounded-2xl bg-[#0a1730] border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div>
+              <h2 className="font-display text-xl font-semibold text-white">
+                Need Online Typed Assignments or Practical Records Instead?
+              </h2>
+              <p className="mt-1.5 text-sm text-slate-300">
+                Explore our separate Online Assignment Assistance page for digital Word/PDF
+                submissions, or our Services page for practical lab records.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                to="/online-assignments"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-xs font-semibold hover:bg-white/15 transition-colors"
+              >
+                <span>Online Assignments</span>
+                <ArrowRight className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-xs font-semibold hover:bg-white/15 transition-colors"
+              >
+                <span>Practical Records</span>
+                <ArrowRight className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
