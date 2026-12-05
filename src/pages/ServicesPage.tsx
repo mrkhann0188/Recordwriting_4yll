@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, Search, ArrowRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { RealRecordsShowcase } from '../components/RealRecordsShowcase';
 import { mainServiceGroups } from '../data/servicesData';
 import { buildServiceEnquiryUrl } from '../config/siteConfig';
 
@@ -172,6 +173,13 @@ export function ServicesPage() {
                     </p>
                   </div>
                 </div>
+
+                {/* Real Record Photos + Readymade Intermediate Records inside Record Writing section */}
+                {group.id === 'record-writing' && (
+                  <div className="mt-6">
+                    <RealRecordsShowcase compact />
+                  </div>
+                )}
 
                 {/* Cards Grid */}
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">

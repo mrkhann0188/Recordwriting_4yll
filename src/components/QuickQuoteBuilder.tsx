@@ -4,6 +4,7 @@ import { siteConfig, buildWhatsAppUrl } from '../config/siteConfig';
 
 const serviceChoices = [
   'Practical Record Writing (From ₹400)',
+  'Readymade Intermediate Record (MPC / BiPC)',
   'Handwritten Assignment (From ₹50)',
   'Online Assignment Assistance (From ₹50)',
   'Academic Diagrams & Drawings',
@@ -29,22 +30,24 @@ export function QuickQuoteBuilder() {
   const [selectedLevel, setSelectedLevel] = useState(levelChoices[0]);
   const [subject, setSubject] = useState('');
   const [quantity, setQuantity] = useState('1');
+  const [numberOfPages, setNumberOfPages] = useState('100');
   const [deadline, setDeadline] = useState('');
   const [notes, setNotes] = useState('');
   const [copied, setCopied] = useState(false);
 
   const liveMessage = useMemo(() => {
     const lines = [
-      `Hello ${siteConfig.businessName}, I would like price details for an enquiry.`,
+      `Hello ${siteConfig.businessName}, I would like a fixed quote for an enquiry.`,
       `Service: ${selectedService}`,
       `Course / Level: ${selectedLevel}`,
       subject.trim() ? `Subject: ${subject.trim()}` : null,
-      quantity.trim() ? `Quantity (Records / Assignments): ${quantity.trim()}` : null,
+      quantity.trim() ? `No. of Records / Assignments: ${quantity.trim()}` : null,
+      numberOfPages.trim() ? `Approx. No. of Pages: ${numberOfPages.trim()}` : null,
       deadline.trim() ? `Required Date: ${deadline.trim()}` : null,
       notes.trim() ? `Details: ${notes.trim()}` : null,
     ].filter(Boolean);
     return lines.join('\n');
-  }, [selectedService, selectedLevel, subject, quantity, deadline, notes]);
+  }, [selectedService, selectedLevel, subject, quantity, numberOfPages, deadline, notes]);
 
   const waUrl = buildWhatsAppUrl(liveMessage);
 
@@ -136,8 +139,8 @@ export function QuickQuoteBuilder() {
               </div>
             </div>
 
-            {/* Subject, Quantity, Deadline inputs */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {/* Subject, Quantity, No. of Pages, Deadline inputs */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
                 <label htmlFor="qq-subject" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Subject
@@ -147,14 +150,14 @@ export function QuickQuoteBuilder() {
                   type="text"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  placeholder="e.g., Physics, Anatomy"
+                  placeholder="e.g., Physics, Botany"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-[#0d1d3a] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-amber-400"
                 />
               </div>
 
               <div>
                 <label htmlFor="qq-qty" className="block text-xs font-medium text-slate-300 mb-1.5">
-                  No. of Records / Files
+                  No. of Records
                 </label>
                 <input
                   id="qq-qty"
@@ -164,6 +167,22 @@ export function QuickQuoteBuilder() {
                   value={quantity}
                   onChange={(e) => setQuantity(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-[#0d1d3a] border border-white/15 text-sm text-white focus:border-amber-400 tabular-nums"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="qq-pages" className="block text-xs font-medium text-slate-300 mb-1.5">
+                  No. of Pages
+                </label>
+                <input
+                  id="qq-pages"
+                  type="number"
+                  min={1}
+                  max={1000}
+                  value={numberOfPages}
+                  onChange={(e) => setNumberOfPages(e.target.value)}
+                  placeholder="e.g., 100"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0d1d3a] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 tabular-nums"
                 />
               </div>
 

@@ -11,6 +11,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://recordwriting4yll.vercel.app/courses</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://recordwriting4yll.vercel.app/assignment-help</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -29,6 +34,51 @@
     <loc>https://recordwriting4yll.vercel.app/gallery</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://recordwriting4yll.vercel.app/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://recordwriting4yll.vercel.app/blog/intermediate-mpc-record-writing-hyderabad</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://recordwriting4yll.vercel.app/blog/bipc-practical-records-and-diagrams</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://recordwriting4yll.vercel.app/blog/engineering-lab-record-assistance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://recordwriting4yll.vercel.app/blog/pharmacy-record-writing-services</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://recordwriting4yll.vercel.app/blog/mbbs-practical-record-assistance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://recordwriting4yll.vercel.app/blog/handwritten-assignments-college-students</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://recordwriting4yll.vercel.app/blog/how-to-prepare-practical-records</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://recordwriting4yll.vercel.app/blog/academic-documentation-support</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://recordwriting4yll.vercel.app/about</loc>

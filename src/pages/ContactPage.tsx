@@ -20,8 +20,10 @@ interface EnquiryFormState {
   course: string;
   collegeName: string;
   serviceRequired: string;
+  contextualDetail: string;
   subject: string;
   quantity: string;
+  numberOfPages: string;
   submissionDate: string;
   additionalRequirements: string;
 }
@@ -32,8 +34,10 @@ const initialFormState: EnquiryFormState = {
   course: '',
   collegeName: '',
   serviceRequired: 'Record Writing Services (Starting at ₹400)',
+  contextualDetail: 'Custom Written from My Manual / Readings',
   subject: '',
   quantity: '1',
+  numberOfPages: '',
   submissionDate: '',
   additionalRequirements: '',
 };
@@ -54,6 +58,7 @@ const courseOptions = [
 
 const serviceOptions = [
   'Record Writing Services (Starting at ₹400)',
+  'Readymade Intermediate Record Books (MPC / BiPC)',
   'Handwritten Assignments (Starting at ₹50)',
   'Online Assignment Assistance (Starting at ₹50)',
   'Assignment Help (Subject-Wise)',
@@ -64,6 +69,41 @@ const serviceOptions = [
   'Thesis & Dissertation Support (Quotation)',
 ];
 
+function getContextualFieldConfig(service: string): {
+  label: string;
+  options: string[];
+} | null {
+  if (service.includes('Record')) {
+    return {
+      label: 'Record Format Preference',
+      options: [
+        'Custom Written from My Manual / Readings',
+        'Readymade Intermediate Record (MPC / BiPC)',
+        'Observation Book + Practical Record',
+      ],
+    };
+  }
+  if (service.includes('Thesis')) {
+    return {
+      label: 'Citation / Referencing Style',
+      options: ['APA (7th)', 'Vancouver', 'IEEE', 'Harvard', 'MLA', 'University Custom Format'],
+    };
+  }
+  if (service.includes('Online Assignment')) {
+    return {
+      label: 'Preferred Digital Deliverable',
+      options: ['Word (.docx) + PDF', 'PDF Only', 'Programming / Code + Report', 'PPT / Presentation'],
+    };
+  }
+  if (service.includes('Handwritten')) {
+    return {
+      label: 'Paper Format Preference',
+      options: ['A4 Ruled Sheets', 'A4 Unruled Sheets', 'College Assignment Booklet'],
+    };
+  }
+  return null;
+}
+
 export function ContactPage() {
   const [form, setForm] = useState<EnquiryFormState>(initialFormState);
   const [errors, setErrors] = useState<Partial<Record<keyof EnquiryFormState, string>>>({});
@@ -71,16 +111,18 @@ export function ContactPage() {
   const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
+  const contextualConfig = getContextualFieldConfig(form.serviceRequired);
+
   const validate = (): boolean => {
     const nextErrors: Partial<Record<keyof EnquiryFormState, string>> = {};
 
     if (!form.studentName.trim()) {
-      nextErrors.studentName = 'Please enter your name.';
+      nextErrors.studentName = 'Please enter your full name.';
     }
 
     const digitsOnly = form.phoneNumber.replace(/\D/g, '');
     if (digitsOnly.length < 10) {
-      nextErrors.phoneNumber = 'Please enter a valid 10-digit phone or WhatsApp number.';
+      nextErrors.phoneNumber = 'Please enter a valid 10-digit mobile or WhatsApp number.';
     }
 
     if (!form.course.trim()) {
@@ -100,6 +142,11 @@ export function ContactPage() {
       nextErrors.quantity = 'Please enter at least 1 record or assignment.';
     }
 
+    const pages = Number(form.numberOfPages);
+    if (!form.numberOfPages.trim() || Number.isNaN(pages) || pages < 1) {
+      nextErrors.numberOfPages = 'Please enter the approximate number of pages.';
+    }
+
     if (!form.submissionDate.trim()) {
       nextErrors.submissionDate = 'Please choose your required submission date.';
     }
@@ -116,19 +163,23 @@ export function ContactPage() {
       `Hello ${siteConfig.businessName},`,
       'I would like to submit a new academic enquiry:',
       '',
-      `*Student Name:* ${form.studentName.trim()}`,
-      `*Phone Number:* ${form.phoneNumber.trim()}`,
+      `*Full Name:* ${form.studentName.trim()}`,
+      `*Mobile Number:* ${form.phoneNumber.trim()}`,
       `*Course:* ${form.course.trim()}`,
       form.collegeName.trim() ? `*College Name:* ${form.collegeName.trim()}` : null,
       `*Service Required:* ${form.serviceRequired.trim()}`,
+      contextualConfig && form.contextualDetail.trim()
+        ? `*${contextualConfig.label}:* ${form.contextualDetail.trim()}`
+        : null,
       `*Subject:* ${form.subject.trim()}`,
-      `*Number of Records / Assignments:* ${form.quantity.trim()}`,
-      `*Required Submission Date:* ${form.submissionDate.trim()}`,
+      `*Quantity:* ${form.quantity.trim()}`,
+      `*Number of Pages:* ${form.numberOfPages.trim()}`,
+      `*Submission Date:* ${form.submissionDate.trim()}`,
       form.additionalRequirements.trim()
         ? `*Additional Requirements:* ${form.additionalRequirements.trim()}`
         : null,
       '',
-      'Please share the pricing details and next steps.',
+      'Please confirm pricing, availability, and delivery details.',
     ].filter(Boolean) as string[];
 
     const formattedMessage = lines.join('\n');
@@ -138,7 +189,7 @@ export function ContactPage() {
     setSubmittedWhatsAppUrl(waUrl);
     setCopied(false);
 
-    // Open WhatsApp via a standard external anchor navigation (avoids window.open blockers)
+    // Open WhatsApp via standard anchor navigation (avoids window.open blockers)
     const link = document.createElement('a');
     link.href = waUrl;
     link.target = '_blank';
@@ -456,7 +507,15 @@ export function ContactPage() {
                       id="serviceRequired"
                       required
                       value={form.serviceRequired}
-                      onChange={(e) => updateField('serviceRequired', e.target.value)}
+                      onChange={(e) => {
+                        const nextService = e.target.value;
+                        const nextConfig = getContextualFieldConfig(nextService);
+                        setForm((prev) => ({
+                          ...prev,
+                          serviceRequired: nextService,
+                          contextualDetail: nextConfig ? nextConfig.options[0] : '',
+                        }));
+                      }}
                       aria-invalid={Boolean(errors.serviceRequired)}
                       className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-white/15 text-sm text-white focus:border-amber-400"
                     >
@@ -467,6 +526,30 @@ export function ContactPage() {
                       ))}
                     </select>
                   </div>
+
+                  {/* Dynamic Service-Specific Field */}
+                  {contextualConfig && (
+                    <div className="sm:col-span-2">
+                      <label
+                        htmlFor="contextualDetail"
+                        className="block text-xs font-medium text-amber-200 mb-1.5"
+                      >
+                        {contextualConfig.label}
+                      </label>
+                      <select
+                        id="contextualDetail"
+                        value={form.contextualDetail}
+                        onChange={(e) => updateField('contextualDetail', e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-amber-400/35 text-sm text-white focus:border-amber-400"
+                      >
+                        {contextualConfig.options.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
 
                   {/* 6. Subject */}
                   <div>
@@ -521,13 +604,41 @@ export function ContactPage() {
                     )}
                   </div>
 
-                  {/* 8. Required Submission Date */}
+                  {/* 8. Number of Pages */}
                   <div>
+                    <label
+                      htmlFor="numberOfPages"
+                      className="block text-xs font-medium text-slate-200 mb-1.5"
+                    >
+                      8. Number of Pages <span className="text-amber-400">*</span>
+                    </label>
+                    <input
+                      id="numberOfPages"
+                      type="number"
+                      min={1}
+                      max={2000}
+                      required
+                      value={form.numberOfPages}
+                      onChange={(e) => updateField('numberOfPages', e.target.value)}
+                      placeholder="e.g., 100 pages (1 record = 24 hrs)"
+                      aria-invalid={Boolean(errors.numberOfPages)}
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 tabular-nums"
+                    />
+                    {errors.numberOfPages && (
+                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-400">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{errors.numberOfPages}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  {/* 9. Required Submission Date */}
+                  <div className="sm:col-span-2">
                     <label
                       htmlFor="submissionDate"
                       className="block text-xs font-medium text-slate-200 mb-1.5"
                     >
-                      8. Required Submission Date <span className="text-amber-400">*</span>
+                      9. Required Submission Date <span className="text-amber-400">*</span>
                     </label>
                     <input
                       id="submissionDate"
@@ -547,13 +658,14 @@ export function ContactPage() {
                   </div>
                 </div>
 
-                {/* 9. Additional Requirements */}
+                {/* 10. Additional Requirements */}
                 <div>
                   <label
                     htmlFor="additionalRequirements"
                     className="block text-xs font-medium text-slate-200 mb-1.5"
                   >
-                    9. Additional Requirements <span className="text-slate-400">(diagrams, pages, format, etc.)</span>
+                    10. Additional Requirements{' '}
+                    <span className="text-slate-400">(diagrams, readymade Inter record, college/Rapido delivery area, etc.)</span>
                   </label>
                   <textarea
                     id="additionalRequirements"
@@ -602,15 +714,16 @@ export function ContactPage() {
                     />
                     <div className="flex-1 min-w-0">
                       <h3 className="font-display text-lg font-semibold text-white">
-                        WhatsApp Enquiry Ready
+                        WhatsApp Enquiry Prepared (Not Yet Confirmed as an Order)
                       </h3>
-                      <p className="mt-1 text-xs sm:text-sm text-slate-300">
-                        If WhatsApp did not open automatically, click the button below or copy the
-                        formatted message to send to{' '}
+                      <p className="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Submitting this form prepares your enquiry message—it does not automatically
+                        confirm an order. Send the message below to{' '}
                         <span className="text-white font-semibold tabular-nums">
                           {siteConfig.whatsappRawDisplay}
-                        </span>
-                        .
+                        </span>{' '}
+                        so our team can confirm exact pricing, availability, and delivery details
+                        with you on WhatsApp.
                       </p>
 
                       <pre className="mt-4 p-4 rounded-lg bg-[#0d1d3a] border border-white/10 text-xs text-slate-200 whitespace-pre-wrap font-sans leading-relaxed">

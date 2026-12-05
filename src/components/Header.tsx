@@ -1,30 +1,82 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, MessageCircle } from 'lucide-react';
+import { Menu, X, Phone, MessageCircle, ChevronDown } from 'lucide-react';
 import { siteConfig, buildWhatsAppUrl } from '../config/siteConfig';
 
-const navLinks = [
-  { to: '/', label: 'Home', mobileLabel: 'Home' },
-  { to: '/services', label: 'Services', mobileLabel: 'Services' },
-  { to: '/assignment-help', label: 'Assignment Help', mobileLabel: 'Assignment Help' },
-  { to: '/thesis-dissertation', label: 'Thesis & Dissertation', mobileLabel: 'Thesis & Dissertation' },
+const serviceDropdownLinks = [
+  {
+    to: '/services',
+    label: 'All Services',
+    desc: 'Complete catalog of academic & record services',
+  },
+  {
+    to: '/services#record-writing',
+    label: 'Record Writing',
+    desc: 'Practical & lab records starting at ₹400',
+  },
+  {
+    to: '/assignment-help',
+    label: 'Assignment Help',
+    desc: '13+ academic subject categories from ₹50',
+  },
   {
     to: '/online-assignments',
-    label: 'Online Assistance',
-    mobileLabel: 'Online Assignment Assistance',
+    label: 'Online Assignment Assistance',
+    desc: 'Typed Word/PDF, coding & LMS files from ₹50',
   },
-  { to: '/gallery', label: 'Gallery', mobileLabel: 'Gallery' },
-  { to: '/about', label: 'About Us', mobileLabel: 'About Us' },
-  { to: '/contact', label: 'Contact Us', mobileLabel: 'Contact Us' },
+  {
+    to: '/thesis-dissertation',
+    label: 'Thesis & Dissertation',
+    desc: 'Dedicated PG, Medical & PhD division',
+  },
+];
+
+const primaryNavLinks = [
+  { to: '/courses', label: 'Courses' },
+  { to: '/gallery', label: 'Gallery' },
+  { to: '/blog', label: 'Guides' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
+  const [desktopDropdownOpen, setDesktopDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
   const location = useLocation();
 
   useEffect(() => {
     setMobileMenuOpen(false);
-  }, [location.pathname]);
+    setDesktopDropdownOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDesktopDropdownOpen(false);
+      }
+    };
+    const handleEsc = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDesktopDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, []);
+
+  const isServiceRoute = [
+    '/services',
+    '/assignment-help',
+    '/online-assignments',
+    '/thesis-dissertation',
+  ].includes(location.pathname);
 
   const enquiryUrl = buildWhatsAppUrl(
     `Hello ${siteConfig.businessName}, I would like to enquire about your record writing and academic assistance services.`,
@@ -32,8 +84,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-[#071124]/95 backdrop-blur-md border-b border-white/10">
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
-        {/* Zone 1: Brand Lockup (Logo + single-line brand name only) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+        {/* Zone 1: Single-line Brand Lockup */}
         <Link
           to="/"
           className="flex items-center gap-2.5 shrink-0 focus-visible:rounded-md"
@@ -42,23 +94,88 @@ export function Header() {
           <img
             src={siteConfig.logoPath}
             alt="Record Writing 4YLL official logo"
-            className="w-9 h-9 rounded-full object-cover ring-1 ring-amber-400/40 bg-white shrink-0"
+            className="w-9 h-9 rounded-full object-cover ring-1 ring-amber-400/50 bg-white shrink-0"
           />
           <span className="font-display text-base sm:text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0">
             {siteConfig.businessName}
           </span>
         </Link>
 
-        {/* Zone 2: Clean single-line navigation links (Desktop XL) */}
+        {/* Zone 2: Clean Single-Line Navigation with Services Dropdown (Desktop lg+) */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden xl:flex items-center gap-5 text-[13px] font-medium"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium"
         >
-          {navLinks.map((item) => (
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              `py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
+                isActive
+                  ? 'text-amber-300 border-amber-400'
+                  : 'text-slate-300 border-transparent hover:text-white hover:border-white/30'
+              }`
+            }
+          >
+            Home
+          </NavLink>
+
+          {/* Services Dropdown Menu */}
+          <div
+            ref={dropdownRef}
+            className="relative"
+            onMouseEnter={() => setDesktopDropdownOpen(true)}
+            onMouseLeave={() => setDesktopDropdownOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setDesktopDropdownOpen((prev) => !prev)}
+              aria-expanded={desktopDropdownOpen}
+              aria-haspopup="menu"
+              className={`inline-flex items-center gap-1 py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
+                isServiceRoute
+                  ? 'text-amber-300 border-amber-400'
+                  : 'text-slate-300 border-transparent hover:text-white hover:border-white/30'
+              }`}
+            >
+              <span>Services</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                  desktopDropdownOpen ? 'rotate-180 text-amber-300' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {desktopDropdownOpen && (
+              <div
+                role="menu"
+                className="absolute left-0 top-full pt-2 w-80 z-50"
+              >
+                <div className="rounded-2xl bg-[#0d1d3a] border border-white/15 shadow-2xl shadow-black/50 p-2 space-y-0.5">
+                  {serviceDropdownLinks.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      role="menuitem"
+                      onClick={() => setDesktopDropdownOpen(false)}
+                      className="block px-3.5 py-2.5 rounded-xl hover:bg-white/8 transition-colors group"
+                    >
+                      <span className="block text-sm font-semibold text-white group-hover:text-amber-300 transition-colors">
+                        {item.label}
+                      </span>
+                      <span className="block text-xs text-slate-400 mt-0.5">{item.desc}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {primaryNavLinks.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
-              end={item.to === '/'}
               className={({ isActive }) =>
                 `py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
                   isActive
@@ -72,7 +189,7 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Zone 3: Single primary action on desktop + mobile menu toggle */}
+        {/* Zone 3: Single Primary Action + Mobile Menu Toggle */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href={enquiryUrl}
@@ -87,7 +204,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/15 text-slate-200 hover:bg-white/10 hover:text-white transition-colors"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/15 text-slate-200 hover:bg-white/10 hover:text-white transition-colors"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -106,23 +223,68 @@ export function Header() {
         <nav
           id="mobile-navigation-drawer"
           aria-label="Mobile Navigation"
-          className="xl:hidden border-t border-white/10 bg-[#071124] px-4 pt-3 pb-5 shadow-2xl"
+          className="lg:hidden border-t border-white/10 bg-[#071124] px-4 pt-3 pb-6 shadow-2xl max-h-[82vh] overflow-y-auto"
         >
           <div className="flex flex-col space-y-1">
-            {navLinks.map((item) => (
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) =>
+                `px-3.5 py-3 rounded-xl text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-amber-400/15 text-amber-300'
+                    : 'text-slate-200 hover:bg-white/5 hover:text-white'
+                }`
+              }
+            >
+              Home
+            </NavLink>
+
+            {/* Expandable Services Submenu on Mobile */}
+            <div className="rounded-xl bg-white/[0.03] border border-white/10 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setMobileServicesOpen((prev) => !prev)}
+                aria-expanded={mobileServicesOpen}
+                className="w-full px-3.5 py-3 flex items-center justify-between text-sm font-semibold text-white"
+              >
+                <span>Services &amp; Divisions</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-amber-300 transition-transform duration-150 ${
+                    mobileServicesOpen ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+              {mobileServicesOpen && (
+                <div className="px-2 pb-2 space-y-1 border-t border-white/10 pt-2">
+                  {serviceDropdownLinks.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      className="block px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/5 hover:text-amber-300 transition-colors"
+                    >
+                      <span className="block font-medium">{item.label}</span>
+                      <span className="block text-[11px] text-slate-400">{item.desc}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {primaryNavLinks.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
-                end={item.to === '/'}
                 className={({ isActive }) =>
-                  `px-3.5 py-3 rounded-lg text-sm font-medium transition-colors ${
+                  `px-3.5 py-3 rounded-xl text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-amber-400/15 text-amber-300'
                       : 'text-slate-200 hover:bg-white/5 hover:text-white'
                   }`
                 }
               >
-                {item.mobileLabel}
+                {item.label === 'Guides' ? 'Blog & Academic Guides' : item.label}
               </NavLink>
             ))}
           </div>
@@ -132,14 +294,14 @@ export function Header() {
               href={enquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#f6c445] text-[#071124] text-sm font-semibold hover:bg-amber-300 transition-colors"
+              className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#f6c445] text-[#071124] text-sm font-semibold hover:bg-amber-300 transition-colors"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>Enquire on WhatsApp</span>
             </a>
             <a
               href={siteConfig.telHref}
-              className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-white/15 bg-white/5 text-white text-sm font-medium hover:bg-white/10 transition-colors tabular-nums"
+              className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/15 bg-white/5 text-white text-sm font-medium hover:bg-white/10 transition-colors tabular-nums"
             >
               <Phone className="w-4 h-4 text-amber-300" aria-hidden="true" />
               <span>Call {siteConfig.displayPhone}</span>

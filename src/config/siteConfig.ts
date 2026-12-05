@@ -62,22 +62,24 @@ export const siteConfig = {
     assignmentDetail: 'Urgent handwritten and online assignments completed within hours.',
   },
 
-  // Hyderabad areas served around Habsiguda & Tarnaka
+  // Hyderabad service areas (availability confirmed on WhatsApp)
   hyderabadAreas: [
     'Habsiguda',
     'Tarnaka',
-    'VST Colony',
-    'Uppal',
-    'Secunderabad',
-    'Nacharam',
-    'Malkajgiri',
-    'Ameerpet',
-    'Dilsukhnagar',
-    'LB Nagar',
+    'Madhapur',
+    'Hitech City',
     'Kukatpally',
+    'Ameerpet',
+    'Himayatnagar',
     'Mehdipatnam',
-    'Hitec City',
+    'Attapur',
+    'Dilsukhnagar',
+    'Secunderabad',
+    'Uppal',
     'Gachibowli',
+    'LB Nagar',
+    'Malkajgiri',
+    'Nacharam',
   ],
 
   // Referencing styles supported for documentation & thesis formatting

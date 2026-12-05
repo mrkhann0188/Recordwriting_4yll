@@ -47,8 +47,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/courses" className="text-slate-400 hover:text-amber-300 transition-colors">
+                  Courses We Support
+                </Link>
+              </li>
+              <li>
                 <Link to="/gallery" className="text-slate-400 hover:text-amber-300 transition-colors">
                   Work Gallery
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog" className="text-slate-400 hover:text-amber-300 transition-colors">
+                  Academic Guides &amp; Blog
                 </Link>
               </li>
               <li>
