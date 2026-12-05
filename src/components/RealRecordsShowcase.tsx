@@ -9,7 +9,7 @@ import {
   ChevronRight,
   BookOpenCheck,
 } from 'lucide-react';
-import { featuredRecordPhotos } from '../data/galleryData';
+import { featuredRecordPhotos, realPhotoCount } from '../data/galleryData';
 import { EditorialImage } from './EditorialImage';
 import { siteConfig, buildWhatsAppUrl, buildServiceEnquiryUrl } from '../config/siteConfig';
 
@@ -18,12 +18,12 @@ interface RealRecordsShowcaseProps {
 }
 
 /**
- * Displays authentic Record Writing 4YLL record photos (Intermediate, Engineering, Medical,
- * and hand-drawn diagrams) alongside the dedicated Readymade Intermediate Records callout.
+ * Record Writing Showcase styled on Warm Cream (#FFF6E8) background with Deep Navy (#142B52)
+ * headings, Pure White (#FFFFFF) cards, and Gold (#D5A642) starting-price highlights.
  */
 export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const photos = compact ? featuredRecordPhotos.slice(0, 6) : featuredRecordPhotos;
+  const photos = compact ? featuredRecordPhotos.slice(0, 6) : featuredRecordPhotos.slice(0, 8);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -52,37 +52,42 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
     <section
       id="real-records-showcase"
       aria-labelledby="real-records-heading"
-      className={compact ? 'mb-10' : 'py-16 sm:py-20 bg-[#071124] border-t border-white/10'}
+      className={compact ? 'mb-10' : 'py-16 sm:py-20 bg-[#FFF6E8] border-y border-[#F5EBDD]'}
     >
       <div className={compact ? '' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'}>
-        {/* Readymade Intermediate Records Highlight Banner */}
+        {/* Readymade Intermediate Records Highlight Card */}
         <div
           id="readymade-inter-records"
-          className="rounded-2xl bg-gradient-to-br from-[#0e2144] via-[#0b1b38] to-[#08142b] border border-amber-400/40 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center"
+          className="rounded-2xl bg-[#FFFFFF] border border-[#F5EBDD] shadow-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center"
         >
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-300">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#D5A642]">
               <BookOpenCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Ready to Submit · TS &amp; AP Board Syllabus</span>
+              <span>Ready to Submit · TS &amp; AP Board Syllabus · Starting at ₹400</span>
             </div>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
-              Readymade Practical Records Available for Intermediate Students
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#142B52] tracking-tight">
+              Readymade &amp; Custom Practical Records for Intermediate &amp; College Students
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Alongside custom records written from your own observation book,{' '}
-              <span className="text-white font-medium">{siteConfig.businessName}</span> also
-              provides <span className="text-amber-300 font-semibold">readymade handwritten Intermediate record books</span>{' '}
+            <p className="mt-3 text-sm sm:text-base text-[#667085] leading-relaxed">
+              Alongside custom records written from your own observation book (starting at{' '}
+              <span className="font-semibold text-[#142B52]">₹400 per record</span>, with 24-hour
+              same-day turnaround for one 100-page record),{' '}
+              <span className="text-[#142B52] font-semibold">{siteConfig.businessName}</span> also
+              provides{' '}
+              <span className="text-[#142B52] font-semibold">
+                readymade handwritten Intermediate record books
+              </span>{' '}
               for 1st Year &amp; 2nd Year MPC and BiPC students—covering Physics, Chemistry, Botany,
-              and Zoology with clean pencil diagrams and syllabus-aligned experiments.
+              and Zoology with clean pencil diagrams.
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-200">
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-[#202938]">
               <span>TS &amp; AP Inter 1st &amp; 2nd Year</span>
-              <span aria-hidden="true" className="text-amber-400/50">·</span>
+              <span aria-hidden="true" className="text-[#D5A642]">·</span>
               <span>MPC &amp; BiPC Complete Sets</span>
-              <span aria-hidden="true" className="text-amber-400/50">·</span>
-              <span>Physics, Chemistry, Botany &amp; Zoology</span>
-              <span aria-hidden="true" className="text-amber-400/50">·</span>
+              <span aria-hidden="true" className="text-[#D5A642]">·</span>
+              <span>24-Hr Same-Day 100-Page Option</span>
+              <span aria-hidden="true" className="text-[#D5A642]">·</span>
               <span>Rapido &amp; College Delivery</span>
             </div>
 
@@ -91,14 +96,14 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
                 href={readymadeWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#f6c445] text-[#071124] text-sm font-semibold hover:bg-amber-300 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#142B52] text-[#FFFFFF] text-sm font-semibold hover:bg-[#244A7C] transition-colors"
               >
-                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4 text-[#D5A642]" aria-hidden="true" />
                 <span>Book Readymade Inter Records</span>
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-medium text-amber-300 hover:text-amber-200"
+                className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-[#142B52] hover:text-[#D5A642] transition-colors"
               >
                 <span>Or enquire with page count</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -109,8 +114,8 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
           <div className="lg:col-span-5 grid grid-cols-2 gap-3">
             <button
               type="button"
-              onClick={() => setLightboxIndex(1)}
-              className="group relative aspect-[4/5] rounded-xl overflow-hidden border border-white/15 bg-[#071124] text-left"
+              onClick={() => setLightboxIndex(Math.min(2, photos.length - 1))}
+              className="group relative aspect-[4/5] rounded-xl overflow-hidden border border-[#F5EBDD] bg-[#FFF6E8] text-left shadow-sm"
               aria-label="Enlarge Intermediate All-Subjects Practical Record Books photo"
             >
               <EditorialImage
@@ -121,8 +126,8 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
             </button>
             <button
               type="button"
-              onClick={() => setLightboxIndex(0)}
-              className="group relative aspect-[4/5] rounded-xl overflow-hidden border border-white/15 bg-[#071124] text-left"
+              onClick={() => setLightboxIndex(Math.min(1, photos.length - 1))}
+              className="group relative aspect-[4/5] rounded-xl overflow-hidden border border-[#F5EBDD] bg-[#FFF6E8] text-left shadow-sm"
               aria-label="Enlarge Intermediate BiPC and MPC hand-drawn diagrams photo"
             >
               <EditorialImage
@@ -137,21 +142,21 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
         {/* Real Records Photo Grid */}
         <div className="mt-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-medium text-amber-300">
-              Original Work Photos · {siteConfig.businessName}
+            <p className="text-xs font-semibold text-[#D5A642]">
+              Record Writing Starting at ₹400 · {siteConfig.businessName}
             </p>
             <h3
               id="real-records-heading"
-              className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight"
+              className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold text-[#142B52] tracking-tight"
             >
-              Real Completed Records &amp; Diagrams Showcase
+              Real Completed Practical Records Showcase
             </h3>
           </div>
           <Link
             to="/gallery"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-300 hover:text-amber-200 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#142B52] hover:text-[#D5A642] transition-colors whitespace-nowrap shrink-0"
           >
-            <span>View all 12+ photos in Gallery</span>
+            <span>View all {realPhotoCount} real photos in Gallery</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
@@ -160,13 +165,13 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
           {photos.map((photo, idx) => (
             <article
               key={photo.id}
-              className="group rounded-2xl overflow-hidden bg-[#0d1d3a] border border-white/10 hover:border-amber-400/40 transition-colors flex flex-col"
+              className="group rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#F5EBDD] shadow-sm hover:shadow-md hover:border-[#D5A642] transition-all flex flex-col"
             >
               <button
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
                 aria-label={`Inspect ${photo.title}`}
-                className="relative aspect-[4/5] w-full overflow-hidden bg-[#060f20] text-left"
+                className="relative aspect-[4/5] w-full overflow-hidden bg-[#F5EBDD]/40 text-left"
               >
                 {photo.imageUrl && (
                   <EditorialImage
@@ -177,7 +182,7 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
                 )}
                 <span
                   aria-hidden="true"
-                  className="absolute top-3 right-3 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#071124]/80 border border-white/15 text-slate-100 opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="absolute top-3 right-3 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#142B52]/85 text-[#FFFFFF] opacity-0 group-hover:opacity-100 transition-opacity"
                 >
                   <Maximize2 className="w-4 h-4" />
                 </span>
@@ -185,16 +190,21 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
 
               <div className="p-4 flex-1 flex flex-col justify-between">
                 <div>
-                  <p className="text-[11px] font-medium text-amber-300">{photo.category}</p>
-                  <h4 className="mt-1 font-display text-sm sm:text-base font-semibold text-white leading-snug">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[11px] font-semibold text-[#D5A642]">{photo.category}</p>
+                    <span className="text-[11px] font-semibold text-[#142B52] tabular-nums">
+                      From ₹400
+                    </span>
+                  </div>
+                  <h4 className="mt-1 font-display text-sm sm:text-base font-semibold text-[#142B52] leading-snug">
                     {photo.title}
                   </h4>
                 </div>
-                <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                <div className="mt-3 pt-3 border-t border-[#F5EBDD] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => setLightboxIndex(idx)}
-                    className="text-xs text-slate-300 hover:text-white transition-colors"
+                    className="text-xs font-medium text-[#667085] hover:text-[#142B52] transition-colors"
                   >
                     Zoom Photo
                   </button>
@@ -202,9 +212,9 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
                     href={buildServiceEnquiryUrl(photo.title, 'Record Writing')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 hover:text-amber-200"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#142B52] hover:text-[#D5A642] transition-colors"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                    <MessageCircle className="w-3.5 h-3.5 text-[#D5A642]" aria-hidden="true" />
                     <span>Order Similar</span>
                   </a>
                 </div>
@@ -220,28 +230,28 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.title}
-          className="fixed inset-0 z-50 bg-black/88 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#142B52]/90 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative w-full max-w-3xl rounded-2xl bg-[#0d1d3a] border border-white/15 overflow-hidden shadow-2xl"
+            className="relative w-full max-w-3xl rounded-2xl bg-[#FFFFFF] border border-[#142B52]/20 overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-5 py-3 border-b border-white/10 bg-[#071124]">
-              <span className="text-xs text-amber-300 font-semibold">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-[#142B52]/10 bg-[#142B52]">
+              <span className="text-xs text-[#D5A642] font-semibold">
                 {activePhoto.category} · {lightboxIndex + 1} / {photos.length}
               </span>
               <button
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="Close photo lightbox"
-                className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10"
+                className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[#FFFFFF]/80 hover:text-[#FFFFFF] hover:bg-white/10"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="relative bg-[#060f20] max-h-[70vh] flex items-center justify-center overflow-hidden">
+            <div className="relative bg-[#FFF6E8] max-h-[70vh] flex items-center justify-center overflow-hidden">
               {activePhoto.imageUrl && (
                 <img
                   src={activePhoto.imageUrl}
@@ -257,7 +267,7 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
                       setLightboxIndex((lightboxIndex - 1 + photos.length) % photos.length)
                     }
                     aria-label="Previous record photo"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#071124]/85 border border-white/20 text-white hover:bg-[#f6c445] hover:text-[#071124] flex items-center justify-center"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#142B52]/90 text-[#FFFFFF] hover:bg-[#D5A642] hover:text-[#142B52] flex items-center justify-center shadow-lg"
                   >
                     <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -265,7 +275,7 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
                     type="button"
                     onClick={() => setLightboxIndex((lightboxIndex + 1) % photos.length)}
                     aria-label="Next record photo"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#071124]/85 border border-white/20 text-white hover:bg-[#f6c445] hover:text-[#071124] flex items-center justify-center"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#142B52]/90 text-[#FFFFFF] hover:bg-[#D5A642] hover:text-[#142B52] flex items-center justify-center shadow-lg"
                   >
                     <ChevronRight className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -273,18 +283,18 @@ export function RealRecordsShowcase({ compact = false }: RealRecordsShowcaseProp
               )}
             </div>
 
-            <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FFFFFF]">
               <div>
-                <h4 className="font-display text-lg font-semibold text-white">
+                <h4 className="font-display text-lg font-semibold text-[#142B52]">
                   {activePhoto.title}
                 </h4>
-                <p className="mt-1 text-xs sm:text-sm text-slate-300">{activePhoto.description}</p>
+                <p className="mt-1 text-xs sm:text-sm text-[#667085]">{activePhoto.description}</p>
               </div>
               <a
                 href={buildServiceEnquiryUrl(activePhoto.title, 'Record Writing')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#f6c445] text-[#071124] text-sm font-semibold hover:bg-amber-300 whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#D5A642] text-[#142B52] text-sm font-semibold hover:bg-[#c69734] whitespace-nowrap shrink-0"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Book on WhatsApp</span>

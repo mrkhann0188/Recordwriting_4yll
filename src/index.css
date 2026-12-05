@@ -3,21 +3,30 @@
 @theme {
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --color-navy-950: #050c1b;
-  --color-navy-900: #071124;
-  --color-navy-800: #0d1d3a;
-  --color-navy-700: #152b52;
-  --color-gold-400: #f6c445;
-  --color-gold-500: #eab308;
-  --color-gold-600: #ca8a04;
+
+  /* Official Record Writing 4YLL Three-Colour Academic Palette */
+  --color-brand-navy: #142B52;
+  --color-brand-royal: #244A7C;
+  --color-brand-softblue: #EAF1FA;
+  --color-brand-white: #FFFFFF;
+  --color-brand-cream: #FFF6E8;
+  --color-brand-beige: #F5EBDD;
+  --color-brand-gold: #D5A642;
+  --color-brand-ink: #202938;
+  --color-brand-muted: #667085;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #071124;
-    color: #f1f5f9;
+    background-color: #FFFFFF;
+    color: #202938;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #202938;
   }
 
   h1, h2, h3, .font-display {
@@ -26,7 +35,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #f6c445;
+    outline: 2px solid #D5A642;
     outline-offset: 2px;
   }
 }

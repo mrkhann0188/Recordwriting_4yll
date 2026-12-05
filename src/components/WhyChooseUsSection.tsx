@@ -62,26 +62,30 @@ const strengthItems = [
   },
 ];
 
+/**
+ * Why Choose Us styled on Deep Navy Blue (#142B52) with subtle Royal Blue (#244A7C) gradient,
+ * Pure White text, and Elegant Gold (#D5A642) icons.
+ */
 export function WhyChooseUsSection() {
   return (
     <section
       id="why-choose-us"
       aria-labelledby="why-choose-heading"
-      className="py-16 sm:py-20 bg-[#f8fafc] text-slate-900 border-b border-slate-200"
+      className="py-16 sm:py-20 bg-gradient-to-br from-[#142B52] via-[#1c3b68] to-[#244A7C] text-[#FFFFFF]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#1d4ed8]">
+            <p className="text-xs font-semibold text-[#D5A642]">
               Why Students Choose {siteConfig.businessName}
             </p>
             <h2
               id="why-choose-heading"
-              className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#071124] tracking-tight"
+              className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#FFFFFF] tracking-tight"
             >
               Built Around Student Deadlines, Neat Presentation &amp; Honest Pricing
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#EAF1FA]/85 leading-relaxed">
               Every service is structured for real college evaluation standards—with clear upfront
               quotes and no invented claims.
             </p>
@@ -93,14 +97,16 @@ export function WhyChooseUsSection() {
             const Icon = item.icon;
             return (
               <ScrollReveal key={item.title} delay={Math.min(idx * 0.04, 0.24)}>
-                <article className="h-full rounded-2xl bg-white border border-slate-200 p-6 shadow-sm hover:border-[#1d4ed8]/40 hover:-translate-y-0.5 transition-all duration-200">
-                  <div className="w-11 h-11 rounded-xl bg-[#071124] text-[#f6c445] flex items-center justify-center">
+                <article className="h-full rounded-2xl bg-[#FFFFFF]/8 backdrop-blur-sm border border-white/15 p-6 hover:border-[#D5A642]/70 hover:bg-[#FFFFFF]/12 hover:-translate-y-0.5 transition-all duration-200">
+                  <div className="w-11 h-11 rounded-xl bg-[#D5A642]/18 border border-[#D5A642]/40 text-[#D5A642] flex items-center justify-center">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-[#071124]">
+                  <h3 className="mt-4 font-display text-lg font-semibold text-[#FFFFFF]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.description}</p>
+                  <p className="mt-2 text-sm text-[#EAF1FA]/85 leading-relaxed">
+                    {item.description}
+                  </p>
                 </article>
               </ScrollReveal>
             );

@@ -201,19 +201,19 @@ export function SmartServiceFinder() {
     <section
       id="service-finder"
       aria-labelledby="service-finder-heading"
-      className="py-16 sm:py-20 bg-[#f8fafc] text-slate-900 border-b border-slate-200"
+      className="py-16 sm:py-20 bg-[#FFFFFF] text-[#202938]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#1d4ed8]">Smart Service Finder</p>
+            <p className="text-xs font-semibold text-[#D5A642]">Smart Service Finder</p>
             <h2
               id="service-finder-heading"
-              className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#071124] tracking-tight"
+              className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#142B52] tracking-tight"
             >
               Find the Exact Academic Service for Your Course
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#667085] leading-relaxed">
               Select your course, service type, subject, and quantity below to see matching{' '}
               {siteConfig.businessName} divisions and send your exact requirement directly on
               WhatsApp.
@@ -224,10 +224,10 @@ export function SmartServiceFinder() {
         <ScrollReveal delay={0.06}>
           <div className="mt-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
             {/* Left Interactive Selector Panel */}
-            <div className="lg:col-span-5 rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-sm space-y-5">
+            <div className="lg:col-span-5 rounded-2xl bg-[#EAF1FA] border border-[#142B52]/10 p-6 sm:p-7 shadow-sm space-y-5">
               {/* 1. Course Selector */}
               <div>
-                <span className="block text-xs font-semibold text-slate-700 mb-2">
+                <span className="block text-xs font-semibold text-[#142B52] mb-2">
                   1. Select Your Course
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" role="group" aria-label="Course">
@@ -243,8 +243,8 @@ export function SmartServiceFinder() {
                         }}
                         className={`px-3 py-2.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap truncate border ${
                           active
-                            ? 'bg-[#071124] text-[#f6c445] border-[#071124]'
-                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-100'
+                            ? 'bg-[#142B52] text-[#FFFFFF] border-[#142B52] shadow-sm'
+                            : 'bg-[#FFFFFF] text-[#142B52] border-[#142B52]/15 hover:border-[#D5A642]'
                         }`}
                       >
                         {item}
@@ -256,7 +256,7 @@ export function SmartServiceFinder() {
 
               {/* 2. Service Selector */}
               <div>
-                <span className="block text-xs font-semibold text-slate-700 mb-2">
+                <span className="block text-xs font-semibold text-[#142B52] mb-2">
                   2. Select Service Type
                 </span>
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Service">
@@ -269,8 +269,8 @@ export function SmartServiceFinder() {
                         onClick={() => setService(item)}
                         className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap border ${
                           active
-                            ? 'bg-[#1d4ed8] text-white border-[#1d4ed8]'
-                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-100'
+                            ? 'bg-[#244A7C] text-[#FFFFFF] border-[#244A7C] shadow-sm'
+                            : 'bg-[#FFFFFF] text-[#142B52] border-[#142B52]/15 hover:border-[#D5A642]'
                         }`}
                       >
                         {item}
@@ -285,7 +285,7 @@ export function SmartServiceFinder() {
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="finder-subject"
-                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    className="block text-xs font-semibold text-[#142B52] mb-1.5"
                   >
                     3. Subject
                   </label>
@@ -295,14 +295,14 @@ export function SmartServiceFinder() {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder={`e.g., ${suggestions[0]}`}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1d4ed8] focus:bg-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#142B52]/15 text-sm text-[#202938] placeholder:text-[#667085]/70 focus:border-[#D5A642]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="finder-qty"
-                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    className="block text-xs font-semibold text-[#142B52] mb-1.5"
                   >
                     4. Quantity
                   </label>
@@ -313,14 +313,14 @@ export function SmartServiceFinder() {
                     max={100}
                     value={quantity}
                     onChange={(e) => setQuantity(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:border-[#1d4ed8] focus:bg-white tabular-nums"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#142B52]/15 text-sm text-[#202938] focus:border-[#D5A642] tabular-nums"
                   />
                 </div>
               </div>
 
               {/* Quick Subject Picks */}
               <div>
-                <p className="text-[11px] font-medium text-slate-500 mb-1.5">
+                <p className="text-[11px] font-medium text-[#667085] mb-1.5">
                   Common {course} subjects (click to fill):
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -331,8 +331,8 @@ export function SmartServiceFinder() {
                       onClick={() => setSubject(sug)}
                       className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors border ${
                         subject === sug
-                          ? 'bg-amber-100 border-amber-400 text-[#071124]'
-                          : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-900'
+                          ? 'bg-[#FFF6E8] border-[#D5A642] text-[#142B52] font-semibold'
+                          : 'bg-[#FFFFFF] border-[#142B52]/10 text-[#667085] hover:border-[#D5A642] hover:text-[#142B52]'
                       }`}
                     >
                       {sug}
@@ -344,42 +344,42 @@ export function SmartServiceFinder() {
 
             {/* Right Matched Services Output */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#071124]">
-                  <Compass className="w-4 h-4 text-[#1d4ed8]" aria-hidden="true" />
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#667085]">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#142B52]">
+                  <Compass className="w-4 h-4 text-[#D5A642]" aria-hidden="true" />
                   <span>
                     Matched Services for {course} · {service}
                     {subject.trim() ? ` · ${subject.trim()}` : ''} (Qty: {quantity || '1'})
                   </span>
                 </span>
-                <span className="text-slate-500">Confirmed quote shared on WhatsApp</span>
+                <span>Confirmed quote shared on WhatsApp</span>
               </div>
 
               {recommendations.map((rec) => (
                 <article
                   key={rec.title}
-                  className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm hover:border-[#1d4ed8]/40 transition-colors"
+                  className="rounded-2xl bg-[#FFFFFF] border border-[#142B52]/12 p-6 shadow-sm hover:border-[#D5A642] transition-colors"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs font-medium text-[#1d4ed8]">{rec.division}</p>
-                      <h3 className="mt-1 font-display text-xl font-semibold text-[#071124]">
+                      <p className="text-xs font-semibold text-[#244A7C]">{rec.division}</p>
+                      <h3 className="mt-1 font-display text-xl font-semibold text-[#142B52]">
                         {rec.title}
                       </h3>
                     </div>
-                    <Layers className="w-5 h-5 text-amber-500 shrink-0" aria-hidden="true" />
+                    <Layers className="w-5 h-5 text-[#D5A642] shrink-0" aria-hidden="true" />
                   </div>
 
-                  <p className="mt-2.5 text-xs sm:text-sm font-medium text-slate-800">
+                  <p className="mt-2.5 text-xs sm:text-sm font-semibold text-[#202938]">
                     {rec.pricingGuidance}
                   </p>
-                  <p className="mt-1 text-xs text-emerald-700 font-medium">{rec.turnaround}</p>
+                  <p className="mt-1 text-xs text-[#244A7C] font-medium">{rec.turnaround}</p>
 
-                  <ul className="mt-4 space-y-2 text-sm text-slate-600">
+                  <ul className="mt-4 space-y-2 text-sm text-[#667085]">
                     {rec.deliverables.map((point) => (
                       <li key={point} className="flex items-start gap-2">
                         <CheckCircle2
-                          className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                          className="w-4 h-4 text-[#D5A642] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{point}</span>
@@ -387,21 +387,21 @@ export function SmartServiceFinder() {
                     ))}
                   </ul>
 
-                  <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                  <div className="mt-5 pt-4 border-t border-[#142B52]/10 flex flex-wrap items-center gap-3">
                     <a
                       href={buildWhatsAppUrl(
                         `${enquiryMessage}\n*Selected Option:* ${rec.title}`,
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#16a34a] text-white text-xs sm:text-sm font-semibold hover:bg-[#15803d] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#D5A642] text-[#142B52] text-xs sm:text-sm font-semibold hover:bg-[#c69734] transition-colors whitespace-nowrap"
                     >
                       <MessageCircle className="w-4 h-4" aria-hidden="true" />
                       <span>Enquire on WhatsApp</span>
                     </a>
                     <Link
                       to={rec.linkTo}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 text-[#071124] text-xs sm:text-sm font-medium hover:bg-slate-200 transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFF6E8] border border-[#F5EBDD] text-[#142B52] text-xs sm:text-sm font-semibold hover:border-[#D5A642] transition-colors whitespace-nowrap"
                     >
                       <span>{rec.linkLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

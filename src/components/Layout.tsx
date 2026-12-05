@@ -20,10 +20,10 @@ export function Layout() {
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#071124] text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#202938]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#f6c445] focus:text-[#071124] focus:rounded-lg focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#D5A642] focus:text-[#142B52] focus:rounded-lg focus:font-semibold"
       >
         Skip to main content
       </a>

@@ -104,6 +104,11 @@ function getContextualFieldConfig(service: string): {
   return null;
 }
 
+/**
+ * Contact Page styled per official specification:
+ * Soft Blue (#EAF1FA) background, Pure White (#FFFFFF) contact form & info cards,
+ * Deep Navy (#142B52) headings, and Gold (#D5A642) buttons.
+ */
 export function ContactPage() {
   const [form, setForm] = useState<EnquiryFormState>(initialFormState);
   const [errors, setErrors] = useState<Partial<Record<keyof EnquiryFormState, string>>>({});
@@ -189,7 +194,6 @@ export function ContactPage() {
     setSubmittedWhatsAppUrl(waUrl);
     setCopied(false);
 
-    // Open WhatsApp via standard anchor navigation (avoids window.open blockers)
     const link = document.createElement('a');
     link.href = waUrl;
     link.target = '_blank';
@@ -206,7 +210,7 @@ export function ContactPage() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Clipboard may be unavailable in restricted contexts; direct WhatsApp link remains clickable
+      // Clipboard may be unavailable in restricted contexts
     }
   };
 
@@ -229,16 +233,16 @@ export function ContactPage() {
         keywords="Contact Record Writing 4YLL, Habsiguda Record Writing, Tarnaka Record Writing, Record Writing WhatsApp Hyderabad, Assignment Enquiry Form Hyderabad"
       />
 
-      {/* Page Header */}
-      <section className="bg-gradient-to-b from-[#0a1730] to-[#071124] border-b border-white/10 py-14 sm:py-16">
+      {/* Page Header — Deep Navy to Royal Blue */}
+      <section className="bg-gradient-to-br from-[#142B52] via-[#1b3a6b] to-[#244A7C] text-[#FFFFFF] py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium text-amber-300">
+          <p className="text-xs font-semibold text-[#D5A642]">
             Direct Communication · Habsiguda, Tarnaka, Hyderabad
           </p>
-          <h1 className="mt-2 font-display text-3xl sm:text-5xl font-semibold text-white tracking-tight">
-            Contact {siteConfig.businessName}
+          <h1 className="mt-2 font-display text-3xl sm:text-5xl font-semibold text-[#FFFFFF] tracking-tight">
+            Contact <span className="text-[#D5A642]">{siteConfig.businessName}</span>
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#EAF1FA]/90 max-w-2xl leading-relaxed">
             Fill out the enquiry form below to automatically generate a neatly formatted WhatsApp
             message with all your academic details, or reach out directly via WhatsApp, Phone,
             Email, or Instagram.
@@ -246,42 +250,42 @@ export function ContactPage() {
         </div>
       </section>
 
-      {/* Main Content Split */}
-      <section className="py-14 sm:py-16 bg-[#071124]">
+      {/* Main Content Split — Soft Blue (#EAF1FA) background with Pure White cards & form */}
+      <section className="py-14 sm:py-16 bg-[#EAF1FA] text-[#202938]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Contact Information Column */}
           <aside className="lg:col-span-4 space-y-5">
-            <div className="rounded-2xl bg-[#0d1d3a] border border-white/10 p-6 space-y-5">
-              <div className="flex items-center gap-3 pb-4 border-b border-white/10">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#142B52]/12 shadow-sm p-6 space-y-5">
+              <div className="flex items-center gap-3 pb-4 border-b border-[#142B52]/10">
                 <img
                   src={siteConfig.logoPath}
                   alt="Record Writing 4YLL logo"
-                  className="w-12 h-12 rounded-full object-cover ring-1 ring-amber-400/50 bg-white shrink-0"
+                  className="w-12 h-12 rounded-full object-cover ring-2 ring-[#D5A642]/70 bg-white shrink-0"
                 />
                 <div>
-                  <h2 className="font-display text-lg font-semibold text-white">
+                  <h2 className="font-display text-lg font-semibold text-[#142B52]">
                     {siteConfig.businessName}
                   </h2>
-                  <p className="text-xs text-amber-300">{siteConfig.tagline}</p>
+                  <p className="text-xs font-medium text-[#D5A642]">{siteConfig.tagline}</p>
                 </div>
               </div>
 
               <dl className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-1" aria-hidden="true" />
+                  <MapPin className="w-4 h-4 text-[#D5A642] shrink-0 mt-1" aria-hidden="true" />
                   <div>
-                    <dt className="text-xs text-slate-400">Address</dt>
-                    <dd className="text-slate-100 font-medium">{siteConfig.location}</dd>
+                    <dt className="text-xs text-[#667085]">Address</dt>
+                    <dd className="text-[#142B52] font-semibold">{siteConfig.location}</dd>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <MessageCircle
-                    className="w-4 h-4 text-emerald-400 shrink-0 mt-1"
+                    className="w-4 h-4 text-emerald-600 shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div>
-                    <dt className="text-xs text-slate-400">WhatsApp (Price Details &amp; Orders)</dt>
+                    <dt className="text-xs text-[#667085]">WhatsApp (Price Details &amp; Orders)</dt>
                     <dd>
                       <a
                         href={buildWhatsAppUrl(
@@ -289,7 +293,7 @@ export function ContactPage() {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-slate-100 font-semibold hover:text-amber-300 transition-colors tabular-nums"
+                        className="text-[#142B52] font-semibold hover:text-[#D5A642] transition-colors tabular-nums"
                       >
                         {siteConfig.whatsappRawDisplay} ({siteConfig.displayPhone})
                       </a>
@@ -298,13 +302,13 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-amber-400 shrink-0 mt-1" aria-hidden="true" />
+                  <Phone className="w-4 h-4 text-[#D5A642] shrink-0 mt-1" aria-hidden="true" />
                   <div>
-                    <dt className="text-xs text-slate-400">Phone</dt>
+                    <dt className="text-xs text-[#667085]">Phone</dt>
                     <dd>
                       <a
                         href={siteConfig.telHref}
-                        className="text-slate-100 font-semibold hover:text-amber-300 transition-colors tabular-nums"
+                        className="text-[#142B52] font-semibold hover:text-[#D5A642] transition-colors tabular-nums"
                       >
                         {siteConfig.displayPhone}
                       </a>
@@ -313,13 +317,13 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-amber-400 shrink-0 mt-1" aria-hidden="true" />
+                  <Mail className="w-4 h-4 text-[#D5A642] shrink-0 mt-1" aria-hidden="true" />
                   <div>
-                    <dt className="text-xs text-slate-400">Email</dt>
+                    <dt className="text-xs text-[#667085]">Email</dt>
                     <dd>
                       <a
                         href={siteConfig.emailHref}
-                        className="text-slate-100 font-semibold hover:text-amber-300 transition-colors break-all"
+                        className="text-[#142B52] font-semibold hover:text-[#D5A642] transition-colors break-all"
                       >
                         {siteConfig.email}
                       </a>
@@ -328,15 +332,15 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Instagram className="w-4 h-4 text-pink-400 shrink-0 mt-1" aria-hidden="true" />
+                  <Instagram className="w-4 h-4 text-[#D5A642] shrink-0 mt-1" aria-hidden="true" />
                   <div>
-                    <dt className="text-xs text-slate-400">Instagram</dt>
+                    <dt className="text-xs text-[#667085]">Instagram</dt>
                     <dd>
                       <a
                         href={siteConfig.instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-slate-100 font-semibold hover:text-amber-300 transition-colors"
+                        className="text-[#142B52] font-semibold hover:text-[#D5A642] transition-colors"
                       >
                         {siteConfig.instagramHandle}
                       </a>
@@ -345,14 +349,14 @@ export function ContactPage() {
                 </div>
               </dl>
 
-              <div className="pt-4 border-t border-white/10 grid grid-cols-1 gap-2.5">
+              <div className="pt-4 border-t border-[#142B52]/10 grid grid-cols-1 gap-2.5">
                 <a
                   href={buildWhatsAppUrl(
                     `Hello ${siteConfig.businessName}, I would like to know the price details for records / assignments.`,
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#16a34a] text-white text-sm font-semibold hover:bg-[#15803d] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#D5A642] text-[#142B52] text-sm font-semibold hover:bg-[#c69734] transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Message on WhatsApp</span>
@@ -361,19 +365,19 @@ export function ContactPage() {
                   href={siteConfig.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/8 border border-pink-400/35 text-white text-sm font-medium hover:bg-white/15 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#142B52] text-[#FFFFFF] text-sm font-semibold hover:bg-[#244A7C] transition-colors"
                 >
-                  <Instagram className="w-4 h-4 text-pink-400" aria-hidden="true" />
+                  <Instagram className="w-4 h-4 text-[#D5A642]" aria-hidden="true" />
                   <span>DM on Instagram</span>
                 </a>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#0d1d3a] border border-white/10 p-6">
-              <h3 className="font-display text-base font-semibold text-white">
+            <div className="rounded-2xl bg-[#FFF6E8] border border-[#F5EBDD] p-6">
+              <h3 className="font-display text-base font-semibold text-[#142B52]">
                 Starting Price Reference
               </h3>
-              <ul className="mt-3 space-y-2 text-sm text-slate-300 tabular-nums">
+              <ul className="mt-3 space-y-2 text-sm text-[#202938] tabular-nums">
                 <li>• Record Writing: Starting at ₹400 / record</li>
                 <li>• Assignments (Handwritten &amp; Online): Starting at ₹50</li>
                 <li>• Thesis, Diagrams &amp; Projects: Custom quotation</li>
@@ -381,15 +385,15 @@ export function ContactPage() {
             </div>
           </aside>
 
-          {/* Right Enquiry Form Column */}
+          {/* Right Pure White Enquiry Form Column */}
           <div className="lg:col-span-8">
-            <div className="rounded-2xl bg-[#0d1d3a] border border-white/10 p-6 sm:p-8">
-              <h2 className="font-display text-2xl font-semibold text-white">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#142B52]/12 shadow-sm p-6 sm:p-8">
+              <h2 className="font-display text-2xl font-semibold text-[#142B52]">
                 Student Enquiry Form
               </h2>
-              <p className="mt-1.5 text-sm text-slate-300">
+              <p className="mt-1.5 text-sm text-[#667085]">
                 Submitting this form prepares a complete WhatsApp enquiry message for{' '}
-                <span className="text-amber-300 font-medium">{siteConfig.businessName}</span>.
+                <span className="text-[#142B52] font-semibold">{siteConfig.businessName}</span>.
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
@@ -398,9 +402,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="studentName"
-                      className="block text-xs font-medium text-slate-200 mb-1.5"
+                      className="block text-xs font-semibold text-[#142B52] mb-1.5"
                     >
-                      1. Student Name <span className="text-amber-400">*</span>
+                      1. Student Name <span className="text-[#D5A642]">*</span>
                     </label>
                     <input
                       id="studentName"
@@ -410,10 +414,10 @@ export function ContactPage() {
                       onChange={(e) => updateField('studentName', e.target.value)}
                       placeholder="Enter your full name"
                       aria-invalid={Boolean(errors.studentName)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-amber-400"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#EAF1FA]/45 border border-[#142B52]/15 text-sm text-[#202938] placeholder:text-[#667085]/70 focus:bg-[#FFFFFF] focus:border-[#D5A642]"
                     />
                     {errors.studentName && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-400">
+                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-600">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.studentName}</span>
                       </p>
@@ -424,9 +428,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="phoneNumber"
-                      className="block text-xs font-medium text-slate-200 mb-1.5"
+                      className="block text-xs font-semibold text-[#142B52] mb-1.5"
                     >
-                      2. Phone Number <span className="text-amber-400">*</span>
+                      2. Phone Number <span className="text-[#D5A642]">*</span>
                     </label>
                     <input
                       id="phoneNumber"
@@ -436,10 +440,10 @@ export function ContactPage() {
                       onChange={(e) => updateField('phoneNumber', e.target.value)}
                       placeholder="e.g., 9876543210"
                       aria-invalid={Boolean(errors.phoneNumber)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 tabular-nums"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#EAF1FA]/45 border border-[#142B52]/15 text-sm text-[#202938] placeholder:text-[#667085]/70 focus:bg-[#FFFFFF] focus:border-[#D5A642] tabular-nums"
                     />
                     {errors.phoneNumber && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-400">
+                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-600">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.phoneNumber}</span>
                       </p>
@@ -450,9 +454,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="course"
-                      className="block text-xs font-medium text-slate-200 mb-1.5"
+                      className="block text-xs font-semibold text-[#142B52] mb-1.5"
                     >
-                      3. Course <span className="text-amber-400">*</span>
+                      3. Course <span className="text-[#D5A642]">*</span>
                     </label>
                     <select
                       id="course"
@@ -460,7 +464,7 @@ export function ContactPage() {
                       value={form.course}
                       onChange={(e) => updateField('course', e.target.value)}
                       aria-invalid={Boolean(errors.course)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-white/15 text-sm text-white focus:border-amber-400"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#EAF1FA]/45 border border-[#142B52]/15 text-sm text-[#202938] focus:bg-[#FFFFFF] focus:border-[#D5A642]"
                     >
                       <option value="">Select your course</option>
                       {courseOptions.map((c) => (
@@ -470,7 +474,7 @@ export function ContactPage() {
                       ))}
                     </select>
                     {errors.course && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-400">
+                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-600">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.course}</span>
                       </p>
@@ -481,9 +485,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="collegeName"
-                      className="block text-xs font-medium text-slate-200 mb-1.5"
+                      className="block text-xs font-semibold text-[#142B52] mb-1.5"
                     >
-                      4. College Name <span className="text-slate-400">(optional)</span>
+                      4. College Name <span className="text-[#667085] font-normal">(optional)</span>
                     </label>
                     <input
                       id="collegeName"
@@ -491,7 +495,7 @@ export function ContactPage() {
                       value={form.collegeName}
                       onChange={(e) => updateField('collegeName', e.target.value)}
                       placeholder="Your college or university name"
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-amber-400"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#EAF1FA]/45 border border-[#142B52]/15 text-sm text-[#202938] placeholder:text-[#667085]/70 focus:bg-[#FFFFFF] focus:border-[#D5A642]"
                     />
                   </div>
 
@@ -499,9 +503,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="serviceRequired"
-                      className="block text-xs font-medium text-slate-200 mb-1.5"
+                      className="block text-xs font-semibold text-[#142B52] mb-1.5"
                     >
-                      5. Service Required <span className="text-amber-400">*</span>
+                      5. Service Required <span className="text-[#D5A642]">*</span>
                     </label>
                     <select
                       id="serviceRequired"
@@ -517,7 +521,7 @@ export function ContactPage() {
                         }));
                       }}
                       aria-invalid={Boolean(errors.serviceRequired)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-white/15 text-sm text-white focus:border-amber-400"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#EAF1FA]/45 border border-[#142B52]/15 text-sm text-[#202938] focus:bg-[#FFFFFF] focus:border-[#D5A642]"
                     >
                       {serviceOptions.map((s) => (
                         <option key={s} value={s}>
@@ -532,7 +536,7 @@ export function ContactPage() {
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="contextualDetail"
-                        className="block text-xs font-medium text-amber-200 mb-1.5"
+                        className="block text-xs font-semibold text-[#244A7C] mb-1.5"
                       >
                         {contextualConfig.label}
                       </label>
@@ -540,7 +544,7 @@ export function ContactPage() {
                         id="contextualDetail"
                         value={form.contextualDetail}
                         onChange={(e) => updateField('contextualDetail', e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-amber-400/35 text-sm text-white focus:border-amber-400"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#FFF6E8] border border-[#D5A642]/50 text-sm text-[#142B52] font-medium focus:border-[#D5A642]"
                       >
                         {contextualConfig.options.map((opt) => (
                           <option key={opt} value={opt}>
@@ -555,9 +559,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="subject"
-                      className="block text-xs font-medium text-slate-200 mb-1.5"
+                      className="block text-xs font-semibold text-[#142B52] mb-1.5"
                     >
-                      6. Subject <span className="text-amber-400">*</span>
+                      6. Subject <span className="text-[#D5A642]">*</span>
                     </label>
                     <input
                       id="subject"
@@ -567,10 +571,10 @@ export function ContactPage() {
                       onChange={(e) => updateField('subject', e.target.value)}
                       placeholder="e.g., Physics, Botany, Anatomy, Python"
                       aria-invalid={Boolean(errors.subject)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-amber-400"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#EAF1FA]/45 border border-[#142B52]/15 text-sm text-[#202938] placeholder:text-[#667085]/70 focus:bg-[#FFFFFF] focus:border-[#D5A642]"
                     />
                     {errors.subject && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-400">
+                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-600">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.subject}</span>
                       </p>
@@ -581,9 +585,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="quantity"
-                      className="block text-xs font-medium text-slate-200 mb-1.5"
+                      className="block text-xs font-semibold text-[#142B52] mb-1.5"
                     >
-                      7. Number of Records or Assignments <span className="text-amber-400">*</span>
+                      7. Number of Records or Assignments <span className="text-[#D5A642]">*</span>
                     </label>
                     <input
                       id="quantity"
@@ -594,10 +598,10 @@ export function ContactPage() {
                       value={form.quantity}
                       onChange={(e) => updateField('quantity', e.target.value)}
                       aria-invalid={Boolean(errors.quantity)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-white/15 text-sm text-white focus:border-amber-400 tabular-nums"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#EAF1FA]/45 border border-[#142B52]/15 text-sm text-[#202938] focus:bg-[#FFFFFF] focus:border-[#D5A642] tabular-nums"
                     />
                     {errors.quantity && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-400">
+                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-600">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.quantity}</span>
                       </p>
@@ -608,9 +612,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="numberOfPages"
-                      className="block text-xs font-medium text-slate-200 mb-1.5"
+                      className="block text-xs font-semibold text-[#142B52] mb-1.5"
                     >
-                      8. Number of Pages <span className="text-amber-400">*</span>
+                      8. Number of Pages <span className="text-[#D5A642]">*</span>
                     </label>
                     <input
                       id="numberOfPages"
@@ -622,10 +626,10 @@ export function ContactPage() {
                       onChange={(e) => updateField('numberOfPages', e.target.value)}
                       placeholder="e.g., 100 pages (1 record = 24 hrs)"
                       aria-invalid={Boolean(errors.numberOfPages)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 tabular-nums"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#EAF1FA]/45 border border-[#142B52]/15 text-sm text-[#202938] placeholder:text-[#667085]/70 focus:bg-[#FFFFFF] focus:border-[#D5A642] tabular-nums"
                     />
                     {errors.numberOfPages && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-400">
+                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-600">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.numberOfPages}</span>
                       </p>
@@ -636,9 +640,9 @@ export function ContactPage() {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="submissionDate"
-                      className="block text-xs font-medium text-slate-200 mb-1.5"
+                      className="block text-xs font-semibold text-[#142B52] mb-1.5"
                     >
-                      9. Required Submission Date <span className="text-amber-400">*</span>
+                      9. Required Submission Date <span className="text-[#D5A642]">*</span>
                     </label>
                     <input
                       id="submissionDate"
@@ -647,10 +651,10 @@ export function ContactPage() {
                       value={form.submissionDate}
                       onChange={(e) => updateField('submissionDate', e.target.value)}
                       aria-invalid={Boolean(errors.submissionDate)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#071124] border border-white/15 text-sm text-white focus:border-amber-400 tabular-nums"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#EAF1FA]/45 border border-[#142B52]/15 text-sm text-[#202938] focus:bg-[#FFFFFF] focus:border-[#D5A642] tabular-nums"
                     />
                     {errors.submissionDate && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-400">
+                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-600">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.submissionDate}</span>
                       </p>
@@ -662,10 +666,12 @@ export function ContactPage() {
                 <div>
                   <label
                     htmlFor="additionalRequirements"
-                    className="block text-xs font-medium text-slate-200 mb-1.5"
+                    className="block text-xs font-semibold text-[#142B52] mb-1.5"
                   >
                     10. Additional Requirements{' '}
-                    <span className="text-slate-400">(diagrams, readymade Inter record, college/Rapido delivery area, etc.)</span>
+                    <span className="text-[#667085] font-normal">
+                      (diagrams, readymade Inter record, college/Rapido delivery area, etc.)
+                    </span>
                   </label>
                   <textarea
                     id="additionalRequirements"
@@ -673,14 +679,14 @@ export function ContactPage() {
                     value={form.additionalRequirements}
                     onChange={(e) => updateField('additionalRequirements', e.target.value)}
                     placeholder="Mention number of experiments, diagrams needed, ruled/unruled sheets, citation style, or pickup/delivery location in Hyderabad..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#071124] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-amber-400"
+                    className="w-full px-4 py-3 rounded-xl bg-[#EAF1FA]/45 border border-[#142B52]/15 text-sm text-[#202938] placeholder:text-[#667085]/70 focus:bg-[#FFFFFF] focus:border-[#D5A642]"
                   />
                 </div>
 
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#f6c445] text-[#071124] text-sm font-semibold hover:bg-amber-300 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#D5A642] text-[#142B52] text-sm font-semibold hover:bg-[#c69734] transition-colors shadow-sm"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
                     <span>Generate &amp; Send WhatsApp Enquiry</span>
@@ -693,7 +699,7 @@ export function ContactPage() {
                       setSubmittedMessage(null);
                       setSubmittedWhatsAppUrl(null);
                     }}
-                    className="px-4 py-3.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition-colors"
+                    className="px-4 py-3.5 rounded-xl text-xs font-semibold text-[#667085] hover:text-[#142B52] transition-colors"
                   >
                     Reset Form
                   </button>
@@ -705,28 +711,28 @@ export function ContactPage() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mt-8 rounded-xl bg-[#071124] border border-emerald-400/40 p-5 sm:p-6"
+                  className="mt-8 rounded-xl bg-[#FFF6E8] border border-[#D5A642] p-5 sm:p-6"
                 >
                   <div className="flex items-start gap-3">
                     <CheckCircle2
-                      className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"
+                      className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-display text-lg font-semibold text-white">
+                      <h3 className="font-display text-lg font-semibold text-[#142B52]">
                         WhatsApp Enquiry Prepared (Not Yet Confirmed as an Order)
                       </h3>
-                      <p className="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      <p className="mt-1 text-xs sm:text-sm text-[#667085] leading-relaxed">
                         Submitting this form prepares your enquiry message—it does not automatically
                         confirm an order. Send the message below to{' '}
-                        <span className="text-white font-semibold tabular-nums">
+                        <span className="text-[#142B52] font-semibold tabular-nums">
                           {siteConfig.whatsappRawDisplay}
                         </span>{' '}
                         so our team can confirm exact pricing, availability, and delivery details
                         with you on WhatsApp.
                       </p>
 
-                      <pre className="mt-4 p-4 rounded-lg bg-[#0d1d3a] border border-white/10 text-xs text-slate-200 whitespace-pre-wrap font-sans leading-relaxed">
+                      <pre className="mt-4 p-4 rounded-lg bg-[#FFFFFF] border border-[#F5EBDD] text-xs text-[#202938] whitespace-pre-wrap font-sans leading-relaxed">
                         {submittedMessage}
                       </pre>
 
@@ -735,7 +741,7 @@ export function ContactPage() {
                           href={submittedWhatsAppUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#16a34a] text-white text-sm font-semibold hover:bg-[#15803d] transition-colors"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#16a34a] text-[#FFFFFF] text-sm font-semibold hover:bg-[#15803d] transition-colors"
                         >
                           <MessageCircle className="w-4 h-4" aria-hidden="true" />
                           <span>Open in WhatsApp</span>
@@ -743,11 +749,11 @@ export function ContactPage() {
                         <button
                           type="button"
                           onClick={handleCopyMessage}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-slate-100 text-xs font-medium hover:bg-white/15 transition-colors"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#142B52]/15 text-[#142B52] text-xs font-semibold hover:border-[#D5A642] transition-colors"
                         >
                           {copied ? (
                             <>
-                              <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                              <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
                               <span>Copied</span>
                             </>
                           ) : (

@@ -63,39 +63,41 @@ export function RecordAnatomyGuide() {
     <section
       id="record-guide"
       aria-labelledby="record-guide-heading"
-      className="py-16 sm:py-20 bg-[#0a1730] border-y border-white/10"
+      className="py-16 sm:py-20 bg-[#FFFFFF] text-[#202938]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Part 1: What a Complete Record Contains */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5">
-            <p className="text-xs font-medium text-amber-300">Practical Record Standards</p>
+            <p className="text-xs font-semibold text-[#D5A642]">Practical Record Standards</p>
             <h2
               id="record-guide-heading"
-              className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight"
+              className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#142B52] tracking-tight"
             >
               What Every Complete Practical Record Contains
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#667085] leading-relaxed">
               Every experiment is structured to match your college sample format so it is neat,
               complete, and ready for faculty verification and signature.
             </p>
 
             {/* Practical Record vs Observation Book */}
-            <div className="mt-6 rounded-2xl bg-[#071124] border border-white/10 p-5 space-y-4">
-              <h3 className="font-display text-lg font-semibold text-white">
+            <div className="mt-6 rounded-2xl bg-[#FFF6E8] border border-[#F5EBDD] p-5 space-y-4">
+              <h3 className="font-display text-lg font-semibold text-[#142B52]">
                 Practical Record vs. Observation Book
               </h3>
-              <div className="space-y-3 text-xs sm:text-sm text-slate-300">
-                <div className="pb-3 border-b border-white/10">
-                  <p className="font-semibold text-amber-300">Practical Record (Final Fair Copy)</p>
+              <div className="space-y-3 text-xs sm:text-sm text-[#667085]">
+                <div className="pb-3 border-b border-[#F5EBDD]">
+                  <p className="font-semibold text-[#142B52]">Practical Record (Final Fair Copy)</p>
                   <p className="mt-1 leading-relaxed">
                     The clean final record checked, marked, and signed by your lecturer—complete
                     with ruled tables, diagrams, and graphs.
                   </p>
                 </div>
                 <div>
-                  <p className="font-semibold text-slate-100">Observation Book (Your Lab Bench Readings)</p>
+                  <p className="font-semibold text-[#142B52]">
+                    Observation Book (Your Lab Bench Readings)
+                  </p>
                   <p className="mt-1 leading-relaxed">
                     Your rough lab readings noted during sessions. Share clear photos of your
                     readings or manual, and we transcribe them neatly without making up numbers.
@@ -105,20 +107,20 @@ export function RecordAnatomyGuide() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-2xl bg-[#071124] border border-white/10 overflow-hidden">
-            <div className="divide-y divide-white/10">
+          <div className="lg:col-span-7 rounded-2xl bg-[#EAF1FA] border border-[#142B52]/10 overflow-hidden shadow-sm">
+            <div className="divide-y divide-[#142B52]/10">
               {recordStructureParts.map((item, idx) => (
                 <div
                   key={item.part}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-5 sm:px-6 py-4"
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 px-5 sm:px-6 py-4 bg-[#FFFFFF]/80 hover:bg-[#FFFFFF] transition-colors"
                 >
                   <div className="sm:col-span-4 flex items-baseline gap-2">
-                    <span className="text-xs font-semibold text-amber-300 tabular-nums">
+                    <span className="text-xs font-bold text-[#D5A642] tabular-nums">
                       0{idx + 1}.
                     </span>
-                    <span className="text-sm font-semibold text-white">{item.part}</span>
+                    <span className="text-sm font-semibold text-[#142B52]">{item.part}</span>
                   </div>
-                  <p className="sm:col-span-8 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p className="sm:col-span-8 text-xs sm:text-sm text-[#667085] leading-relaxed">
                     {item.detail}
                   </p>
                 </div>
@@ -130,25 +132,25 @@ export function RecordAnatomyGuide() {
         {/* Part 2: Paper & Ink + What to Send + Mistakes Avoided */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* What to Send + Paper & Ink */}
-          <div className="rounded-2xl bg-[#071124] border border-white/10 p-6 sm:p-7 space-y-5">
+          <div className="rounded-2xl bg-[#FFF6E8] border border-[#F5EBDD] p-6 sm:p-7 space-y-5">
             <div>
-              <p className="text-xs font-medium text-amber-300">Before You Message</p>
-              <h3 className="mt-1.5 font-display text-2xl font-semibold text-white">
+              <p className="text-xs font-semibold text-[#D5A642]">Before You Message</p>
+              <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#142B52]">
                 What to Send Us on WhatsApp
               </h3>
             </div>
 
-            <ul className="space-y-2.5 text-sm text-slate-300">
+            <ul className="space-y-2.5 text-sm text-[#202938]">
               {whatToSendChecklist.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" aria-hidden="true" />
+                  <Check className="w-4 h-4 text-[#D5A642] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="pt-4 border-t border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed">
-              <strong className="text-white">Record Books, Paper &amp; Ink:</strong> We write in
+            <div className="pt-4 border-t border-[#F5EBDD] text-xs sm:text-sm text-[#667085] leading-relaxed">
+              <strong className="text-[#142B52]">Record Books, Paper &amp; Ink:</strong> We write in
               your college-issued record book or fresh ruled A4 sheets + blank diagram &amp; graph
               sheets—blue or black ink for headings/text and sharp pencil for diagrams and label
               lines.
@@ -156,10 +158,10 @@ export function RecordAnatomyGuide() {
           </div>
 
           {/* Mistakes Avoided */}
-          <div className="rounded-2xl bg-[#071124] border border-white/10 p-6 sm:p-7 space-y-5">
+          <div className="rounded-2xl bg-[#EAF1FA] border border-[#142B52]/10 p-6 sm:p-7 space-y-5">
             <div>
-              <p className="text-xs font-medium text-amber-300">Quality Check Before Dispatch</p>
-              <h3 className="mt-1.5 font-display text-2xl font-semibold text-white">
+              <p className="text-xs font-semibold text-[#244A7C]">Quality Check Before Dispatch</p>
+              <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#142B52]">
                 Record Mistakes That Cost Marks—And How We Avoid Them
               </h3>
             </div>
@@ -168,13 +170,13 @@ export function RecordAnatomyGuide() {
               {mistakesAvoided.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-xl bg-[#0d1d3a] border border-white/10 p-4"
+                  className="rounded-xl bg-[#FFFFFF] border border-[#142B52]/10 p-4 shadow-sm"
                 >
-                  <div className="flex items-center gap-2 text-xs font-semibold text-amber-300">
-                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#142B52]">
+                    <AlertTriangle className="w-3.5 h-3.5 text-[#D5A642] shrink-0" aria-hidden="true" />
                     <span>{item.title}</span>
                   </div>
-                  <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">{item.fix}</p>
+                  <p className="mt-1.5 text-xs text-[#667085] leading-relaxed">{item.fix}</p>
                 </div>
               ))}
             </div>

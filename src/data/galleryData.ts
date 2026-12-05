@@ -1,11 +1,12 @@
 /**
- * Centralized Work Gallery Data for Record Writing 4YLL.
+ * Centralized Work & Diagram Gallery Data for Record Writing 4YLL.
  *
  * IMPORTANT:
  * - Only real business photos uploaded by Record Writing 4YLL have `isPlaceholder: false`.
  * - Categories awaiting uploaded photos use honest architectural blueprint slots (`isPlaceholder: true`)
  *   and are never misrepresented as completed customer orders.
- * - To add a new photo: drop the image into /public/assets/aistudio/ and add an entry below.
+ * - Includes all 12 real completed practical record photos + 23 real hand-drawn Anatomy,
+ *   Medical Physiology, Botany, Zoology, and Engineering diagram & open-record photos.
  */
 
 export type GalleryCategory =
@@ -25,16 +26,16 @@ export type GalleryCategory =
 
 export const galleryCategories: GalleryCategory[] = [
   'All',
+  'Anatomy Diagrams',
+  'Botany and Zoology',
   'Intermediate MPC',
   'Intermediate BiPC',
   'Engineering',
-  'Pharmacy',
   'MBBS',
+  'Physics and Chemistry',
+  'Pharmacy',
   'Nursing',
   'Degree and PG',
-  'Anatomy Diagrams',
-  'Botany and Zoology',
-  'Physics and Chemistry',
   'Handwritten Assignments',
   'Projects',
 ];
@@ -51,6 +52,8 @@ export type BlueprintVariant =
   | 'handwritten-sheet'
   | 'project-report';
 
+export type DiagramShowcaseGroup = 'anatomy' | 'botany-zoology' | 'engineering';
+
 export interface GalleryItem {
   id: string;
   title: string;
@@ -62,9 +65,337 @@ export interface GalleryItem {
   imageUrl?: string;
   isPlaceholder: boolean;
   featuredInRecords?: boolean;
+  diagramGroup?: DiagramShowcaseGroup;
 }
 
 export const galleryItems: GalleryItem[] = [
+  // =========================================================================
+  // REAL HAND-DRAWN ANATOMY & MEDICAL PHYSIOLOGY DIAGRAMS (UPLOADED PHOTOS)
+  // =========================================================================
+  {
+    id: 'diag-anatomy-heart-circulatory',
+    title: 'Human Circulatory System (Heart) — Hand-Drawn Pencil Diagram',
+    category: 'Anatomy Diagrams',
+    additionalCategories: ['MBBS', 'Nursing', 'Intermediate BiPC'],
+    subtitle: 'Original Hand-Drawn Diagram · Inside Practical Record Book',
+    description:
+      'Detailed pencil sketch of the human heart and circulatory flow with right/left chamber arrows, neat pointer lines, and clear anatomical labels inside a practical record book.',
+    blueprintVariant: 'anatomy-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.28_PM__1__7ed079fe.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'anatomy',
+  },
+  {
+    id: 'diag-anatomy-digestive-record',
+    title: 'Human Digestive System — Anatomy Diagram & Handwritten Record Page',
+    category: 'Anatomy Diagrams',
+    additionalCategories: ['MBBS', 'Nursing', 'Intermediate BiPC', 'Botany and Zoology'],
+    subtitle: 'Original Record Page · Diagram Paired with Neat Notes',
+    description:
+      'Complete labelled diagram of the human digestive tract drawn on the unruled page directly facing neatly handwritten experiment theory in blue ink.',
+    blueprintVariant: 'anatomy-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.29_PM__1__21a181a0.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'anatomy',
+  },
+  {
+    id: 'diag-anatomy-male-reproductive',
+    title: 'Male Reproductive System — Labelled Anatomy Record Page',
+    category: 'Anatomy Diagrams',
+    additionalCategories: ['MBBS', 'Nursing', 'Intermediate BiPC'],
+    subtitle: 'Original Work · Clean Medical Labelling & Handwriting',
+    description:
+      'Neatly proportioned pencil anatomy illustration of male reproductive organs with straight horizontal labels beside structured handwritten practical notes.',
+    blueprintVariant: 'anatomy-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.29_PM__2__8fa512bf.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'anatomy',
+  },
+  {
+    id: 'diag-anatomy-female-reproductive',
+    title: 'Female Reproductive System — Labelled Anatomy Record Page',
+    category: 'Anatomy Diagrams',
+    additionalCategories: ['MBBS', 'Nursing', 'Intermediate BiPC'],
+    subtitle: 'Original Work · MBBS, Nursing & BiPC Practical Standard',
+    description:
+      'Accurate anatomical diagram of female reproductive organs drawn cleanly in pencil opposite neatly ruled handwritten record text.',
+    blueprintVariant: 'anatomy-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.29_PM_bc0b13cb.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'anatomy',
+  },
+  {
+    id: 'diag-physio-sphygmomanometer',
+    title: 'Sphygmomanometer (Recording of Blood Pressure) — Medical Physiology',
+    category: 'Anatomy Diagrams',
+    additionalCategories: ['MBBS', 'Nursing', 'Pharmacy'],
+    subtitle: 'Medical Physiology Lab Record · Apparatus & Handwritten Procedure',
+    description:
+      'Hand-drawn Sphygmomanometer apparatus diagram with cuff, mercury manometer, and inflation bulb paired with clean medical physiology record notes.',
+    blueprintVariant: 'mbbs-anatomy',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.30_PM__1__21229015.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'anatomy',
+  },
+  {
+    id: 'diag-physio-haemoglobinometer',
+    title: "Sahli's Haemoglobinometer — Medical Physiology Practical Record",
+    category: 'Anatomy Diagrams',
+    additionalCategories: ['MBBS', 'Nursing', 'Pharmacy'],
+    subtitle: 'Medical Physiology Record · Pipette, Comparator & Tube Sketch',
+    description:
+      "Clean hand-drawn Sahli's Haemoglobinometer diagram including graduated tube, Hb pipette, and comparator box facing handwritten aim and procedure.",
+    blueprintVariant: 'mbbs-anatomy',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.30_PM_e7c0ccf5.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'anatomy',
+  },
+  {
+    id: 'diag-anatomy-squamous-epithelium',
+    title: 'Squamous Epithelium — Histology Hand-Drawn Sheet',
+    category: 'Anatomy Diagrams',
+    additionalCategories: ['MBBS', 'Intermediate BiPC', 'Botany and Zoology'],
+    subtitle: 'Original Histology Sheet · Nucleus & Cell Membrane Labels',
+    description:
+      'Crisp stippled pencil drawing of Squamous Epithelium tissue cells with neat borders and clear horizontal pointer labels.',
+    blueprintVariant: 'anatomy-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.23_PM_1e9f796b.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'anatomy',
+  },
+  {
+    id: 'diag-anatomy-digestive-viper-set',
+    title: 'Human Digestive System & Viper Specimen — Practical Diagram Sheets',
+    category: 'Anatomy Diagrams',
+    additionalCategories: ['Botany and Zoology', 'Intermediate BiPC'],
+    subtitle: 'Original Diagram Set · Zoology & Human Anatomy',
+    description:
+      'Dual practical diagram sheets showcasing detailed pencil shading on both Human Digestive System and Viper specimen drawings.',
+    blueprintVariant: 'anatomy-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.26_PM__1__acb930d3.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'anatomy',
+  },
+
+  // =========================================================================
+  // REAL HAND-DRAWN BOTANY & ZOOLOGY DIAGRAMS (UPLOADED PHOTOS)
+  // =========================================================================
+  {
+    id: 'diag-botany-dicot-root-sector',
+    title: 'T.S. of Dicot Root (Sector Enlarged) — Botany Diagram Sheet',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC', 'Degree and PG'],
+    subtitle: 'Original Botany Drawing · Root Hair, Epidermis, Xylem & Phloem',
+    description:
+      'Precision hand-drawn Botany transverse section of Dicot Root showing root hair, epidermis, cortex, endodermis, pericycle, metaxylem, protoxylem, and phloem.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.05_PM_a0093352.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-botany-pistia-offsets',
+    title: 'Pistia Offsets (Rosette of Leaves & Balancing Root) — Botany Sheet',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC', 'Degree and PG'],
+    subtitle: 'Original Botany Practical · Clean Pencil Shading & Labels',
+    description:
+      'Neat hand-drawn Botany diagram of Pistia highlighting rosette of leaves, offset runner, stolon, and balancing root pockets.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.04_PM_6d1f5f99.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-zoology-aranea-spider',
+    title: 'Aranea (Spider) — Labelled Zoology Diagram Sheet',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC', 'Degree and PG'],
+    subtitle: 'Original Zoology Drawing · Pedipalp, Chelicera & Prosoma',
+    description:
+      'Sharp pencil specimen drawing of Aranea (Spider) on bordered practical sheet with neat aligned labels for eyes, pedipalp, chelicera, prosoma, opisthosoma, and walking legs.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.04.59_PM__1__45539715.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-zoology-metridium-anemone',
+    title: 'Metridium (Sea-Anemone) — Stippled Zoology Diagram Sheet',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC', 'Degree and PG'],
+    subtitle: 'Original Zoology Practical · Tentacles, Oral Disc & Column',
+    description:
+      'Detailed stipple-shaded Zoology diagram of Metridium (Sea-Anemone) labelling tentacles, oral disc, mouth, capitulum, collar, column, limbus, and pedal disc.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.04.59_PM_a63839bf.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-zoology-bee-castes',
+    title: 'Worker Bee, Drones & Queen Bee — Comparative Zoology Sheet',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC', 'Degree and PG'],
+    subtitle: 'Original 3-Specimen Sheet · Head, Thorax, Wings & Abdomen',
+    description:
+      'Comparative hand-drawn Zoology sheet depicting Worker Bee, Drone, and Queen Bee side by side with uniform labelling on a clean bordered record page.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.00_PM_c8c88717.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-zoology-honey-bee',
+    title: 'Honey Bee — Detailed Entomology Zoology Diagram',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC', 'Degree and PG'],
+    subtitle: 'Original Practical Drawing · Clean Symmetry & Labels',
+    description:
+      'Fine-line pencil drawing of Honey Bee morphology prepared neatly for Intermediate BiPC and B.Sc Zoology practical record submission.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.01_PM_f50c2692.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-bio-four-sheet-set',
+    title: '4-Sheet Biology Set — Amoeba, Euglena, Paramecium & Squamous Epithelium',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC', 'Degree and PG', 'Anatomy Diagrams'],
+    subtitle: 'Complete Practical Diagram Pack · Consistent Quality Across Sheets',
+    description:
+      'Four freshly completed biology practical sheets showing uniform pencil work, clean margins, and crisp labelling across Amoeba, Euglena, Paramecium, and Squamous Epithelium.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.28_PM_d53841a1.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-zoology-amoeba',
+    title: 'Amoeba — Protozoa Labelled Practical Diagram',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC'],
+    subtitle: 'Original Work · Pseudopodium, Nucleus & Contractile Vacuole',
+    description:
+      'Clean stippled pencil drawing of Amoeba with horizontal right and left labels for pseudopodium, ectoplasm, plasmalemma, food vacuole, nucleus, and contractile vacuole.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.22_PM_fa84ae13.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-zoology-euglena',
+    title: 'Euglena — Labelled Biology Practical Sheet',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC'],
+    subtitle: 'Original Work · Flagellum, Stigma, Chloroplasts & Nucleus',
+    description:
+      'Crisp pencil diagram of Euglena drawn cleanly inside a bordered practical sheet with straight pointer labels.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.20_PM_434d60e0.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-zoology-paramecium',
+    title: 'Paramecium — Ciliate Protozoa Practical Diagram',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC'],
+    subtitle: 'Original Work · Cilia, Oral Groove & Macronucleus Labels',
+    description:
+      'Accurate pencil illustration of Paramecium with uniform ciliary border and clear anatomical pointer lines.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.24_PM_7ca7daea.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-zoology-frog-pigeon',
+    title: 'Frog (Rana tigrina) & Pigeon (Columba livia) — Zoology Sheets',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC', 'Degree and PG'],
+    subtitle: 'Original Vertebrate Diagrams · Neat Shading & Borders',
+    description:
+      'Hand-drawn vertebrate Zoology practical sheets featuring Frog and Pigeon specimen drawings with clean labels.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.24_PM__1__08fa64b8.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-zoology-labeo-catla-frog',
+    title: 'Labeo, Catla Catla & Frog — Complete Zoology Specimen Sheets',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC', 'Degree and PG'],
+    subtitle: 'Original Work · Pisces & Amphibia Practical Drawings',
+    description:
+      'Completed set of Zoology specimen diagrams covering Labeo, Catla Catla, and Frog ready for practical file binding.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.24_PM__2__01e6d2b3.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-zoology-viper-labeo',
+    title: 'Viper, Labeo & Frog — Vertebrate Zoology Record Sheets',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC', 'Degree and PG'],
+    subtitle: 'Original Work · Consistent Pencil Detailing',
+    description:
+      'Vertebrate specimen drawing set including Viper, Labeo, and Frog prepared on bordered practical record sheets.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.25_PM__1__ed97903e.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+  {
+    id: 'diag-zoology-palaemon-aranea',
+    title: 'Palaemon (Prawn) & Aranea — Arthropoda Zoology Sheets',
+    category: 'Botany and Zoology',
+    additionalCategories: ['Intermediate BiPC', 'Degree and PG'],
+    subtitle: 'Original Work · Arthropoda Practical Series',
+    description:
+      'Detailed Arthropoda specimen drawings of Palaemon (Freshwater Prawn) and Aranea drawn by hand with crisp labelling.',
+    blueprintVariant: 'bio-diagram',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.25_PM_724f88d6.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'botany-zoology',
+  },
+
+  // =========================================================================
+  // REAL ENGINEERING TECHNICAL DIAGRAMS & OPEN RECORD BOOKS
+  // =========================================================================
+  {
+    id: 'diag-engg-open-circuits',
+    title: 'Engineering Practical Records — Open Pages with Pencil Circuit Diagrams',
+    category: 'Engineering',
+    additionalCategories: ['Physics and Chemistry'],
+    subtitle: 'Original Open Record Books · Neat Handwriting & Wiring Schematics',
+    description:
+      'Open Engineering practical record books showing ruler-drawn circuit & wiring diagrams on the left blank page paired with clean handwritten experiments on the right.',
+    blueprintVariant: 'engineering-lab',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.27_PM_af07b8a6.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'engineering',
+    featuredInRecords: true,
+  },
+  {
+    id: 'diag-engg-completed-stacks',
+    title: 'Completed Engineering Lab Record Book Stacks — Ready for Delivery',
+    category: 'Engineering',
+    subtitle: 'Original Batch · Starting at ₹400 per Record',
+    description:
+      'Freshly completed stacks of bound Engineering college practical record books checked and arranged for pickup and Rapido delivery in Hyderabad.',
+    blueprintVariant: 'engineering-lab',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.27_PM__1__ce12a75b.jpeg',
+    isPlaceholder: false,
+    diagramGroup: 'engineering',
+  },
+
+  // =========================================================================
+  // EXISTING 12 REAL PRACTICAL RECORD PHOTOS
+  // =========================================================================
   {
     id: 'inter-bipc-diagrams-01',
     title: 'Intermediate BiPC & MPC Records with Hand-Drawn Diagrams',
@@ -77,6 +408,7 @@ export const galleryItems: GalleryItem[] = [
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.02.09_PM__2__48c4986c.jpeg',
     isPlaceholder: false,
     featuredInRecords: true,
+    diagramGroup: 'botany-zoology',
   },
   {
     id: 'inter-readymade-spread-01',
@@ -215,6 +547,10 @@ export const galleryItems: GalleryItem[] = [
     isPlaceholder: false,
     featuredInRecords: false,
   },
+
+  // =========================================================================
+  // HONEST CATEGORY PREVIEW SLOTS (ONLY FOR CATEGORIES WITHOUT UPLOADED PHOTOS)
+  // =========================================================================
   {
     id: 'pharm-record-slot',
     title: 'Pharmacy Practical Record Layout',
@@ -246,16 +582,6 @@ export const galleryItems: GalleryItem[] = [
     isPlaceholder: true,
   },
   {
-    id: 'anatomy-diag-slot',
-    title: 'Labelled Anatomy Diagram Sheet',
-    category: 'Anatomy Diagrams',
-    subtitle: 'Category Preview · Ask on WhatsApp for Latest Photos',
-    description:
-      'Hand-drawn anatomy illustrations with clean proportions and aligned right-side labelling for medical and nursing records.',
-    blueprintVariant: 'anatomy-diagram',
-    isPlaceholder: true,
-  },
-  {
     id: 'handwritten-sheet-slot',
     title: 'Handwritten A4 Assignment Sample',
     category: 'Handwritten Assignments',
@@ -280,6 +606,14 @@ export const galleryItems: GalleryItem[] = [
 export const featuredRecordPhotos = galleryItems.filter(
   (item) => item.featuredInRecords && item.imageUrl && !item.isPlaceholder,
 );
+
+export const featuredDiagramPhotos = galleryItems.filter(
+  (item) => Boolean(item.diagramGroup) && Boolean(item.imageUrl) && !item.isPlaceholder,
+);
+
+export const realPhotoCount = galleryItems.filter(
+  (item) => Boolean(item.imageUrl) && !item.isPlaceholder,
+).length;
 
 export function matchesGalleryCategory(item: GalleryItem, category: GalleryCategory): boolean {
   if (category === 'All') return true;
