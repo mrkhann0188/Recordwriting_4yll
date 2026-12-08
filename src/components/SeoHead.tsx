@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { siteConfig } from '../config/siteConfig';
 
 interface SeoHeadProps {
   title: string;
@@ -33,19 +34,26 @@ export function SeoHead({
   useEffect(() => {
     document.title = title;
 
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    const ogImageUrl = `${window.location.origin}${siteConfig.logoPath}`;
+
     upsertMetaTag('meta[name="description"]', 'name', 'description', description);
     upsertMetaTag('meta[property="og:type"]', 'property', 'og:type', ogType);
+    upsertMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', siteConfig.businessName);
+    upsertMetaTag('meta[property="og:locale"]', 'property', 'og:locale', 'en_IN');
     upsertMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
     upsertMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
+    upsertMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    upsertMetaTag('meta[property="og:image"]', 'property', 'og:image', ogImageUrl);
+
+    upsertMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
     upsertMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
     upsertMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+    upsertMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', ogImageUrl);
 
     if (keywords) {
       upsertMetaTag('meta[name="keywords"]', 'name', 'keywords', keywords);
     }
-
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
-    upsertMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
 
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {

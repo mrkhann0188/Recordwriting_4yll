@@ -34,7 +34,7 @@ export function FloatingContactButtons() {
           onClick={scrollToTop}
           aria-label="Back to top"
           title="Back to top"
-          className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#FFFFFF] border border-[#142B52]/20 text-[#142B52] shadow-lg shadow-[#142B52]/20 hover:bg-[#FFF6E8] hover:border-[#D5A642] transition-all duration-150 hover:-translate-y-0.5"
+          className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#F7F0E8] border border-[#17243D]/20 text-[#17243D] shadow-lg shadow-[#17243D]/20 hover:bg-[#F2DCE6] hover:border-[#D94F87] transition-all duration-150 hover:-translate-y-0.5"
         >
           <ArrowUp className="w-4 h-4" aria-hidden="true" />
         </button>
@@ -45,9 +45,9 @@ export function FloatingContactButtons() {
         href={siteConfig.telHref}
         aria-label={`Call ${siteConfig.businessName} at ${siteConfig.whatsappRawDisplay}`}
         title={`Call ${siteConfig.displayPhone}`}
-        className="inline-flex items-center justify-center gap-1.5 h-11 px-3.5 rounded-full bg-[#142B52] border border-[#D5A642]/70 text-[#FFFFFF] text-xs sm:text-sm font-semibold shadow-lg shadow-[#142B52]/25 hover:bg-[#244A7C] transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
+        className="inline-flex items-center justify-center gap-1.5 h-11 px-3.5 rounded-full bg-[#17243D] border border-[#C5A46D]/70 text-[#F7F0E8] text-xs sm:text-sm font-semibold shadow-lg shadow-[#17243D]/25 hover:bg-[#233558] transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
       >
-        <Phone className="w-4 h-4 text-[#D5A642] shrink-0" aria-hidden="true" />
+        <Phone className="w-4 h-4 text-[#C5A46D] shrink-0" aria-hidden="true" />
         <span className="hidden sm:inline">Call Now</span>
       </a>
 

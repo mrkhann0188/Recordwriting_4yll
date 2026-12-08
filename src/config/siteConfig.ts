@@ -4,6 +4,11 @@
  * and they automatically update across every button, form, header, and footer.
  */
 
+import heroDeskImg from '../assets/images/hero_academic_desk_1796415433071.jpg';
+import practicalRecordsImg from '../assets/images/practical_records_desk_1796415433521.jpg';
+import thesisVolumesImg from '../assets/images/thesis_bound_volumes_1796415434096.jpg';
+import onlineWorkspaceImg from '../assets/images/online_study_workspace_1796415435389.jpg';
+
 const rawWhatsApp =
   import.meta.env.VITE_WHATSAPP_NUMBER?.replace(/\D/g, '') || '918019612300';
 
@@ -94,12 +99,12 @@ export const siteConfig = {
     'Custom University Format',
   ],
 
-  // Editorial visual assets generated for layout sections (never presented as customer orders)
+  // Editorial visual assets bundled cleanly via Vite (never presented as customer orders)
   editorialImages: {
-    heroDesk: '/src/assets/images/hero_academic_desk_1796415433071.jpg',
-    practicalRecords: '/src/assets/images/practical_records_desk_1796415433521.jpg',
-    thesisVolumes: '/src/assets/images/thesis_bound_volumes_1796415434096.jpg',
-    onlineWorkspace: '/src/assets/images/online_study_workspace_1796415435389.jpg',
+    heroDesk: heroDeskImg,
+    practicalRecords: practicalRecordsImg,
+    thesisVolumes: thesisVolumesImg,
+    onlineWorkspace: onlineWorkspaceImg,
   },
 } as const;
 

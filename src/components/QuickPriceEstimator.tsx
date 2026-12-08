@@ -9,15 +9,18 @@ interface EstimatorOption {
   unitLabel: string;
   startingRate: number | null;
   turnaroundNote: string;
+  explanation: string;
 }
 
 const estimatorOptions: EstimatorOption[] = [
   {
     id: 'record-writing',
-    label: 'Record Writing',
+    label: 'Practical Records',
     unitLabel: 'record',
     startingRate: 400,
     turnaroundNote: 'Same-day / 24-hour delivery available for one 100-page record.',
+    explanation:
+      'Starting estimate covers standard practical record writing. Final quote varies with page count, diagrams, graphs, and urgency.',
   },
   {
     id: 'handwritten-assignment',
@@ -25,6 +28,8 @@ const estimatorOptions: EstimatorOption[] = [
     unitLabel: 'assignment',
     startingRate: 50,
     turnaroundNote: 'Fast turnaround completed within hours.',
+    explanation:
+      'Starting estimate for neat handwritten sheets or booklets. Final quote depends on answer length, diagrams, and subject.',
   },
   {
     id: 'online-assignment',
@@ -32,26 +37,43 @@ const estimatorOptions: EstimatorOption[] = [
     unitLabel: 'assignment',
     startingRate: 50,
     turnaroundNote: 'Typed Word/PDF/coding files delivered online in hours.',
+    explanation:
+      'Separate digital coursework service. Final price depends on word count, technical/coding scope, and formatting rubric.',
+  },
+  {
+    id: 'major-minor-projects',
+    label: 'Major & Minor Project Support',
+    unitLabel: 'project',
+    startingRate: null,
+    turnaroundNote: 'Research guidance, report formatting, PPT & referencing.',
+    explanation:
+      'Quoted individually after reviewing your project guidelines, report chapters, PPT count, and referencing standard.',
   },
   {
     id: 'thesis-dissertation',
     label: 'Thesis & Dissertation',
-    unitLabel: 'project',
+    unitLabel: 'thesis',
     startingRate: null,
-    turnaroundNote: 'Dedicated PG, Medical & PhD division.',
+    turnaroundNote: 'Dedicated PG, Medical & PhD documentation division.',
+    explanation:
+      'Custom quotation tailored to chapter volume, statistical tables, university formatting template, and citation style.',
   },
   {
-    id: 'projects-specialized',
-    label: 'Projects, Diagrams & Charts',
-    unitLabel: 'item',
+    id: 'diagrams-charts',
+    label: 'Diagrams, Charts & Documents',
+    unitLabel: 'set',
     startingRate: null,
-    turnaroundNote: 'Custom scope evaluated from syllabus/guidelines.',
+    turnaroundNote: 'Anatomy, Botany, Zoology, Engineering diagrams & formatting.',
+    explanation:
+      'Quoted upfront based on total diagram count, detail level, sheet/chart size, and submission timeline.',
   },
 ];
 
+const QUICK_QTY_PRESETS = [1, 2, 3, 5];
+
 /**
- * Price Calculator styled on Soft Blue (#EAF1FA) background with Pure White (#FFFFFF) calculator panel,
- * Deep Navy (#142B52) text, and Elegant Gold (#D5A642) price highlights.
+ * Quick Price Estimator styled on Warm Cream (#F7F0E8) background with contrasting pastel
+ * option cards, Blush Pink (#F2DCE6) estimate panel, Deep Navy (#17243D) headings, and Dusty Rose (#D94F87) primary CTA.
  */
 export function QuickPriceEstimator() {
   const [selectedId, setSelectedId] = useState<string>('record-writing');
@@ -74,12 +96,12 @@ export function QuickPriceEstimator() {
       '',
       `*Service:* ${selected.label}`,
       `*Quantity:* ${safeQuantity} ${selected.unitLabel}${safeQuantity > 1 ? 's' : ''}`,
-      pagesNote.trim() ? `*Approx. Pages:* ${pagesNote.trim()}` : null,
+      pagesNote.trim() ? `*Approx. Pages / Scope:* ${pagesNote.trim()}` : null,
       estimatedStartingTotal !== null
-        ? `*Estimated Starting Amount:* ₹${estimatedStartingTotal.toLocaleString('en-IN')} (₹${selected.startingRate} × ${safeQuantity})`
-        : '*Quote Type:* Custom Quotation Requested',
+        ? `*Estimated Starting Amount:* ₹${estimatedStartingTotal.toLocaleString('en-IN')} (Starting ₹${selected.startingRate} × ${safeQuantity} — estimate only)`
+        : '*Quote Type:* Customized Quotation Requested',
       '',
-      'Please confirm the final pricing and availability.',
+      'Please share the confirmed final quotation and availability.',
     ].filter(Boolean) as string[];
     return buildWhatsAppUrl(lines.join('\n'));
   }, [selected, safeQuantity, pagesNote, estimatedStartingTotal]);
@@ -88,7 +110,7 @@ export function QuickPriceEstimator() {
     <section
       id="price-estimator"
       aria-labelledby="price-estimator-heading"
-      className="py-16 sm:py-20 bg-[#EAF1FA] text-[#202938] border-y border-[#142B52]/10"
+      className="py-16 sm:py-20 bg-[#F7F0E8] text-[#302B32] border-y border-[#17243D]/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
@@ -96,26 +118,34 @@ export function QuickPriceEstimator() {
             {/* Left Controls */}
             <div className="lg:col-span-7 flex flex-col justify-between">
               <div>
-                <p className="text-xs font-semibold text-[#D5A642]">Quick Price Estimator</p>
+                <p className="text-xs font-semibold text-[#D94F87] uppercase tracking-wider">
+                  Quick Price Estimator
+                </p>
                 <h2
                   id="price-estimator-heading"
-                  className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#142B52] tracking-tight"
+                  className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#17243D] tracking-tight"
                 >
-                  Calculate Your Starting Estimate in Seconds
+                  Check Estimated Starting Prices Before You Enquire
                 </h2>
-                <p className="mt-3 text-sm sm:text-base text-[#667085] leading-relaxed max-w-2xl">
-                  Choose a service and enter your quantity to check transparent starting rates
-                  before messaging us on WhatsApp. No automatic payment or binding order is created.
+                <p className="mt-3 text-sm sm:text-base text-[#625966] leading-relaxed max-w-2xl">
+                  Select your service and quantity to view transparent starting estimates—or request
+                  a customized quotation for projects, diagrams, and thesis documentation.
                 </p>
 
-                {/* Service Choice Grid */}
+                {/* Service Choice Grid — Coloured Contrasting Cards */}
                 <div className="mt-6">
-                  <span className="block text-xs font-semibold text-[#142B52] mb-2.5">
-                    1. Select Service
+                  <span className="block text-xs font-semibold text-[#17243D] mb-2.5">
+                    1. Choose Service Category
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {estimatorOptions.map((opt) => {
+                    {estimatorOptions.map((opt, idx) => {
                       const active = opt.id === selected.id;
+                      const inactiveTone =
+                        idx % 3 === 0
+                          ? 'bg-[#DDE5F1]'
+                          : idx % 3 === 1
+                            ? 'bg-[#E9DFF0]'
+                            : 'bg-[#E7E0D5]';
                       return (
                         <button
                           key={opt.id}
@@ -123,19 +153,19 @@ export function QuickPriceEstimator() {
                           onClick={() => setSelectedId(opt.id)}
                           className={`text-left px-4 py-3.5 rounded-xl border transition-all ${
                             active
-                              ? 'bg-[#142B52] border-[#142B52] text-[#FFFFFF] shadow-sm'
-                              : 'bg-[#FFFFFF] border-[#142B52]/12 text-[#142B52] hover:border-[#D5A642]'
+                              ? 'bg-[#17243D] border-[#17243D] text-[#F7F0E8] shadow-md'
+                              : `${inactiveTone} border-[#17243D]/15 text-[#17243D] hover:border-[#D94F87] shadow-xs`
                           }`}
                         >
                           <span className="block text-sm font-semibold">{opt.label}</span>
                           <span
                             className={`mt-0.5 block text-xs tabular-nums font-medium ${
-                              active ? 'text-[#D5A642]' : 'text-[#244A7C]'
+                              active ? 'text-[#F2DCE6]' : 'text-[#625966]'
                             }`}
                           >
                             {opt.startingRate !== null
-                              ? `Starting at ₹${opt.startingRate} / ${opt.unitLabel}`
-                              : 'Request a custom quotation'}
+                              ? `Starting from ₹${opt.startingRate} / ${opt.unitLabel}`
+                              : 'Customized quotation'}
                           </span>
                         </button>
                       );
@@ -145,19 +175,37 @@ export function QuickPriceEstimator() {
 
                 {/* Quantity & Pages Row */}
                 <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label
-                      htmlFor="estimator-quantity"
-                      className="block text-xs font-semibold text-[#142B52] mb-2"
-                    >
-                      2. Enter Quantity ({selected.unitLabel}s)
-                    </label>
+                  <div className="rounded-xl bg-[#DDE5F1] border border-[#17243D]/15 p-3.5">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <label
+                        htmlFor="estimator-quantity"
+                        className="text-xs font-semibold text-[#17243D]"
+                      >
+                        2. Quantity ({selected.unitLabel}s)
+                      </label>
+                      <div className="flex items-center gap-1">
+                        {QUICK_QTY_PRESETS.map((preset) => (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => setQuantity(preset)}
+                            className={`px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums border transition-colors ${
+                              safeQuantity === preset
+                                ? 'bg-[#17243D] text-[#F7F0E8] border-[#17243D]'
+                                : 'bg-[#F7F0E8] text-[#17243D] border-[#17243D]/15 hover:border-[#D94F87]'
+                            }`}
+                          >
+                            {preset}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                         aria-label="Decrease quantity"
-                        className="w-11 h-11 rounded-xl bg-[#FFFFFF] border border-[#142B52]/15 text-[#142B52] hover:border-[#D5A642] flex items-center justify-center transition-colors shrink-0"
+                        className="w-11 h-11 rounded-xl bg-[#F7F0E8] border border-[#17243D]/20 text-[#17243D] hover:bg-[#F2DCE6] hover:border-[#D94F87] flex items-center justify-center transition-colors shrink-0"
                       >
                         <Minus className="w-4 h-4" aria-hidden="true" />
                       </button>
@@ -171,105 +219,113 @@ export function QuickPriceEstimator() {
                           const parsed = parseInt(e.target.value, 10);
                           setQuantity(Number.isNaN(parsed) ? 1 : Math.max(1, Math.min(100, parsed)));
                         }}
-                        className="w-full h-11 px-4 rounded-xl bg-[#FFFFFF] border border-[#142B52]/15 text-center text-base font-semibold text-[#142B52] tabular-nums focus:border-[#D5A642]"
+                        className="w-full h-11 px-4 rounded-xl bg-[#F7F0E8] border border-[#17243D]/20 text-center text-base font-semibold text-[#17243D] tabular-nums focus:border-[#D94F87]"
                       />
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => Math.min(100, q + 1))}
                         aria-label="Increase quantity"
-                        className="w-11 h-11 rounded-xl bg-[#FFFFFF] border border-[#142B52]/15 text-[#142B52] hover:border-[#D5A642] flex items-center justify-center transition-colors shrink-0"
+                        className="w-11 h-11 rounded-xl bg-[#F7F0E8] border border-[#17243D]/20 text-[#17243D] hover:bg-[#F2DCE6] hover:border-[#D94F87] flex items-center justify-center transition-colors shrink-0"
                       >
                         <Plus className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
 
-                  <div>
+                  <div className="rounded-xl bg-[#E7E0D5] border border-[#17243D]/15 p-3.5">
                     <label
                       htmlFor="estimator-pages"
-                      className="block text-xs font-semibold text-[#142B52] mb-2"
+                      className="block text-xs font-semibold text-[#17243D] mb-2"
                     >
-                      3. Approx. Pages <span className="text-[#667085] font-normal">(optional)</span>
+                      3. Pages / Scope <span className="text-[#625966] font-normal">(optional)</span>
                     </label>
                     <input
                       id="estimator-pages"
                       type="text"
                       value={pagesNote}
                       onChange={(e) => setPagesNote(e.target.value)}
-                      placeholder="e.g., 100 pages per record"
-                      className="w-full h-11 px-4 rounded-xl bg-[#FFFFFF] border border-[#142B52]/15 text-sm text-[#202938] placeholder:text-[#667085]/70 focus:border-[#D5A642] tabular-nums"
+                      placeholder="e.g., 100 pages, 12 diagrams"
+                      className="w-full h-11 px-4 rounded-xl bg-[#F7F0E8] border border-[#17243D]/20 text-sm text-[#302B32] placeholder:text-[#625966]/70 focus:border-[#D94F87] tabular-nums"
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Pure White Estimate Result Panel */}
-            <div className="lg:col-span-5 rounded-2xl bg-[#FFFFFF] border border-[#142B52]/12 p-6 sm:p-7 flex flex-col justify-between shadow-lg shadow-[#142B52]/8">
+            {/* Right Blush Pink Estimate Result Panel */}
+            <div className="lg:col-span-5 rounded-2xl bg-[#F2DCE6] border border-[#17243D]/15 p-6 sm:p-7 flex flex-col justify-between shadow-lg shadow-[#17243D]/10">
               <div>
-                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#142B52]/10">
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#142B52]">
-                    <Calculator className="w-4 h-4 text-[#D5A642]" aria-hidden="true" />
+                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#17243D]/15">
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#17243D]">
+                    <Calculator className="w-4 h-4 text-[#D94F87]" aria-hidden="true" />
                     <span>Starting Price Estimate</span>
                   </span>
-                  <span className="text-xs font-medium text-[#667085]">{selected.label}</span>
+                  <span className="text-xs font-medium text-[#625966] text-right">
+                    {selected.label}
+                  </span>
                 </div>
 
                 {estimatedStartingTotal !== null ? (
-                  <div className="mt-6">
-                    <p className="text-xs text-[#667085]">
-                      Starting price × Quantity (₹{selected.startingRate} × {safeQuantity})
+                  <div className="mt-5 rounded-xl bg-[#F7F0E8] border border-[#17243D]/15 p-5 shadow-xs">
+                    <p className="text-xs text-[#625966]">
+                      Estimated starting rate (₹{selected.startingRate} × {safeQuantity}{' '}
+                      {selected.unitLabel}
+                      {safeQuantity > 1 ? 's' : ''})
                     </p>
-                    <p className="mt-2 font-display text-4xl sm:text-5xl font-semibold text-[#D5A642] tabular-nums">
+                    <p className="mt-2 font-display text-4xl sm:text-5xl font-semibold text-[#17243D] tabular-nums">
                       ₹{estimatedStartingTotal.toLocaleString('en-IN')}
-                      <span className="text-base font-sans font-semibold text-[#142B52] ml-1.5">
-                        starting
+                      <span className="text-base font-sans font-semibold text-[#D94F87] ml-1.5">
+                        starting*
                       </span>
                     </p>
-                    <p className="mt-3 text-xs text-[#244A7C] font-semibold">
+                    <p className="mt-3 text-xs text-[#17243D] font-semibold">
                       {selected.turnaroundNote}
+                    </p>
+                    <p className="mt-2 text-xs text-[#625966] leading-relaxed">
+                      {selected.explanation}
                     </p>
                   </div>
                 ) : (
-                  <div className="mt-6 rounded-xl bg-[#FFF6E8] border border-[#F5EBDD] p-5">
-                    <div className="flex items-center gap-2 text-[#142B52] font-semibold text-sm">
-                      <FileText className="w-4 h-4 text-[#D5A642] shrink-0" aria-hidden="true" />
-                      <span>Request a custom quotation.</span>
+                  <div className="mt-5 rounded-xl bg-[#F7F0E8] border border-[#17243D]/15 p-5 shadow-xs">
+                    <div className="flex items-center gap-2 text-[#17243D] font-semibold text-sm">
+                      <FileText className="w-4 h-4 text-[#D94F87] shrink-0" aria-hidden="true" />
+                      <span>Customized Quotation Required</span>
                     </div>
-                    <p className="mt-2 text-xs sm:text-sm text-[#667085] leading-relaxed">
-                      Thesis, dissertation, academic projects, diagrams, and specialized work are
-                      quoted transparently upfront once you share your guidelines and page scope on
-                      WhatsApp.
+                    <p className="mt-2 text-xs sm:text-sm text-[#625966] leading-relaxed">
+                      {selected.explanation}
+                    </p>
+                    <p className="mt-2 text-xs font-semibold text-[#17243D]">
+                      {selected.turnaroundNote}
                     </p>
                   </div>
                 )}
 
-                <div className="mt-6 rounded-xl bg-[#FFF6E8] border border-[#F5EBDD] p-4 flex items-start gap-2.5 text-xs text-[#202938] leading-relaxed">
-                  <Info className="w-4 h-4 text-[#D5A642] shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="mt-4 rounded-xl bg-[#E7E0D5] border border-[#17243D]/15 p-4 flex items-start gap-2.5 text-xs text-[#302B32] leading-relaxed">
+                  <Info className="w-4 h-4 text-[#17243D] shrink-0 mt-0.5" aria-hidden="true" />
                   <p>
-                    Final pricing may vary depending on subject, pages, complexity and requirements.
-                    This is only an estimated starting price.
+                    <strong>Estimate Notice:</strong> Shown amounts are starting estimates only, not
+                    a final confirmed quotation. Final pricing is confirmed transparently on
+                    WhatsApp after reviewing your subject, pages, diagrams, and deadline.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-[#142B52]/10 space-y-2.5">
+              <div className="mt-6 pt-5 border-t border-[#17243D]/15 space-y-2.5">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#D5A642] text-[#142B52] text-sm font-semibold hover:bg-[#c69734] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#D94F87] text-[#FFFFFF] text-sm font-semibold hover:bg-[#BE3B72] transition-colors shadow-md shadow-[#D94F87]/20"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>
                     {estimatedStartingTotal !== null
-                      ? 'Send Estimate on WhatsApp'
+                      ? 'Confirm Exact Quote on WhatsApp'
                       : 'Request Custom Quotation on WhatsApp'}
                   </span>
                 </a>
-                <p className="text-[11px] text-center text-[#667085]">
-                  No payment is collected on this site. Pricing &amp; slot are confirmed first on
-                  WhatsApp.
+                <p className="text-[11px] text-center text-[#625966]">
+                  Zero upfront website payment · Confirm your exact quote on WhatsApp first.
                 </p>
               </div>
             </div>

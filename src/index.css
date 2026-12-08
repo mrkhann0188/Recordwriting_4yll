@@ -4,29 +4,30 @@
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  /* Official Record Writing 4YLL Three-Colour Academic Palette */
-  --color-brand-navy: #142B52;
-  --color-brand-royal: #244A7C;
-  --color-brand-softblue: #EAF1FA;
-  --color-brand-white: #FFFFFF;
-  --color-brand-cream: #FFF6E8;
-  --color-brand-beige: #F5EBDD;
-  --color-brand-gold: #D5A642;
-  --color-brand-ink: #202938;
-  --color-brand-muted: #667085;
+  /* Official Record Writing 4YLL High-Contrast Colour Palette */
+  --color-brand-navy: #17243D;
+  --color-brand-cream: #F7F0E8;
+  --color-brand-blush: #F2DCE6;
+  --color-brand-powder: #DDE5F1;
+  --color-brand-lavender: #E9DFF0;
+  --color-brand-gold: #C5A46D;
+  --color-brand-stone: #E7E0D5;
+  --color-brand-ink: #302B32;
+  --color-brand-muted: #625966;
+  --color-brand-rose: #D94F87;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FFFFFF;
-    color: #202938;
+    background-color: #F7F0E8;
+    color: #302B32;
   }
 
   body {
-    background-color: #FFFFFF;
-    color: #202938;
+    background-color: #F7F0E8;
+    color: #302B32;
   }
 
   h1, h2, h3, .font-display {
@@ -35,7 +36,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #D5A642;
+    outline: 2px solid #D94F87;
     outline-offset: 2px;
   }
 }

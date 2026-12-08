@@ -704,3 +704,96 @@ export const courseCategoriesOverview = [
     focus: 'B.Sc, B.Com, BBA, BCA, MBA, M.Sc records, assignments, and dissertation support.',
   },
 ];
+
+export interface ProjectSupportTrack {
+  id: 'major' | 'minor';
+  label: string;
+  title: string;
+  subtitle: string;
+  idealFor: string;
+  items: {
+    name: string;
+    detail: string;
+  }[];
+  whatsappMessage: string;
+}
+
+export const projectSupportTracks: ProjectSupportTrack[] = [
+  {
+    id: 'major',
+    label: 'Final-Year & Postgraduate Projects',
+    title: 'Major Project Support',
+    subtitle:
+      'Structured academic guidance, research documentation, formatting, and presentation preparation for major college and university capstone projects.',
+    idealFor: 'B.Tech Final Year · M.Tech · B.Pharm / Pharm.D · MBA · M.Sc · Degree Final Year',
+    items: [
+      {
+        name: 'Complete research guidance',
+        detail: 'Step-by-step roadmap covering problem framing, methodology planning, and milestone reviews.',
+      },
+      {
+        name: 'Research paper formatting',
+        detail: 'Formatting manuscripts to IEEE, Springer, Elsevier, or departmental conference templates.',
+      },
+      {
+        name: 'Thesis documentation',
+        detail: 'Structured multi-chapter compilation with front matter, declarations, TOC, and appendices.',
+      },
+      {
+        name: 'PPT designing',
+        detail: 'Clean, structured review and final-defense slide decks highlighting objectives and results.',
+      },
+      {
+        name: 'Project report formatting',
+        detail: 'Consistent typography, margins, figure/table numbering, and print-ready PDF assembly.',
+      },
+      {
+        name: 'Referencing support',
+        detail: 'Accurate citations and bibliographies aligned with APA, IEEE, MLA, Harvard, or Vancouver.',
+      },
+      {
+        name: 'Presentation preparation',
+        detail: 'Clear talking-point summaries and slide flow support to help you present confidently.',
+      },
+    ],
+    whatsappMessage:
+      'Hello Record Writing 4YLL, I would like to request a customized quotation for Major Project Support (research guidance, report formatting, PPT & documentation).',
+  },
+  {
+    id: 'minor',
+    label: 'Pre-Final & Semester Mini Projects',
+    title: 'Minor Project Support',
+    subtitle:
+      'Focused topic planning, clean documentation, and slide preparation for semester mini projects and departmental reviews.',
+    idealFor: 'Diploma · B.Tech 2nd/3rd Year · BCA / B.Sc · BBA / B.Com · Pharmacy Mini Projects',
+    items: [
+      {
+        name: 'Project topic guidance',
+        detail: 'Shortlisting practical, syllabus-relevant project topics suited to your stream and timeframe.',
+      },
+      {
+        name: 'Research documentation',
+        detail: 'Organized compilation of abstract, literature notes, methodology, and observed findings.',
+      },
+      {
+        name: 'Research paper formatting',
+        detail: 'Clean layout and template alignment for college seminar papers and mini-project summaries.',
+      },
+      {
+        name: 'PPT designing',
+        detail: 'Crisp, readable presentation slides tailored for internal review panels and viva sessions.',
+      },
+      {
+        name: 'Project report formatting',
+        detail: 'Uniform headings, index, spacing, diagrams, and clean binding-ready PDF export.',
+      },
+      {
+        name: 'Presentation preparation',
+        detail: 'Structured slide cues and concise project summary sheets for confident demonstration.',
+      },
+    ],
+    whatsappMessage:
+      'Hello Record Writing 4YLL, I would like to request a customized quotation for Minor Project Support (topic guidance, documentation, report formatting & PPT).',
+  },
+];
+

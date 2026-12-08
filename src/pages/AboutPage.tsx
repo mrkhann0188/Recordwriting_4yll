@@ -16,19 +16,19 @@ export function AboutPage() {
         keywords="About Record Writing 4YLL, Habsiguda Record Writing, Tarnaka Record Writing, Hyderabad Record Writing Service, Student Academic Assistance Telangana"
       />
 
-      {/* Header Band — Deep Navy to Royal Blue */}
-      <section className="bg-gradient-to-br from-[#142B52] via-[#1b3a6b] to-[#244A7C] text-[#FFFFFF] py-14 sm:py-18">
+      {/* Header Band — Deep Navy (#17243D) */}
+      <section className="bg-[#17243D] text-[#F7F0E8] py-14 sm:py-18 border-b border-[#C5A46D]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-8">
-              <p className="text-xs font-semibold text-[#D5A642]">
+              <p className="text-xs font-semibold text-[#C5A46D] uppercase tracking-wider">
                 Habsiguda, Tarnaka · {siteConfig.tagline}
               </p>
-              <h1 className="mt-2 font-display text-3xl sm:text-5xl font-semibold text-[#FFFFFF] tracking-tight">
-                About <span className="text-[#D5A642]">{siteConfig.businessName}</span>
+              <h1 className="mt-2 font-display text-3xl sm:text-5xl font-semibold text-[#F7F0E8] tracking-tight">
+                About <span className="text-[#F2DCE6]">{siteConfig.businessName}</span>
               </h1>
 
-              <div className="mt-6 space-y-4 text-base text-[#EAF1FA]/90 leading-relaxed max-w-3xl">
+              <div className="mt-6 space-y-4 text-base text-[#DDE5F1] leading-relaxed max-w-3xl">
                 <p>
                   {siteConfig.businessName} is an academic record writing and student assistance
                   service based at {siteConfig.location}. We provide support across Intermediate,
@@ -46,18 +46,18 @@ export function AboutPage() {
             </div>
 
             <div className="lg:col-span-4 flex flex-col items-center lg:items-end">
-              <div className="rounded-2xl bg-[#FFFFFF] text-[#202938] border border-[#D5A642] shadow-xl p-7 text-center w-full max-w-xs">
+              <div className="rounded-2xl bg-[#F7F0E8] text-[#302B32] border-2 border-[#C5A46D] shadow-xl p-7 text-center w-full max-w-xs">
                 <img
                   src={siteConfig.logoPath}
                   alt="Record Writing 4YLL official logo"
-                  className="w-28 h-28 mx-auto rounded-full object-cover ring-2 ring-[#D5A642] bg-white"
+                  className="w-28 h-28 mx-auto rounded-full object-cover ring-2 ring-[#C5A46D] bg-white"
                 />
-                <h2 className="mt-4 font-display text-xl font-semibold text-[#142B52]">
+                <h2 className="mt-4 font-display text-xl font-semibold text-[#17243D]">
                   {siteConfig.businessName}
                 </h2>
-                <p className="mt-1 text-xs font-semibold text-[#D5A642]">{siteConfig.tagline}</p>
-                <p className="mt-3 inline-flex items-start justify-center gap-1.5 text-xs text-[#667085]">
-                  <MapPin className="w-3.5 h-3.5 text-[#D5A642] shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="mt-1 text-xs font-semibold text-[#D94F87]">{siteConfig.tagline}</p>
+                <p className="mt-3 inline-flex items-start justify-center gap-1.5 text-xs text-[#625966]">
+                  <MapPin className="w-3.5 h-3.5 text-[#17243D] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{siteConfig.location}</span>
                 </p>
               </div>
@@ -66,13 +66,15 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 4 Structured Pillars — Pure White (#FFFFFF) with alternating Warm Cream & Soft Blue cards */}
-      <section className="py-16 bg-[#FFFFFF] text-[#202938]">
+      {/* 4 Structured Pillars — Warm Cream (#F7F0E8) with 4 Distinct Palette Cards */}
+      <section className="py-16 bg-[#F7F0E8] text-[#302B32]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article className="rounded-2xl bg-[#FFF6E8] border border-[#F5EBDD] p-7">
-            <span className="text-xs font-bold text-[#D5A642]">01</span>
-            <h2 className="mt-2 font-display text-2xl font-semibold text-[#142B52]">Our Services</h2>
-            <p className="mt-3 text-sm sm:text-base text-[#667085] leading-relaxed">
+          <article className="rounded-2xl bg-[#F2DCE6] border border-[#17243D]/15 shadow-sm p-7">
+            <span className="inline-flex px-2.5 py-1 rounded-lg bg-[#17243D] text-[#C5A46D] text-xs font-bold">
+              01
+            </span>
+            <h2 className="mt-3 font-display text-2xl font-semibold text-[#17243D]">Our Services</h2>
+            <p className="mt-3 text-sm sm:text-base text-[#302B32] leading-relaxed">
               We keep each category neatly separated so students find exactly what they need:
               practical record writing starting from ₹400 per record, handwritten assignments
               starting from ₹50 per assignment, separate online assignment assistance starting from
@@ -81,34 +83,40 @@ export function AboutPage() {
             </p>
           </article>
 
-          <article className="rounded-2xl bg-[#EAF1FA] border border-[#142B52]/10 p-7">
-            <span className="text-xs font-bold text-[#244A7C]">02</span>
-            <h2 className="mt-2 font-display text-2xl font-semibold text-[#142B52]">Our Approach</h2>
-            <p className="mt-3 text-sm sm:text-base text-[#667085] leading-relaxed">
+          <article className="rounded-2xl bg-[#DDE5F1] border border-[#17243D]/15 shadow-sm p-7">
+            <span className="inline-flex px-2.5 py-1 rounded-lg bg-[#17243D] text-[#C5A46D] text-xs font-bold">
+              02
+            </span>
+            <h2 className="mt-3 font-display text-2xl font-semibold text-[#17243D]">Our Approach</h2>
+            <p className="mt-3 text-sm sm:text-base text-[#302B32] leading-relaxed">
               Every order starts with reviewing your exact college manual, subject guidelines,
               diagram requirements, and submission date. We confirm pricing transparently before
               starting work and keep communication direct and responsive on WhatsApp.
             </p>
           </article>
 
-          <article className="rounded-2xl bg-[#EAF1FA] border border-[#142B52]/10 p-7">
-            <span className="text-xs font-bold text-[#244A7C]">03</span>
-            <h2 className="mt-2 font-display text-2xl font-semibold text-[#142B52]">
+          <article className="rounded-2xl bg-[#E9DFF0] border border-[#17243D]/15 shadow-sm p-7">
+            <span className="inline-flex px-2.5 py-1 rounded-lg bg-[#17243D] text-[#C5A46D] text-xs font-bold">
+              03
+            </span>
+            <h2 className="mt-3 font-display text-2xl font-semibold text-[#17243D]">
               Our Commitment
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#667085] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#302B32] leading-relaxed">
               Neatness, legibility, and adherence to your course instructions are central to every
               record book, handwritten sheet, diagram, or typed document we prepare. We aim to reduce
               academic workload stress through dependable organization and honest pricing.
             </p>
           </article>
 
-          <article className="rounded-2xl bg-[#FFF6E8] border border-[#F5EBDD] p-7">
-            <span className="text-xs font-bold text-[#D5A642]">04</span>
-            <h2 className="mt-2 font-display text-2xl font-semibold text-[#142B52]">
+          <article className="rounded-2xl bg-[#E7E0D5] border border-[#17243D]/15 shadow-sm p-7">
+            <span className="inline-flex px-2.5 py-1 rounded-lg bg-[#17243D] text-[#C5A46D] text-xs font-bold">
+              04
+            </span>
+            <h2 className="mt-3 font-display text-2xl font-semibold text-[#17243D]">
               Why Students Can Contact Us
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#667085] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#302B32] leading-relaxed">
               Whether you need a single Intermediate practical record, multiple Engineering or
               Medical lab records, labelled Anatomy or Botany diagrams, urgent typed online
               assignments, or postgraduate dissertation formatting, you can enquire directly with
@@ -118,18 +126,18 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Bottom Action Row — Warm Cream (#FFF6E8) */}
-      <section className="py-14 bg-[#FFF6E8] border-t border-[#F5EBDD]">
+      {/* Bottom Action Row — Warm Stone (#E7E0D5) with Blush Pink Card */}
+      <section className="py-14 bg-[#E7E0D5] border-t border-[#17243D]/12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-[#FFFFFF] border border-[#F5EBDD] shadow-sm p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="rounded-2xl bg-[#F2DCE6] border border-[#17243D]/15 shadow-sm p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-[#142B52]">
+              <h2 className="font-display text-2xl font-semibold text-[#17243D]">
                 Have Questions About Your Course or Record Format?
               </h2>
-              <p className="mt-1.5 text-sm text-[#667085]">
+              <p className="mt-1.5 text-sm text-[#302B32]">
                 Message {siteConfig.businessName} on WhatsApp ({siteConfig.whatsappRawDisplay}),
                 email{' '}
-                <a href={siteConfig.emailHref} className="text-[#142B52] font-semibold underline">
+                <a href={siteConfig.emailHref} className="text-[#17243D] font-semibold underline hover:text-[#D94F87]">
                   {siteConfig.email}
                 </a>
                 , or connect on Instagram ({siteConfig.instagramHandle}).
@@ -140,7 +148,7 @@ export function AboutPage() {
                 href={aboutWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#D5A642] text-[#142B52] text-sm font-semibold hover:bg-[#c69734] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#D94F87] text-[#FFFFFF] text-sm font-semibold hover:bg-[#BE3B72] shadow-sm transition-colors"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp Now</span>
@@ -149,17 +157,17 @@ export function AboutPage() {
                 href={siteConfig.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#142B52] text-[#FFFFFF] text-sm font-semibold hover:bg-[#244A7C] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#17243D] text-[#F7F0E8] text-sm font-semibold hover:bg-[#233558] transition-colors"
               >
-                <Instagram className="w-4 h-4 text-[#D5A642]" aria-hidden="true" />
+                <Instagram className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
                 <span>Instagram</span>
               </a>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-[#142B52] hover:text-[#D5A642] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-[#17243D] hover:text-[#D94F87] transition-colors"
               >
                 <span>Explore Services</span>
-                <ArrowRight className="w-4 h-4 text-[#D5A642]" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-[#D94F87]" aria-hidden="true" />
               </Link>
             </div>
           </div>

@@ -6,13 +6,15 @@ interface EditorialImageProps {
   alt: string;
   className?: string;
   fallbackTitle?: string;
+  priority?: boolean;
 }
 
 export function EditorialImage({
   src,
   alt,
   className = 'w-full h-full object-cover',
-  fallbackTitle = 'RecordWriting_4YLL Academic Visual',
+  fallbackTitle = 'Record Writing 4YLL Academic Visual',
+  priority = false,
 }: EditorialImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -21,10 +23,10 @@ export function EditorialImage({
       <div
         role="img"
         aria-label={alt}
-        className="w-full h-full min-h-[220px] flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0d1d3a] via-[#10254a] to-[#071124] border border-white/10 p-6 text-center"
+        className="w-full h-full min-h-[220px] flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#17243D] via-[#213356] to-[#17243D] border border-[#C5A46D]/30 p-6 text-center"
       >
-        <BookOpen className="w-8 h-8 text-amber-400/80" aria-hidden="true" />
-        <span className="text-sm font-medium text-slate-300">{fallbackTitle}</span>
+        <BookOpen className="w-8 h-8 text-[#C5A46D]" aria-hidden="true" />
+        <span className="text-sm font-medium text-[#F7F0E8]">{fallbackTitle}</span>
       </div>
     );
   }
@@ -34,7 +36,8 @@ export function EditorialImage({
       src={src}
       alt={alt}
       referrerPolicy="no-referrer"
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
       onError={() => setHasError(true)}
       className={className}
     />

@@ -62,30 +62,37 @@ const strengthItems = [
   },
 ];
 
+const cardTones = [
+  'bg-[#F7F0E8]',
+  'bg-[#F2DCE6]',
+  'bg-[#E9DFF0]',
+  'bg-[#E7E0D5]',
+];
+
 /**
- * Why Choose Us styled on Deep Navy Blue (#142B52) with subtle Royal Blue (#244A7C) gradient,
- * Pure White text, and Elegant Gold (#D5A642) icons.
+ * Why Choose Us styled on Powder Blue (#DDE5F1) background with alternating Warm Cream,
+ * Blush Pink, Soft Lavender, and Warm Stone cards, Deep Navy (#17243D) headings, and Champagne Gold icons.
  */
 export function WhyChooseUsSection() {
   return (
     <section
       id="why-choose-us"
       aria-labelledby="why-choose-heading"
-      className="py-16 sm:py-20 bg-gradient-to-br from-[#142B52] via-[#1c3b68] to-[#244A7C] text-[#FFFFFF]"
+      className="py-16 sm:py-20 bg-[#DDE5F1] text-[#302B32] border-b border-[#17243D]/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#D5A642]">
+            <p className="text-xs font-semibold text-[#D94F87] uppercase tracking-wider">
               Why Students Choose {siteConfig.businessName}
             </p>
             <h2
               id="why-choose-heading"
-              className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#FFFFFF] tracking-tight"
+              className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#17243D] tracking-tight"
             >
               Built Around Student Deadlines, Neat Presentation &amp; Honest Pricing
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#EAF1FA]/85 leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#625966] leading-relaxed">
               Every service is structured for real college evaluation standards—with clear upfront
               quotes and no invented claims.
             </p>
@@ -95,16 +102,19 @@ export function WhyChooseUsSection() {
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {strengthItems.map((item, idx) => {
             const Icon = item.icon;
+            const tone = cardTones[idx % cardTones.length];
             return (
               <ScrollReveal key={item.title} delay={Math.min(idx * 0.04, 0.24)}>
-                <article className="h-full rounded-2xl bg-[#FFFFFF]/8 backdrop-blur-sm border border-white/15 p-6 hover:border-[#D5A642]/70 hover:bg-[#FFFFFF]/12 hover:-translate-y-0.5 transition-all duration-200">
-                  <div className="w-11 h-11 rounded-xl bg-[#D5A642]/18 border border-[#D5A642]/40 text-[#D5A642] flex items-center justify-center">
+                <article
+                  className={`h-full rounded-2xl ${tone} border border-[#17243D]/15 p-6 shadow-md shadow-[#17243D]/8 hover:border-[#D94F87] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200`}
+                >
+                  <div className="w-11 h-11 rounded-xl bg-[#17243D] text-[#C5A46D] flex items-center justify-center shadow-xs">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-[#FFFFFF]">
+                  <h3 className="mt-4 font-display text-lg font-semibold text-[#17243D]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#EAF1FA]/85 leading-relaxed">
+                  <p className="mt-2 text-sm text-[#302B32] leading-relaxed">
                     {item.description}
                   </p>
                 </article>
