@@ -1,132 +1,138 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, MessageCircle, Instagram, Mail } from 'lucide-react';
+import { MapPin, Phone, MessageCircle, Instagram, Mail, ArrowRight } from 'lucide-react';
 import { siteConfig, buildWhatsAppUrl } from '../config/siteConfig';
+import { mainNavigation } from '../data/navigationData';
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#17243D] border-t border-[#C5A46D]/35 text-[#F7F0E8]">
+    <footer className="bg-[#0B1B34] text-[#F1F5F9] border-t-2 border-[#D4AF37]/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand Column */}
           <div className="space-y-4">
-            <Link to="/" className="inline-flex items-center gap-3">
+            <Link to="/" className="inline-flex items-center gap-3 group">
               <img
                 src={siteConfig.logoPath}
-                alt="Record Writing 4YLL logo"
-                className="w-11 h-11 rounded-full object-cover ring-2 ring-[#D94F87]/75 bg-white shrink-0"
+                alt="Record Writing 4YLL official logo"
+                className="w-12 h-12 rounded-full object-cover border-2 border-[#D4AF37] bg-white shrink-0"
               />
               <div>
-                <span className="block font-display text-lg font-semibold text-[#F7F0E8]">
+                <span className="block font-display text-lg font-bold text-white group-hover:text-[#2DD4BF] transition-colors">
                   {siteConfig.businessName}
                 </span>
-                <span className="block text-xs text-[#C5A46D]">Habsiguda, Tarnaka · Hyderabad</span>
+                <span className="block text-xs text-[#D4AF37]">
+                  Hyderabad &amp; International Desk
+                </span>
               </div>
             </Link>
-            <p className="text-sm leading-relaxed text-[#F7F0E8]/80">
-              {siteConfig.tagline} Practical record writing, handwritten assignments, hand-drawn
-              diagrams, academic projects, online assignment assistance, and thesis support in
-              Hyderabad.
+            <p className="text-sm leading-relaxed text-[#CBD5E1]">
+              {siteConfig.tagline} Practical records, handwritten &amp; online assignments, thesis
+              formatting, project reports, PPTs, and academic documentation support.
             </p>
+            <div className="flex items-center gap-3 pt-1">
+              <a
+                href={siteConfig.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#112647] border border-[#1E3A5F] hover:border-[#2DD4BF] text-xs text-[#E2E8F0] hover:text-[#2DD4BF] transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+                <span>{siteConfig.instagramHandle}</span>
+              </a>
+            </div>
           </div>
 
-          {/* Quick Links */}
+          {/* 8 Main Sections */}
           <div>
-            <h2 className="font-display text-sm font-semibold text-[#F7F0E8] tracking-wide mb-4">
-              Quick Links
+            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#2DD4BF] mb-4">
+              Main Sections
             </h2>
             <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link to="/" className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors">
-                  All Services
-                </Link>
-              </li>
-              <li>
-                <Link to="/courses" className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors">
-                  Courses We Support
-                </Link>
-              </li>
-              <li>
-                <Link to="/gallery" className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors">
-                  Work &amp; Diagram Gallery
-                </Link>
-              </li>
-              <li>
-                <Link to="/blog" className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors">
-                  Academic Guides &amp; Blog
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors">
-                  Contact &amp; Enquiry Form
-                </Link>
-              </li>
+              {mainNavigation.map((sec) => (
+                <li key={sec.id}>
+                  <Link
+                    to={sec.to}
+                    className="inline-flex items-center gap-1.5 text-[#CBD5E1] hover:text-[#2DD4BF] transition-colors"
+                  >
+                    <ArrowRight className="w-3 h-3 text-[#D4AF37]" aria-hidden="true" />
+                    <span>{sec.label}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Main Services */}
+          {/* Key Service Shortcuts */}
           <div>
-            <h2 className="font-display text-sm font-semibold text-[#F7F0E8] tracking-wide mb-4">
-              Our Main Services
+            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#2DD4BF] mb-4">
+              Popular Services
             </h2>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
-                  to="/services#record-writing"
-                  className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors"
+                  to="/record-writing#engineering-practical-records"
+                  className="text-[#CBD5E1] hover:text-[#FDE68A] transition-colors"
                 >
-                  Record Writing (From ₹400)
+                  Engineering Practical Records
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/services#handwritten-assignments"
-                  className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors"
+                  to="/record-writing#intermediate-practical-records"
+                  className="text-[#CBD5E1] hover:text-[#FDE68A] transition-colors"
                 >
-                  Handwritten Assignments (From ₹50)
+                  Intermediate MPC &amp; BiPC Records
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/assignment-help"
-                  className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors"
+                  to="/record-writing#pharmacy-medical-records"
+                  className="text-[#CBD5E1] hover:text-[#FDE68A] transition-colors"
                 >
-                  Subject-Wise Assignment Help
+                  Pharmacy &amp; Medical Records
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/online-academic-support#ppt-presentation-designing"
+                  className="text-[#CBD5E1] hover:text-[#FDE68A] transition-colors"
+                >
+                  PPT &amp; Presentation Designing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/online-academic-support#pdf-to-word-conversion"
+                  className="text-[#CBD5E1] hover:text-[#FDE68A] transition-colors"
+                >
+                  PDF to Word Conversion
                 </Link>
               </li>
               <li>
                 <Link
                   to="/thesis-dissertation"
-                  className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors"
+                  className="text-[#CBD5E1] hover:text-[#FDE68A] transition-colors"
                 >
-                  Thesis &amp; Dissertation Support
+                  Thesis &amp; Dissertation Formatting
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/online-assignments"
-                  className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors"
+                  to="/contact#upload-requirements"
+                  className="text-[#CBD5E1] hover:text-[#FDE68A] transition-colors"
                 >
-                  Online Assignment Assistance
+                  Upload Requirements
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/services#diagrams-drawings"
-                  className="text-[#F7F0E8]/80 hover:text-[#F2DCE6] transition-colors"
+                  to="/contact#track-order"
+                  className="text-[#CBD5E1] hover:text-[#FDE68A] transition-colors"
                 >
-                  Diagrams, Charts &amp; Projects
+                  Track Your Order
                 </Link>
               </li>
             </ul>
@@ -134,71 +140,64 @@ export function Footer() {
 
           {/* Contact Column */}
           <div>
-            <h2 className="font-display text-sm font-semibold text-[#F7F0E8] tracking-wide mb-4">
-              Contact &amp; Social Links
+            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#2DD4BF] mb-4">
+              Contact Details
             </h2>
             <ul className="space-y-3 text-sm">
-              <li className="flex items-start gap-2.5 text-[#F7F0E8]/85">
-                <MapPin className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" aria-hidden="true" />
+              <li className="flex items-start gap-2.5 text-[#CBD5E1]">
+                <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{siteConfig.location}</span>
               </li>
               <li>
                 <a
                   href={buildWhatsAppUrl(
-                    `Hello ${siteConfig.businessName}, please share pricing details for your services.`,
+                    `Hello ${siteConfig.businessName}!\n\nI would like to enquire about your services and request a quotation.`,
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 text-[#F7F0E8] hover:text-[#F2DCE6] transition-colors tabular-nums"
+                  className="flex items-center gap-2.5 text-white hover:text-[#2DD4BF] transition-colors tabular-nums"
                 >
-                  <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-                  <span>WhatsApp: {siteConfig.whatsappRawDisplay}</span>
+                  <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" aria-hidden="true" />
+                  <span>WhatsApp: {siteConfig.displayPhone}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={siteConfig.telHref}
-                  className="flex items-center gap-2.5 text-[#F7F0E8] hover:text-[#F2DCE6] transition-colors tabular-nums"
+                  className="flex items-center gap-2.5 text-white hover:text-[#2DD4BF] transition-colors tabular-nums"
                 >
-                  <Phone className="w-4 h-4 text-[#C5A46D] shrink-0" aria-hidden="true" />
-                  <span>Phone: {siteConfig.displayPhone}</span>
+                  <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" aria-hidden="true" />
+                  <span>Call: {siteConfig.displayPhone}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={siteConfig.emailHref}
-                  className="flex items-center gap-2.5 text-[#F7F0E8] hover:text-[#F2DCE6] transition-colors break-all"
+                  className="flex items-center gap-2.5 text-[#CBD5E1] hover:text-[#2DD4BF] transition-colors break-all"
                 >
-                  <Mail className="w-4 h-4 text-[#C5A46D] shrink-0" aria-hidden="true" />
+                  <Mail className="w-4 h-4 text-[#D4AF37] shrink-0" aria-hidden="true" />
                   <span>{siteConfig.email}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 text-[#F7F0E8] hover:text-[#F2DCE6] transition-colors"
-                >
-                  <Instagram className="w-4 h-4 text-[#D94F87] shrink-0" aria-hidden="true" />
-                  <span>Instagram: {siteConfig.instagramHandle}</span>
                 </a>
               </li>
             </ul>
           </div>
         </div>
+      </div>
 
-        <div className="mt-12 pt-6 border-t border-[#F7F0E8]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F7F0E8]/75 pb-14 sm:pb-8">
-          <p>
-            © {year} {siteConfig.businessName}. All rights reserved. {siteConfig.location}.
-          </p>
-          <div className="flex items-center gap-5">
-            <Link to="/privacy-policy" className="hover:text-[#F2DCE6] transition-colors">
+      <div className="border-t border-[#1E3A5F] bg-[#071224]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#94A3B8] pb-20 sm:pb-4">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1">
+            <span>{siteConfig.streetAddress}</span>
+            <span>Records from ₹400 · Assignments from ₹50</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+            <Link to="/privacy-policy" className="hover:text-[#2DD4BF] transition-colors">
               Privacy Policy
             </Link>
-            <Link to="/terms-and-conditions" className="hover:text-[#F2DCE6] transition-colors">
-              Terms &amp; Conditions
+            <Link to="/terms-and-conditions" className="hover:text-[#2DD4BF] transition-colors">
+              Terms
             </Link>
+            <span>© {year} {siteConfig.businessName}</span>
           </div>
         </div>
       </div>

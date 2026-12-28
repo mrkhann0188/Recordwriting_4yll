@@ -20,8 +20,8 @@ export const studentOffers: StudentOffer[] = [
   {
     id: 'record-writing-offer',
     label: 'Practical Records',
-    title: 'Record Writing Starting at ₹400',
-    priceHighlight: '₹400 / record',
+    title: 'Handwritten Records',
+    priceHighlight: 'From ₹400',
     description:
       'Neatly handwritten practical and lab records prepared to your college syllabus, with same-day / 24-hour delivery available for one 100-page record.',
     bullets: [
@@ -29,16 +29,16 @@ export const studentOffers: StudentOffer[] = [
       'Clean margins, observation tables & labelled diagrams',
       'Readymade Intermediate MPC & BiPC records also available',
     ],
-    ctaText: 'Enquire for Records',
+    ctaText: 'Get Price Estimate',
     whatsappMessage:
-      'Hello Record Writing 4YLL, I would like to enquire about Record Writing (starting at ₹400 per record).',
+      'Hello Record Writing 4YLL!\n\nI would like to request a price estimate for Handwritten Records (From ₹400).\n\nThank you!',
     featured: true,
   },
   {
     id: 'assignments-offer',
     label: 'Fast Turnaround',
-    title: 'Assignments Starting at ₹50',
-    priceHighlight: '₹50 / assignment',
+    title: 'Assignments',
+    priceHighlight: 'From ₹50',
     description:
       'Student-friendly starting rates for both handwritten college assignments and separate typed online assignment assistance, delivered in hours.',
     bullets: [
@@ -46,15 +46,15 @@ export const studentOffers: StudentOffer[] = [
       'Separate online Word/PDF & coding assistance',
       'Clear headings, step-by-step answers & fast dispatch',
     ],
-    ctaText: 'Enquire for Assignments',
+    ctaText: 'Get Price Estimate',
     whatsappMessage:
-      'Hello Record Writing 4YLL, I would like to enquire about Assignments (starting at ₹50 per assignment).',
+      'Hello Record Writing 4YLL!\n\nI would like to request a price estimate for Assignments (From ₹50).\n\nThank you!',
   },
   {
     id: 'bulk-enquiry-offer',
     label: 'Classmates & Batches',
     title: 'Bulk & Group Enquiry Option',
-    priceHighlight: 'Custom Batch Quote',
+    priceHighlight: 'Custom quotation',
     description:
       'Submitting multiple semester records or ordering together with classmates? Our 100+ member Hyderabad team handles bulk orders with coordinated pickup.',
     bullets: [
@@ -62,24 +62,24 @@ export const studentOffers: StudentOffer[] = [
       'Coordinated college pickup & Rapido delivery in Hyderabad',
       'Transparent quote shared upfront before starting',
     ],
-    ctaText: 'Request Bulk Quote',
+    ctaText: 'Request a Quotation',
     whatsappMessage:
-      'Hello Record Writing 4YLL, I want to request a quote for a bulk/multiple record or assignment order.',
+      'Hello Record Writing 4YLL!\n\nI would like to request a custom quotation for a bulk/multiple record or assignment order.\n\nThank you!',
   },
   {
     id: 'specialized-quote-offer',
     label: 'Research & Projects',
-    title: 'Custom Quotations for Specialized Work',
-    priceHighlight: 'Tailored Quotation',
+    title: 'Other Specialized Services',
+    priceHighlight: 'Custom quotation',
     description:
       'Dedicated student-friendly quotations for Thesis & Dissertation formatting, Anatomy/Botany diagrams, Academic Projects, Charts, and Document Services.',
     bullets: [
       'Zero hidden fees—pricing confirmed upfront on WhatsApp',
       'University citation & formatting guideline alignment',
-      'Pay and proceed only after reviewing your exact quote',
+      'Proceed only after reviewing your exact quotation',
     ],
-    ctaText: 'Request Custom Quote',
+    ctaText: 'Request a Quotation',
     whatsappMessage:
-      'Hello Record Writing 4YLL, I would like to request a custom quotation for Thesis / Diagrams / Project work.',
+      'Hello Record Writing 4YLL!\n\nI would like to request a custom quotation for Thesis / Diagrams / Project work.\n\nThank you!',
   },
 ];

@@ -14,30 +14,41 @@ import {
   Palette,
   FolderKanban,
   FileText,
+  Calculator,
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { EditorialImage } from '../components/EditorialImage';
 import { RealRecordsShowcase } from '../components/RealRecordsShowcase';
 import { InteractiveDiagramShowcase } from '../components/InteractiveDiagramShowcase';
+import { FeaturedServicesGrid } from '../components/FeaturedServicesGrid';
 import { mainServiceGroups, projectSupportTracks } from '../data/servicesData';
-import { siteConfig, buildServiceEnquiryUrl, buildWhatsAppUrl } from '../config/siteConfig';
+import { siteConfig, buildWhatsAppUrl } from '../config/siteConfig';
+import { useEstimateModal, type EstimateServiceType } from '../context/EstimateModalContext';
 
-const groupSurfaceMap: Record<
+const groupVisualMap: Record<
   string,
   {
     sectionBg: string;
     cardBg: string;
-    borderColor: string;
+    cardBorder: string;
     iconBg: string;
+    iconColor: string;
+    detailBg: string;
+    priceColor: string;
+    estimateType: EstimateServiceType;
     visual?: { src: string; alt: string; label: string };
     highlights: string[];
   }
 > = {
   'record-writing': {
-    sectionBg: 'bg-[#F7F0E8] border-b border-[#17243D]/12',
-    cardBg: 'bg-[#F2DCE6]',
-    borderColor: 'border-[#17243D]/15',
-    iconBg: 'bg-[#17243D] text-[#C5A46D]',
+    sectionBg: 'bg-[#F4F7FB]',
+    cardBg: 'bg-[#EAF6F5]',
+    cardBorder: 'border-[#0D9488]/20 hover:border-[#D4AF37]',
+    iconBg: 'bg-[#0B1B34]',
+    iconColor: 'text-[#D4AF37]',
+    detailBg: 'bg-[#F4F7FB]',
+    priceColor: 'text-[#0D9488]',
+    estimateType: 'Handwritten Record',
     visual: {
       src: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.02.08_PM_23e10c2a.jpeg',
       alt: 'Completed practical record books stacked by Record Writing 4YLL in Hyderabad',
@@ -50,10 +61,14 @@ const groupSurfaceMap: Record<
     ],
   },
   'handwritten-assignments': {
-    sectionBg: 'bg-[#FAF1F5] border-b border-[#17243D]/12',
-    cardBg: 'bg-[#DDE5F1]',
-    borderColor: 'border-[#17243D]/15',
-    iconBg: 'bg-[#17243D] text-[#C5A46D]',
+    sectionBg: 'bg-[#F8F5EE]',
+    cardBg: 'bg-[#EEF4FA]',
+    cardBorder: 'border-[#0B1B34]/15 hover:border-[#D4AF37]',
+    iconBg: 'bg-[#0B1B34]',
+    iconColor: 'text-[#D4AF37]',
+    detailBg: 'bg-[#F4F7FB]',
+    priceColor: 'text-[#0D9488]',
+    estimateType: 'Assignment',
     visual: {
       src: siteConfig.editorialImages.practicalRecords,
       alt: 'Neat handwritten academic assignment sheets and study notebooks on a desk',
@@ -66,10 +81,14 @@ const groupSurfaceMap: Record<
     ],
   },
   'diagrams-drawings': {
-    sectionBg: 'bg-[#F7F0E8] border-b border-[#17243D]/12',
-    cardBg: 'bg-[#E9DFF0]',
-    borderColor: 'border-[#17243D]/15',
-    iconBg: 'bg-[#17243D] text-[#C5A46D]',
+    sectionBg: 'bg-[#F1F5F9]',
+    cardBg: 'bg-[#F8F5EE]',
+    cardBorder: 'border-[#0B1B34]/15 hover:border-[#D4AF37]',
+    iconBg: 'bg-[#0B1B34]',
+    iconColor: 'text-[#D4AF37]',
+    detailBg: 'bg-[#F4F7FB]',
+    priceColor: 'text-[#0B1B34]',
+    estimateType: 'Other service',
     visual: {
       src: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_11.05.28_PM__1__7ed079fe.jpeg',
       alt: 'Hand-drawn human circulatory system pencil anatomy diagram by Record Writing 4YLL',
@@ -82,10 +101,14 @@ const groupSurfaceMap: Record<
     ],
   },
   'art-craft': {
-    sectionBg: 'bg-[#DDE5F1] border-b border-[#17243D]/12',
-    cardBg: 'bg-[#E9DFF0]',
-    borderColor: 'border-[#17243D]/15',
-    iconBg: 'bg-[#17243D] text-[#C5A46D]',
+    sectionBg: 'bg-[#EAF6F5]',
+    cardBg: 'bg-[#F1F5F9]',
+    cardBorder: 'border-[#0B1B34]/15 hover:border-[#D4AF37]',
+    iconBg: 'bg-[#0B1B34]',
+    iconColor: 'text-[#D4AF37]',
+    detailBg: 'bg-[#F4F7FB]',
+    priceColor: 'text-[#0B1B34]',
+    estimateType: 'Other service',
     highlights: [
       'Clean full-sheet academic charts and display boards',
       'School and college exhibition models tailored to syllabus',
@@ -93,10 +116,14 @@ const groupSurfaceMap: Record<
     ],
   },
   'academic-projects': {
-    sectionBg: 'bg-[#E9DFF0] border-b border-[#17243D]/12',
-    cardBg: 'bg-[#E7E0D5]',
-    borderColor: 'border-[#17243D]/15',
-    iconBg: 'bg-[#17243D] text-[#C5A46D]',
+    sectionBg: 'bg-[#F4F7FB]',
+    cardBg: 'bg-[#F8F5EE]',
+    cardBorder: 'border-[#0B1B34]/15 hover:border-[#D4AF37]',
+    iconBg: 'bg-[#0B1B34]',
+    iconColor: 'text-[#D4AF37]',
+    detailBg: 'bg-[#F4F7FB]',
+    priceColor: 'text-[#0B1B34]',
+    estimateType: 'Other service',
     visual: {
       src: siteConfig.editorialImages.thesisVolumes,
       alt: 'Formatted college project documentation and bound academic reports',
@@ -109,10 +136,14 @@ const groupSurfaceMap: Record<
     ],
   },
   'document-services': {
-    sectionBg: 'bg-[#F7F0E8] border-b border-[#17243D]/12',
-    cardBg: 'bg-[#E7E0D5]',
-    borderColor: 'border-[#17243D]/15',
-    iconBg: 'bg-[#17243D] text-[#C5A46D]',
+    sectionBg: 'bg-[#EEF4FA]',
+    cardBg: 'bg-[#EAF6F5]',
+    cardBorder: 'border-[#0D9488]/20 hover:border-[#D4AF37]',
+    iconBg: 'bg-[#0B1B34]',
+    iconColor: 'text-[#D4AF37]',
+    detailBg: 'bg-[#F4F7FB]',
+    priceColor: 'text-[#0B1B34]',
+    estimateType: 'Other service',
     visual: {
       src: siteConfig.editorialImages.onlineWorkspace,
       alt: 'Formatted Word and PDF academic documents prepared cleanly on a study workspace',
@@ -126,8 +157,8 @@ const groupSurfaceMap: Record<
   },
 };
 
-function renderGroupIcon(groupId: string) {
-  const cls = 'w-4 h-4 text-[#C5A46D] shrink-0';
+function renderGroupIcon(groupId: string, colorClass = 'text-[#D4AF37]') {
+  const cls = `w-4 h-4 ${colorClass} shrink-0`;
   switch (groupId) {
     case 'record-writing':
       return <BookOpen className={cls} aria-hidden="true" />;
@@ -148,6 +179,7 @@ export function ServicesPage() {
   const [selectedGroupId, setSelectedGroupId] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
+  const { openEstimateModal } = useEstimateModal();
 
   const toggleCardDetails = (key: string) => {
     setExpandedCards((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -199,69 +231,70 @@ export function ServicesPage() {
     <>
       <SeoHead
         title="Services – Record Writing, Assignments, Diagrams & Projects | Record Writing 4YLL"
-        description="Explore Record Writing 4YLL services in Hyderabad: Practical records from ₹400, handwritten assignments from ₹50, MBBS & BiPC diagrams, Major & Minor Project support, and document formatting."
+        description="Explore Record Writing 4YLL services in Hyderabad: Handwritten records from ₹400, assignments from ₹50, MBBS & BiPC diagrams, Major & Minor Project support, and document formatting."
         keywords="Record Writing Services in Hyderabad, Intermediate BiPC Record Writing, MPC Practical Records, Engineering Record Writing, Pharmacy Record Writing, MBBS Diagrams, Handwritten Assignments, College Project Documentation, Assignment Typing Services"
         jsonLd={servicesJsonLd}
       />
 
-      {/* Page Header — Deep Navy (#17243D) */}
-      <section className="bg-[#17243D] text-[#F7F0E8] py-14 sm:py-18 border-b border-[#C5A46D]/25">
+      {/* Page Header */}
+      <section className="bg-gradient-to-br from-[#071224] via-[#0B1B34] to-[#12326B] text-white py-14 sm:py-18 border-b border-[#14B8A6]/35">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#C5A46D] uppercase tracking-wider">
-            Record Writing 4YLL · Hyderabad Services Catalog
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2DD4BF]">
+            Record Writing 4YLL · Complete Services Directory
           </p>
-          <h1 className="mt-2 font-display text-3xl sm:text-5xl font-semibold text-[#F7F0E8] tracking-tight max-w-3xl">
-            <span className="text-[#F2DCE6]">Record Writing</span>, Handwritten Assignments,
-            Diagrams &amp; Project Support
+          <h1 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-white tracking-tight max-w-3xl">
+            <span className="italic font-semibold text-[#D4AF37]">Academic &amp; Record Writing</span>{' '}
+            Services for Every Stream
           </h1>
-          <p className="mt-4 text-sm sm:text-base text-[#DDE5F1] max-w-2xl leading-relaxed">
-            Search or filter all six core service groups below. Physical handwritten work and digital
-            work are kept clearly separate—visit our dedicated{' '}
-            <Link to="/online-assignments" className="text-[#F2DCE6] underline hover:text-white">
+          <p className="mt-4 text-sm sm:text-base text-[#CBD5E1] max-w-2xl leading-relaxed">
+            Explore all 10 core service categories below with starting prices and instant WhatsApp
+            enquiry buttons. Physical handwritten work and digital services are kept cleanly
+            organized—also visit{' '}
+            <Link to="/online-assignments" className="text-[#2DD4BF] underline hover:text-white">
               Online Assignment Assistance
             </Link>
             ,{' '}
-            <Link to="/assignment-help" className="text-[#F2DCE6] underline hover:text-white">
+            <Link to="/assignment-help" className="text-[#2DD4BF] underline hover:text-white">
               Subject Assignment Help
             </Link>
             , or{' '}
-            <Link to="/thesis-dissertation" className="text-[#F2DCE6] underline hover:text-white">
+            <Link to="/thesis-dissertation" className="text-[#2DD4BF] underline hover:text-white">
               Thesis &amp; Dissertation Support
-            </Link>{' '}
-            pages anytime.
+            </Link>
+            .
           </p>
 
           {/* Search & Interactive Category Filters */}
           <div className="mt-8 flex flex-col lg:flex-row lg:items-center gap-4">
             <div className="relative flex-1 max-w-md">
               <Search
-                className="w-4 h-4 text-[#625966] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search MPC, BiPC, MBBS, Engineering, diagrams, projects..."
+                placeholder="Search records, assignments, PPT, thesis, PDF..."
                 aria-label="Search academic services"
-                className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#F7F0E8] border border-[#C5A46D]/45 text-sm text-[#302B32] placeholder:text-[#625966] focus:border-[#D94F87]"
+                className="w-full h-11 pl-10 pr-4 rounded-xl bg-white border border-[#14B8A6]/45 text-sm text-[#0F172A] placeholder:text-[#64748B] shadow-sm focus:outline-none focus:border-[#D4AF37]"
               />
             </div>
 
             <div
               role="tablist"
               aria-label="Filter service categories"
-              className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1"
+              className="flex items-center gap-2 overflow-x-auto pb-1"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={selectedGroupId === 'all'}
                 onClick={() => setSelectedGroupId('all')}
-                className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-4 py-2.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedGroupId === 'all'
-                    ? 'bg-[#D94F87] text-[#FFFFFF] shadow-sm'
-                    : 'bg-[#F7F0E8]/12 text-[#F7F0E8] border border-[#C5A46D]/30 hover:bg-[#F7F0E8]/20'
+                    ? 'bg-gradient-to-r from-[#0D9488] to-[#1D4ED8] text-white border-[#2DD4BF]/50 shadow-sm'
+                    : 'bg-[#112647] text-[#CBD5E1] border-[#1E3A5F] hover:border-[#2DD4BF]/50 hover:text-white'
                 }`}
               >
                 All Categories
@@ -273,10 +306,10 @@ export function ServicesPage() {
                   role="tab"
                   aria-selected={selectedGroupId === group.id}
                   onClick={() => setSelectedGroupId(group.id)}
-                  className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-4 py-2.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     selectedGroupId === group.id
-                      ? 'bg-[#D94F87] text-[#FFFFFF] shadow-sm'
-                      : 'bg-[#F7F0E8]/12 text-[#F7F0E8] border border-[#C5A46D]/30 hover:bg-[#F7F0E8]/20'
+                      ? 'bg-gradient-to-r from-[#0D9488] to-[#1D4ED8] text-white border-[#2DD4BF]/50 shadow-sm'
+                      : 'bg-[#112647] text-[#CBD5E1] border-[#1E3A5F] hover:border-[#2DD4BF]/50 hover:text-white'
                   }`}
                 >
                   {group.title}
@@ -287,17 +320,19 @@ export function ServicesPage() {
         </div>
       </section>
 
-      {/* Main Service Groups A through F — Alternating High-Contrast Sections & Coloured Cards */}
+      {/* 10 Core Service Categories Interactive 3D Cards */}
+      <FeaturedServicesGrid filterQuery={searchQuery} />
+
+      {/* Main Service Groups */}
       {filteredGroups.length === 0 ? (
-        <section className="py-16 bg-[#F7F0E8]">
+        <section className="py-16 bg-[#F4F7FB] border-b border-[#0B1B34]/10">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="rounded-2xl bg-[#F2DCE6] border border-[#17243D]/15 shadow-sm p-10 text-center">
-              <p className="text-base font-semibold text-[#17243D]">
+            <div className="bg-[#EAF6F5] border border-[#0D9488]/20 rounded-2xl shadow-sm p-10 text-center">
+              <p className="text-lg font-display font-bold text-[#0B1B34]">
                 No services matched &ldquo;{searchQuery}&rdquo;.
               </p>
-              <p className="mt-2 text-sm text-[#625966]">
-                Try clearing your search or message us directly on WhatsApp for custom academic
-                requirements.
+              <p className="mt-2 text-sm text-[#475569]">
+                Try clearing your search or request a custom quotation directly on WhatsApp.
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                 <button
@@ -306,108 +341,124 @@ export function ServicesPage() {
                     setSearchQuery('');
                     setSelectedGroupId('all');
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-[#17243D] text-[#F7F0E8] text-sm font-semibold hover:bg-[#233558] transition-colors"
+                  className="px-5 py-2.5 rounded-lg bg-[#0B1B34] hover:bg-[#071224] text-[#F4F7FB] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Show All Services
                 </button>
-                <a
-                  href={buildServiceEnquiryUrl(searchQuery.trim() || 'Custom Academic Service')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D94F87] text-[#FFFFFF] text-sm font-semibold hover:bg-[#BE3B72] transition-colors"
+                <button
+                  type="button"
+                  onClick={() =>
+                    openEstimateModal({
+                      serviceType: 'Other service',
+                      subject: searchQuery.trim() || undefined,
+                    })
+                  }
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-[#F4F7FB] text-xs font-semibold transition-colors shadow-sm cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>Ask on WhatsApp</span>
-                </a>
+                  <MessageCircle className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+                  <span>Request a Quotation</span>
+                </button>
               </div>
             </div>
           </div>
         </section>
       ) : (
         filteredGroups.map((group) => {
-          const surface = groupSurfaceMap[group.id] ?? {
-            sectionBg: 'bg-[#F7F0E8] border-b border-[#17243D]/12',
-            cardBg: 'bg-[#DDE5F1]',
-            borderColor: 'border-[#17243D]/15',
-            iconBg: 'bg-[#17243D] text-[#C5A46D]',
+          const surface = groupVisualMap[group.id] ?? {
+            sectionBg: 'bg-[#F4F7FB]',
+            cardBg: 'bg-[#F8F5EE]',
+            cardBorder: 'border-[#0B1B34]/15 hover:border-[#D4AF37]',
+            iconBg: 'bg-[#0B1B34]',
+            iconColor: 'text-[#D4AF37]',
+            detailBg: 'bg-[#F4F7FB]',
+            priceColor: 'text-[#0D9488]',
+            estimateType: 'Other service' as EstimateServiceType,
             highlights: [],
           };
+
+          const priceTag = group.isStartingPrice
+            ? group.id === 'record-writing'
+              ? 'From ₹400'
+              : 'From ₹50'
+            : 'Custom quotation';
 
           return (
             <section
               key={group.id}
               id={group.id}
-              className={`scroll-mt-20 py-14 sm:py-16 ${surface.sectionBg}`}
+              className={`scroll-mt-20 py-14 sm:py-16 ${surface.sectionBg} text-[#0F172A] border-b border-[#0B1B34]/10`}
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Section Header with Category Visual */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pb-7 border-b border-[#17243D]/15">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pb-7 border-b border-[#0B1B34]/12">
                   <div className={surface.visual ? 'lg:col-span-8' : 'lg:col-span-9'}>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#625966]">
-                      <span className={`w-7 h-7 rounded-lg ${surface.iconBg} inline-flex items-center justify-center`}>
-                        {renderGroupIcon(group.id)}
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#475569]">
+                      <span
+                        className={`w-8 h-8 rounded-lg ${surface.iconBg} inline-flex items-center justify-center shadow-sm`}
+                      >
+                        {renderGroupIcon(group.id, surface.iconColor)}
                       </span>
-                      <span className="font-bold text-[#17243D] tabular-nums">{group.code}.</span>
-                      <span>{group.items.length} services available</span>
+                      <span className="font-bold text-[#0B1B34] tabular-nums">{group.code}.</span>
+                      <span>{group.items.length} services</span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-bold tabular-nums text-[#D94F87]">
-                        {group.pricingText}
+                      <span className={`font-bold tabular-nums ${surface.priceColor}`}>
+                        {priceTag}
                       </span>
                     </div>
-                    <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#17243D] tracking-tight">
+                    <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#0B1B34]">
                       {group.title}
                     </h2>
-                    <p className="mt-2 text-sm sm:text-base text-[#302B32] leading-relaxed max-w-2xl">
+                    <p className="mt-2 text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl">
                       {group.subtitle}
                     </p>
-                    <p className="mt-2 text-xs font-semibold text-[#625966]">{group.pricingNote}</p>
+                    <p className="mt-2 text-xs font-medium text-[#0F172A]">{group.pricingNote}</p>
                   </div>
 
                   {surface.visual ? (
                     <div className="lg:col-span-4">
-                      <div className="relative h-40 sm:h-44 rounded-2xl overflow-hidden border border-[#17243D]/20 shadow-md bg-[#17243D]">
+                      <div className="relative h-40 sm:h-44 rounded-2xl overflow-hidden border border-[#D4AF37]/50 shadow-md bg-[#0B1B34]">
                         <EditorialImage
                           src={surface.visual.src}
                           alt={surface.visual.alt}
                           className="w-full h-full object-cover"
                           fallbackTitle={group.title}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#17243D]/85 via-transparent to-transparent" />
-                        <p className="absolute bottom-3 left-3.5 right-3.5 text-xs font-semibold text-[#F7F0E8]">
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B34]/85 via-[#0B1B34]/20 to-transparent" />
+                        <p className="absolute bottom-3 left-3.5 right-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#D4AF37]">
                           {surface.visual.label}
                         </p>
                       </div>
                     </div>
                   ) : (
                     <div className="lg:col-span-3 lg:text-right">
-                      <a
-                        href={buildServiceEnquiryUrl(group.title, 'Service Category Enquiry')}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#D94F87] text-[#FFFFFF] text-xs sm:text-sm font-semibold hover:bg-[#BE3B72] shadow-sm transition-colors whitespace-nowrap"
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openEstimateModal({
+                            serviceType: surface.estimateType,
+                            subject: group.title,
+                          })
+                        }
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0B1B34] hover:bg-[#071224] text-[#F4F7FB] text-xs font-semibold shadow-sm transition-colors whitespace-nowrap cursor-pointer"
                       >
-                        <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                        <span>Request Quote</span>
-                      </a>
+                        <Calculator className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+                        <span>Get Price Estimate</span>
+                      </button>
                     </div>
                   )}
                 </div>
 
-                {/* Real Record Photos + Readymade Inter Records inside Record Writing section */}
                 {group.id === 'record-writing' && (
-                  <div className="mt-6">
+                  <div className="mt-8">
                     <RealRecordsShowcase compact />
                   </div>
                 )}
 
-                {/* Real Hand-Drawn Diagram Photos inside Diagrams & Drawings section */}
                 {group.id === 'diagrams-drawings' && (
                   <div className="mt-6 mb-8">
-                    <InteractiveDiagramShowcase compact background="cream" />
+                    <InteractiveDiagramShowcase compact background="lavender" />
                   </div>
                 )}
 
-                {/* Service Cards Grid with Coloured Cards, View Details + WhatsApp Enquiry */}
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                   {group.items.map((item) => {
                     const cardKey = `${group.id}-${item.name}`;
@@ -416,33 +467,37 @@ export function ServicesPage() {
                     return (
                       <article
                         key={cardKey}
-                        className={`rounded-2xl ${surface.cardBg} border ${surface.borderColor} hover:border-[#C5A46D] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-5 flex flex-col justify-between`}
+                        className={`${surface.cardBg} border ${surface.cardBorder} rounded-2xl shadow-sm hover:shadow-md p-5 flex flex-col justify-between transition-all`}
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2.5">
-                            <h3 className="font-display text-base font-semibold text-[#17243D] leading-snug">
+                            <h3 className="font-display text-base font-bold text-[#0B1B34] leading-snug">
                               {item.name}
                             </h3>
-                            <span className={`w-8 h-8 rounded-lg ${surface.iconBg} inline-flex items-center justify-center shrink-0`}>
-                              {renderGroupIcon(group.id)}
+                            <span
+                              className={`w-8 h-8 rounded-lg ${surface.iconBg} inline-flex items-center justify-center shrink-0 shadow-sm`}
+                            >
+                              {renderGroupIcon(group.id, surface.iconColor)}
                             </span>
                           </div>
-                          <p className="mt-2.5 text-xs sm:text-sm text-[#302B32] leading-relaxed">
+                          <p className="mt-2.5 text-xs sm:text-sm text-[#0F172A]/90 leading-relaxed">
                             {item.detail}
                           </p>
 
                           {isExpanded && (
-                            <div className="mt-3 rounded-xl bg-[#F7F0E8] border border-[#17243D]/12 p-3 space-y-1.5 text-xs text-[#302B32]">
+                            <div
+                              className={`mt-3 ${surface.detailBg} border border-[#0B1B34]/12 rounded-xl p-3 space-y-1.5 text-xs text-[#0F172A]`}
+                            >
                               {surface.highlights.map((hl) => (
                                 <p key={hl} className="flex items-start gap-1.5">
                                   <CheckCircle2
-                                    className="w-3.5 h-3.5 text-[#D94F87] shrink-0 mt-0.5"
+                                    className="w-3.5 h-3.5 text-[#0D9488] shrink-0 mt-0.5"
                                     aria-hidden="true"
                                   />
                                   <span>{hl}</span>
                                 </p>
                               ))}
-                              <p className="text-[11px] text-[#625966] pt-1">
+                              <p className="text-[11px] text-[#475569] pt-1">
                                 Final quotation is confirmed on WhatsApp based on pages, diagrams,
                                 and submission date.
                               </p>
@@ -450,22 +505,20 @@ export function ServicesPage() {
                           )}
                         </div>
 
-                        <div className="mt-5 pt-3.5 border-t border-[#17243D]/12 space-y-2.5">
+                        <div className="mt-5 pt-3.5 border-t border-dashed border-[#0B1B34]/15 space-y-2.5">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-bold text-[#17243D] tabular-nums">
-                              {group.isStartingPrice
-                                ? group.id === 'record-writing'
-                                  ? 'Starting ₹400'
-                                  : 'Starting ₹50'
-                                : 'Custom Quote'}
+                            <span
+                              className={`text-xs font-bold ${surface.priceColor} bg-[#F4F7FB] border border-[#D4AF37]/60 px-2.5 py-0.5 rounded-full tabular-nums`}
+                            >
+                              {priceTag}
                             </span>
                             <button
                               type="button"
                               onClick={() => toggleCardDetails(cardKey)}
                               aria-expanded={isExpanded}
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#17243D] hover:text-[#D94F87] transition-colors"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0B1B34] hover:text-[#0D9488] transition-colors cursor-pointer"
                             >
-                              <span>{isExpanded ? 'Hide Details' : 'View Details'}</span>
+                              <span>{isExpanded ? 'Hide' : 'Details'}</span>
                               {isExpanded ? (
                                 <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
                               ) : (
@@ -474,15 +527,23 @@ export function ServicesPage() {
                             </button>
                           </div>
 
-                          <a
-                            href={buildServiceEnquiryUrl(item.name, group.title)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#D94F87] text-[#FFFFFF] text-xs font-semibold hover:bg-[#BE3B72] shadow-xs transition-colors whitespace-nowrap"
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openEstimateModal({
+                                serviceType: surface.estimateType,
+                                subject: item.name,
+                              })
+                            }
+                            className="w-full h-9 rounded-lg inline-flex items-center justify-center gap-1.5 bg-[#0B1B34] hover:bg-[#071224] text-[#F4F7FB] text-xs font-semibold shadow-sm transition-colors whitespace-nowrap cursor-pointer"
                           >
-                            <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>WhatsApp Enquiry</span>
-                          </a>
+                            <MessageCircle className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+                            <span>
+                              {group.isStartingPrice
+                                ? 'Get Price Estimate'
+                                : 'Request a Quotation'}
+                            </span>
+                          </button>
                         </div>
                       </article>
                     );
@@ -494,37 +555,36 @@ export function ServicesPage() {
         })
       )}
 
-      {/* SEPARATE MAJOR & MINOR PROJECT SUPPORT SECTION — Soft Blush (#FAF1F5) */}
+      {/* Major & Minor Project Support Section — Powder Blue */}
       <section
         id="major-minor-projects"
         aria-labelledby="major-minor-projects-heading"
-        className="scroll-mt-20 py-16 sm:py-20 bg-[#FAF1F5] text-[#302B32] border-b border-[#17243D]/12"
+        className="scroll-mt-20 py-16 sm:py-20 bg-[#EEF4FA] text-[#0F172A] border-b border-[#0B1B34]/10"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold text-[#D94F87] uppercase tracking-wider">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0D9488]">
               Dedicated Project Guidance &amp; Documentation Tracks
             </p>
             <h2
               id="major-minor-projects-heading"
-              className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#17243D] tracking-tight"
+              className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#0B1B34]"
             >
               Major Project Support &amp; Minor Project Support
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#625966] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#0F172A]/90 leading-relaxed">
               Structured academic guidance, research formatting, presentation design, and
               documentation assistance tailored to your college review schedule—available via
               customized quotation.
             </p>
           </div>
 
-          {/* Transparent Academic Support Scope Statement */}
-          <div className="mt-6 rounded-2xl bg-[#F7F0E8] border border-[#C5A46D] shadow-sm p-4 sm:p-5 flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-[#C5A46D] shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="text-xs sm:text-sm text-[#302B32] leading-relaxed">
-              <strong className="text-[#17243D]">Academic Support Scope:</strong> Our Major and
+          <div className="mt-6 bg-[#F4F7FB] border border-[#D4AF37] rounded-2xl shadow-sm p-4 sm:p-5 flex items-start gap-3">
+            <ShieldCheck className="w-5 h-5 text-[#0B1B34] shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-xs sm:text-sm text-[#0F172A] leading-relaxed">
+              <strong className="text-[#0B1B34]">Academic Support Scope:</strong> Our Major and
               Minor Project offerings are strictly{' '}
-              <strong>
+              <strong className="text-[#0B1B34]">
                 academic guidance, research support, editing, PPT designing, and documentation
                 formatting services
               </strong>{' '}
@@ -534,125 +594,132 @@ export function ServicesPage() {
           </div>
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-            {projectSupportTracks.map((track) => (
-              <article
-                key={track.id}
-                className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between border shadow-md ${
-                  track.id === 'major'
-                    ? 'bg-[#17243D] text-[#F7F0E8] border-[#C5A46D]/40'
-                    : 'bg-[#E7E0D5] text-[#302B32] border-[#17243D]/18'
-                }`}
-              >
-                <div>
-                  <p
-                    className={`text-xs font-semibold uppercase tracking-wider ${
-                      track.id === 'major' ? 'text-[#C5A46D]' : 'text-[#D94F87]'
-                    }`}
-                  >
-                    {track.label}
-                  </p>
-                  <h3
-                    className={`mt-1.5 font-display text-2xl sm:text-3xl font-semibold ${
-                      track.id === 'major' ? 'text-[#F7F0E8]' : 'text-[#17243D]'
-                    }`}
-                  >
-                    {track.title}
-                  </h3>
-                  <p
-                    className={`mt-2.5 text-sm leading-relaxed ${
-                      track.id === 'major' ? 'text-[#DDE5F1]' : 'text-[#302B32]'
-                    }`}
-                  >
-                    {track.subtitle}
-                  </p>
-                  <p
-                    className={`mt-3 text-xs font-semibold ${
-                      track.id === 'major' ? 'text-[#F2DCE6]' : 'text-[#17243D]'
-                    }`}
-                  >
-                    Ideal for: {track.idealFor}
-                  </p>
-
-                  <ul className="mt-6 space-y-3">
-                    {track.items.map((item) => (
-                      <li
-                        key={item.name}
-                        className={`rounded-xl p-3.5 border ${
-                          track.id === 'major'
-                            ? 'bg-[#F7F0E8]/8 border-[#C5A46D]/25'
-                            : 'bg-[#F7F0E8] border-[#17243D]/12 shadow-xs'
-                        }`}
-                      >
-                        <div className="flex items-start gap-2.5">
-                          <CheckCircle2
-                            className={`w-4 h-4 shrink-0 mt-0.5 ${
-                              track.id === 'major' ? 'text-[#C5A46D]' : 'text-[#D94F87]'
-                            }`}
-                            aria-hidden="true"
-                          />
-                          <div>
-                            <p
-                              className={`text-sm font-semibold capitalize ${
-                                track.id === 'major' ? 'text-[#F7F0E8]' : 'text-[#17243D]'
-                              }`}
-                            >
-                              {item.name}
-                            </p>
-                            <p
-                              className={`mt-0.5 text-xs leading-relaxed ${
-                                track.id === 'major' ? 'text-[#DDE5F1]/90' : 'text-[#625966]'
-                              }`}
-                            >
-                              {item.detail}
-                            </p>
-                          </div>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div
-                  className={`mt-7 pt-5 border-t flex flex-wrap items-center justify-between gap-3 ${
-                    track.id === 'major' ? 'border-[#C5A46D]/25' : 'border-[#17243D]/15'
+            {projectSupportTracks.map((track) => {
+              const isMajor = track.id === 'major';
+              return (
+                <article
+                  key={track.id}
+                  className={`p-6 sm:p-8 rounded-2xl shadow-md flex flex-col justify-between border ${
+                    isMajor
+                      ? 'bg-[#0B1B34] text-[#F4F7FB] border-[#D4AF37]'
+                      : 'bg-[#F8F5EE] text-[#0F172A] border-[#0B1B34]/15'
                   }`}
                 >
-                  <span
-                    className={`text-xs font-semibold ${
-                      track.id === 'major' ? 'text-[#DDE5F1]' : 'text-[#625966]'
+                  <div>
+                    <p
+                      className={`text-xs font-semibold uppercase tracking-[0.16em] ${
+                        isMajor ? 'text-[#D4AF37]' : 'text-[#0D9488]'
+                      }`}
+                    >
+                      {track.label}
+                    </p>
+                    <h3
+                      className={`mt-1.5 font-display text-2xl sm:text-3xl font-bold ${
+                        isMajor ? 'text-[#F4F7FB]' : 'text-[#0B1B34]'
+                      }`}
+                    >
+                      {track.title}
+                    </h3>
+                    <p
+                      className={`mt-2.5 text-sm leading-relaxed ${
+                        isMajor ? 'text-[#EEF4FA]' : 'text-[#475569]'
+                      }`}
+                    >
+                      {track.subtitle}
+                    </p>
+                    <p
+                      className={`mt-3 text-xs font-semibold ${
+                        isMajor ? 'text-[#EAF6F5]' : 'text-[#0B1B34]'
+                      }`}
+                    >
+                      Ideal for: {track.idealFor}
+                    </p>
+
+                    <ul className="mt-6 space-y-2.5">
+                      {track.items.map((item) => (
+                        <li
+                          key={item.name}
+                          className={`rounded-xl border p-3.5 ${
+                            isMajor
+                              ? 'bg-[#F4F7FB]/8 border-[#F4F7FB]/15'
+                              : 'bg-[#F4F7FB] border-[#0B1B34]/12'
+                          }`}
+                        >
+                          <div className="flex items-start gap-2.5">
+                            <CheckCircle2
+                              className={`w-4 h-4 shrink-0 mt-0.5 ${
+                                isMajor ? 'text-[#D4AF37]' : 'text-[#0D9488]'
+                              }`}
+                              aria-hidden="true"
+                            />
+                            <div>
+                              <p
+                                className={`text-sm font-semibold capitalize ${
+                                  isMajor ? 'text-[#F4F7FB]' : 'text-[#0B1B34]'
+                                }`}
+                              >
+                                {item.name}
+                              </p>
+                              <p
+                                className={`mt-0.5 text-xs leading-relaxed ${
+                                  isMajor ? 'text-[#EEF4FA]' : 'text-[#475569]'
+                                }`}
+                              >
+                                {item.detail}
+                              </p>
+                            </div>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div
+                    className={`mt-7 pt-5 border-t border-dashed flex flex-wrap items-center justify-between gap-3 ${
+                      isMajor ? 'border-[#F4F7FB]/20' : 'border-[#0B1B34]/15'
                     }`}
                   >
-                    Customized Quotation on Enquiry
-                  </span>
-                  <a
-                    href={buildWhatsAppUrl(track.whatsappMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#D94F87] text-[#FFFFFF] text-xs sm:text-sm font-semibold hover:bg-[#BE3B72] shadow-sm transition-colors whitespace-nowrap"
-                  >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                    <span>Request {track.id === 'major' ? 'Major' : 'Minor'} Project Quote</span>
-                  </a>
-                </div>
-              </article>
-            ))}
+                    <span
+                      className={`text-xs font-semibold uppercase tracking-[0.08em] ${
+                        isMajor ? 'text-[#D4AF37]' : 'text-[#475569]'
+                      }`}
+                    >
+                      Custom quotation
+                    </span>
+                    <a
+                      href={buildWhatsAppUrl(track.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-semibold shadow-sm transition-colors whitespace-nowrap ${
+                        isMajor
+                          ? 'bg-[#0D9488] hover:bg-[#0F766E] text-[#F4F7FB] border border-[#D4AF37]/50'
+                          : 'bg-[#0B1B34] hover:bg-[#071224] text-[#F4F7FB]'
+                      }`}
+                    >
+                      <MessageCircle className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+                      <span>Request {isMajor ? 'Major' : 'Minor'} Quote</span>
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Dedicated Separate Sections Directory — Powder Blue (#DDE5F1) before Deep Navy Footer */}
-      <section className="py-14 bg-[#DDE5F1] border-t border-[#17243D]/12">
+      {/* Dedicated Separate Sections Directory */}
+      <section className="py-14 bg-[#F4F7FB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-2xl bg-[#F2DCE6] border border-[#17243D]/15 hover:border-[#C5A46D] shadow-sm p-6 flex flex-col justify-between transition-all">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="bg-[#EAF6F5] border border-[#0D9488]/20 hover:border-[#D4AF37] rounded-2xl shadow-sm hover:shadow-md p-6 flex flex-col justify-between transition-all">
               <div>
-                <p className="text-xs font-semibold text-[#D94F87] uppercase tracking-wider">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0D9488]">
                   13 Subject Categories
                 </p>
-                <h2 className="mt-2 font-display text-xl font-semibold text-[#17243D]">
+                <h2 className="mt-2 font-display text-xl font-bold text-[#0B1B34]">
                   Subject-Wise Assignment Help
                 </h2>
-                <p className="mt-2 text-sm text-[#302B32] leading-relaxed">
+                <p className="mt-2 text-sm text-[#0F172A]/90 leading-relaxed">
                   Management, Finance, Nursing, Law, Psychology, Programming, Statistics &amp; SPSS,
                   Engineering, Computer Science, Mathematics, Science &amp; Commerce.
                 </p>
@@ -660,23 +727,23 @@ export function ServicesPage() {
               <div className="mt-5">
                 <Link
                   to="/assignment-help"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#17243D] text-[#F7F0E8] text-xs font-semibold hover:bg-[#233558] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0B1B34] hover:bg-[#071224] text-[#F4F7FB] text-xs font-semibold transition-colors"
                 >
-                  <span>Browse Subject Categories</span>
-                  <ArrowRight className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
+                  <span>Browse Subjects</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#E7E0D5] border border-[#17243D]/15 hover:border-[#C5A46D] shadow-sm p-6 flex flex-col justify-between transition-all">
+            <div className="bg-[#F8F5EE] border border-[#0B1B34]/15 hover:border-[#D4AF37] rounded-2xl shadow-sm hover:shadow-md p-6 flex flex-col justify-between transition-all">
               <div>
-                <p className="text-xs font-semibold text-[#D94F87] uppercase tracking-wider">
-                  Separate Specialist Division
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0B1B34]">
+                  Specialist Division
                 </p>
-                <h2 className="mt-2 font-display text-xl font-semibold text-[#17243D]">
+                <h2 className="mt-2 font-display text-xl font-bold text-[#0B1B34]">
                   Thesis &amp; Dissertation Support
                 </h2>
-                <p className="mt-2 text-sm text-[#302B32] leading-relaxed">
+                <p className="mt-2 text-sm text-[#0F172A]/90 leading-relaxed">
                   PhD, Medical, and Post-Graduation thesis documentation, formatting, data analysis
                   presentation, literature review formatting, and referencing support.
                 </p>
@@ -684,34 +751,34 @@ export function ServicesPage() {
               <div className="mt-5">
                 <Link
                   to="/thesis-dissertation"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#17243D] text-[#F7F0E8] text-xs font-semibold hover:bg-[#233558] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0B1B34] hover:bg-[#071224] text-[#F4F7FB] text-xs font-semibold transition-colors"
                 >
-                  <span>Visit Thesis &amp; Dissertation</span>
-                  <ArrowRight className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
+                  <span>Thesis &amp; Dissertation</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#E9DFF0] border border-[#17243D]/15 hover:border-[#C5A46D] shadow-sm p-6 flex flex-col justify-between transition-all">
+            <div className="bg-[#F1F5F9] border border-[#0B1B34]/15 hover:border-[#D4AF37] rounded-2xl shadow-sm hover:shadow-md p-6 flex flex-col justify-between transition-all">
               <div>
-                <p className="text-xs font-semibold text-[#D94F87] uppercase tracking-wider">
-                  Separate Digital Division
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0D9488]">
+                  Digital Division · From ₹50
                 </p>
-                <h2 className="mt-2 font-display text-xl font-semibold text-[#17243D]">
+                <h2 className="mt-2 font-display text-xl font-bold text-[#0B1B34]">
                   Online Assignment Assistance
                 </h2>
-                <p className="mt-2 text-sm text-[#302B32] leading-relaxed">
+                <p className="mt-2 text-sm text-[#0F172A]/90 leading-relaxed">
                   Typed assignments, coding &amp; programming support, Word/PDF formatting, and
-                  online submission guidance shared directly over WhatsApp—starting from ₹50.
+                  online submission guidance shared directly over WhatsApp—starting From ₹50.
                 </p>
               </div>
               <div className="mt-5">
                 <Link
                   to="/online-assignments"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D94F87] text-[#FFFFFF] text-xs font-semibold hover:bg-[#BE3B72] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-[#F4F7FB] text-xs font-semibold shadow-sm transition-colors"
                 >
-                  <span>Visit Online Assistance</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <span>Online Assistance</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
                 </Link>
               </div>
             </div>

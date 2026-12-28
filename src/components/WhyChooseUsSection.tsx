@@ -22,7 +22,7 @@ const strengthItems = [
     icon: IndianRupee,
     title: 'Student-Friendly Starting Prices',
     description:
-      'Transparent starting rates with practical records starting at ₹400 per record and assignments starting at ₹50 per assignment.',
+      'Transparent starting rates with handwritten records From ₹400 and assignments From ₹50. Final quote shared upfront on WhatsApp.',
   },
   {
     icon: BookOpenCheck,
@@ -62,37 +62,34 @@ const strengthItems = [
   },
 ];
 
-const cardTones = [
-  'bg-[#F7F0E8]',
-  'bg-[#F2DCE6]',
-  'bg-[#E9DFF0]',
-  'bg-[#E7E0D5]',
+// Contrast cleanly against the Sage Green (#EAF6F5) section background
+const cardColors = [
+  'bg-[#EEF4FA] border-[#0B1B34]/15',
+  'bg-[#F8F5EE] border-[#0B1B34]/15',
+  'bg-[#F1F5F9] border-[#0B1B34]/15',
+  'bg-[#F4F7FB] border-[#D4AF37]/40',
 ];
 
-/**
- * Why Choose Us styled on Powder Blue (#DDE5F1) background with alternating Warm Cream,
- * Blush Pink, Soft Lavender, and Warm Stone cards, Deep Navy (#17243D) headings, and Champagne Gold icons.
- */
 export function WhyChooseUsSection() {
   return (
     <section
       id="why-choose-us"
       aria-labelledby="why-choose-heading"
-      className="py-16 sm:py-20 bg-[#DDE5F1] text-[#302B32] border-b border-[#17243D]/10"
+      className="py-16 sm:py-20 bg-[#EAF6F5] text-[#0F172A] border-b border-[#0B1B34]/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#D94F87] uppercase tracking-wider">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0D9488]">
               Why Students Choose {siteConfig.businessName}
             </p>
             <h2
               id="why-choose-heading"
-              className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#17243D] tracking-tight"
+              className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#0B1B34]"
             >
               Built Around Student Deadlines, Neat Presentation &amp; Honest Pricing
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#625966] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
               Every service is structured for real college evaluation standards—with clear upfront
               quotes and no invented claims.
             </p>
@@ -102,19 +99,24 @@ export function WhyChooseUsSection() {
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {strengthItems.map((item, idx) => {
             const Icon = item.icon;
-            const tone = cardTones[idx % cardTones.length];
+            const cardTint = cardColors[idx % cardColors.length];
             return (
-              <ScrollReveal key={item.title} delay={Math.min(idx * 0.04, 0.24)}>
+              <ScrollReveal key={item.title} delay={Math.min(idx * 0.03, 0.2)}>
                 <article
-                  className={`h-full rounded-2xl ${tone} border border-[#17243D]/15 p-6 shadow-md shadow-[#17243D]/8 hover:border-[#D94F87] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200`}
+                  className={`h-full rounded-2xl border p-6 shadow-sm hover:shadow-md transition-all ${cardTint}`}
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[#17243D] text-[#C5A46D] flex items-center justify-center shadow-xs">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-xl bg-[#0B1B34] text-[#D4AF37] flex items-center justify-center">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <span className="text-xs font-bold text-[#475569] tabular-nums">
+                      0{idx + 1}
+                    </span>
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-[#17243D]">
+                  <h3 className="mt-4 font-display text-base font-bold text-[#0B1B34]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#302B32] leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-[#0F172A]/85 leading-relaxed">
                     {item.description}
                   </p>
                 </article>

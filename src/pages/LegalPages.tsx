@@ -9,30 +9,30 @@ export function PrivacyPolicyPage() {
         title="Privacy Policy | Record Writing 4YLL Hyderabad"
         description="Privacy Policy for Record Writing 4YLL academic and record writing services in Hyderabad."
       />
-      <section className="bg-[#17243D] text-[#F7F0E8] py-12 border-b border-[#C5A46D]/25">
+      <section className="bg-[#0B1B34] text-white py-12 border-b border-[#D4AF37]/30">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#C5A46D] uppercase tracking-wider">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D4AF37]">
             Legal · {siteConfig.businessName}
           </p>
-          <h1 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#F7F0E8]">
+          <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">
             Privacy Policy
           </h1>
         </div>
       </section>
-      <section className="py-14 bg-[#F7F0E8] text-[#302B32]">
+      <section className="py-14 bg-[#F4F7FB] text-[#0F172A]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-[#E7E0D5] border border-[#17243D]/15 shadow-sm p-6 sm:p-9 space-y-6">
-            <p className="text-sm sm:text-base text-[#302B32] leading-relaxed">
+          <div className="rounded-2xl bg-[#F8F5EE] border border-[#0B1B34]/12 shadow-sm p-6 sm:p-9 space-y-6">
+            <p className="text-sm sm:text-base text-[#0F172A]/85 leading-relaxed">
               {siteConfig.businessName}, based at {siteConfig.location}, respects your privacy. This
               policy explains how information shared through our website enquiry form, email, or
               WhatsApp communication is handled.
             </p>
 
-            <div className="space-y-4 text-sm sm:text-base text-[#302B32] leading-relaxed">
-              <h2 className="font-display text-xl font-semibold text-[#17243D] pt-2">
+            <div className="space-y-4 text-sm sm:text-base text-[#0F172A]/85 leading-relaxed">
+              <h2 className="font-display text-xl font-bold text-[#0B1B34] pt-2">
                 1. Information You Provide
               </h2>
-              <p className="text-[#302B32]">
+              <p>
                 When you fill out the Student Enquiry Form, details such as your name, phone number,
                 course, optional college name, subject, quantity, and submission date are formatted in
                 your browser solely to prepare a WhatsApp message addressed to{' '}
@@ -40,43 +40,37 @@ export function PrivacyPolicyPage() {
                 third parties.
               </p>
 
-              <h2 className="font-display text-xl font-semibold text-[#17243D] pt-2">
+              <h2 className="font-display text-xl font-bold text-[#0B1B34] pt-2">
                 2. How We Use Enquiry Details
               </h2>
-              <p className="text-[#302B32]">
+              <p>
                 Details shared via WhatsApp, email, or phone are used strictly to calculate accurate
                 service quotations, clarify syllabus or formatting instructions, and coordinate
                 delivery of your requested academic materials.
               </p>
 
-              <h2 className="font-display text-xl font-semibold text-[#17243D] pt-2">
+              <h2 className="font-display text-xl font-bold text-[#0B1B34] pt-2">
                 3. Confidentiality of Academic Files
               </h2>
-              <p className="text-[#302B32]">
+              <p>
                 Course materials, lab manuals, draft documents, and personal contact numbers shared
                 with us are kept confidential and are not published without explicit student consent.
               </p>
 
-              <h2 className="font-display text-xl font-semibold text-[#17243D] pt-2">
+              <h2 className="font-display text-xl font-bold text-[#0B1B34] pt-2">
                 4. Contact Regarding Privacy
               </h2>
-              <p className="text-[#302B32]">
+              <p>
                 For any privacy questions, contact {siteConfig.businessName} via WhatsApp at{' '}
-                <span className="text-[#17243D] font-semibold tabular-nums">
+                <span className="text-[#0B1B34] font-bold tabular-nums">
                   {siteConfig.displayPhone}
                 </span>
                 , email{' '}
-                <a
-                  href={siteConfig.emailHref}
-                  className="text-[#D94F87] font-semibold underline hover:text-[#17243D]"
-                >
+                <a href={siteConfig.emailHref} className="text-[#0D9488] underline font-medium">
                   {siteConfig.email}
                 </a>
                 , or visit our{' '}
-                <Link
-                  to="/contact"
-                  className="text-[#D94F87] font-semibold underline hover:text-[#17243D]"
-                >
+                <Link to="/contact" className="text-[#0D9488] underline font-medium">
                   Contact page
                 </Link>
                 .
@@ -96,29 +90,29 @@ export function TermsConditionsPage() {
         title="Terms & Conditions | Record Writing 4YLL Hyderabad"
         description="Terms and Conditions governing academic record writing, assignment assistance, and thesis documentation enquiries at Record Writing 4YLL."
       />
-      <section className="bg-[#17243D] text-[#F7F0E8] py-12 border-b border-[#C5A46D]/25">
+      <section className="bg-[#0B1B34] text-white py-12 border-b border-[#D4AF37]/30">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#C5A46D] uppercase tracking-wider">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D4AF37]">
             Legal · {siteConfig.businessName}
           </p>
-          <h1 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#F7F0E8]">
+          <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">
             Terms &amp; Conditions
           </h1>
         </div>
       </section>
-      <section className="py-14 bg-[#F7F0E8] text-[#302B32]">
+      <section className="py-14 bg-[#F4F7FB] text-[#0F172A]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-[#E7E0D5] border border-[#17243D]/15 shadow-sm p-6 sm:p-9 space-y-6">
-            <p className="text-sm sm:text-base text-[#302B32] leading-relaxed">
+          <div className="rounded-2xl bg-[#F8F5EE] border border-[#0B1B34]/12 shadow-sm p-6 sm:p-9 space-y-6">
+            <p className="text-sm sm:text-base text-[#0F172A]/85 leading-relaxed">
               By enquiring about or availing services from {siteConfig.businessName} (
               {siteConfig.location}), you agree to the following service terms.
             </p>
 
-            <div className="space-y-4 text-sm sm:text-base text-[#302B32] leading-relaxed">
-              <h2 className="font-display text-xl font-semibold text-[#17243D] pt-2">
+            <div className="space-y-4 text-sm sm:text-base text-[#0F172A]/85 leading-relaxed">
+              <h2 className="font-display text-xl font-bold text-[#0B1B34] pt-2">
                 1. Pricing &amp; Quotations
               </h2>
-              <p className="text-[#302B32]">
+              <p>
                 Starting prices displayed on this website—₹400 per practical record and ₹50 per
                 assignment (handwritten or online)—indicate baseline rates. Final pricing depends on
                 the subject, number of pages/experiments, diagram requirements, formatting standards,
@@ -127,43 +121,37 @@ export function TermsConditionsPage() {
                 individual quotation.
               </p>
 
-              <h2 className="font-display text-xl font-semibold text-[#17243D] pt-2">
+              <h2 className="font-display text-xl font-bold text-[#0B1B34] pt-2">
                 2. Requirements &amp; Accuracy
               </h2>
-              <p className="text-[#302B32]">
+              <p>
                 Students are responsible for providing clear syllabus instructions, lab manuals,
                 college format rules, and accurate submission deadlines prior to order confirmation.
               </p>
 
-              <h2 className="font-display text-xl font-semibold text-[#17243D] pt-2">
+              <h2 className="font-display text-xl font-bold text-[#0B1B34] pt-2">
                 3. Delivery &amp; Revisions
               </h2>
-              <p className="text-[#302B32]">
+              <p>
                 Timelines and handover arrangements (local Hyderabad coordination or digital WhatsApp
                 delivery) are agreed upon during WhatsApp confirmation. Any formatting adjustments
                 aligned with the original brief should be communicated promptly upon review.
               </p>
 
-              <h2 className="font-display text-xl font-semibold text-[#17243D] pt-2">
+              <h2 className="font-display text-xl font-bold text-[#0B1B34] pt-2">
                 4. Contact
               </h2>
-              <p className="text-[#302B32]">
+              <p>
                 Questions regarding these terms can be directed to {siteConfig.businessName} at{' '}
-                <span className="text-[#17243D] font-semibold tabular-nums">
+                <span className="text-[#0B1B34] font-bold tabular-nums">
                   {siteConfig.displayPhone}
                 </span>
                 , via email at{' '}
-                <a
-                  href={siteConfig.emailHref}
-                  className="text-[#D94F87] font-semibold underline hover:text-[#17243D]"
-                >
+                <a href={siteConfig.emailHref} className="text-[#0D9488] underline font-medium">
                   {siteConfig.email}
                 </a>
                 , or via{' '}
-                <Link
-                  to="/contact"
-                  className="text-[#D94F87] font-semibold underline hover:text-[#17243D]"
-                >
+                <Link to="/contact" className="text-[#0D9488] underline font-medium">
                   our Contact page
                 </Link>
                 .

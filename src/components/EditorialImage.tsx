@@ -23,10 +23,10 @@ export function EditorialImage({
       <div
         role="img"
         aria-label={alt}
-        className="w-full h-full min-h-[220px] flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#17243D] via-[#213356] to-[#17243D] border border-[#C5A46D]/30 p-6 text-center"
+        className="w-full h-full min-h-[200px] flex flex-col items-center justify-center gap-3 bg-[#F8F5EE] border border-[#0B1B34]/10 p-6 text-center"
       >
-        <BookOpen className="w-8 h-8 text-[#C5A46D]" aria-hidden="true" />
-        <span className="text-sm font-medium text-[#F7F0E8]">{fallbackTitle}</span>
+        <BookOpen className="w-8 h-8 text-[#0B1B34]" aria-hidden="true" />
+        <span className="text-xs font-medium text-[#0F172A]">{fallbackTitle}</span>
       </div>
     );
   }

@@ -15,7 +15,7 @@ export function FloatingContactButtons() {
   }, []);
 
   const priceDetailsWhatsAppUrl = buildWhatsAppUrl(
-    `Hello ${siteConfig.businessName}, I would like to know the price details for record writing / assignment services.`,
+    `Hello ${siteConfig.businessName}!\n\nI would like to request a price estimate for record writing / assignment services.\n\nThank you!`,
   );
 
   const scrollToTop = () => {
@@ -27,37 +27,34 @@ export function FloatingContactButtons() {
       aria-label="Quick Contact and Back to Top"
       className="fixed bottom-4 right-4 z-50 flex items-center gap-2"
     >
-      {/* Back to Top Button */}
       {showBackToTop && (
         <button
           type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
           title="Back to top"
-          className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#F7F0E8] border border-[#17243D]/20 text-[#17243D] shadow-lg shadow-[#17243D]/20 hover:bg-[#F2DCE6] hover:border-[#D94F87] transition-all duration-150 hover:-translate-y-0.5"
+          className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#F8F5EE] border border-[#0B1B34]/20 text-[#0B1B34] shadow-lg hover:border-[#D4AF37] hover:bg-[#EAF6F5] transition-colors cursor-pointer"
         >
           <ArrowUp className="w-4 h-4" aria-hidden="true" />
         </button>
       )}
 
-      {/* Floating Call Now Button */}
       <a
         href={siteConfig.telHref}
         aria-label={`Call ${siteConfig.businessName} at ${siteConfig.whatsappRawDisplay}`}
         title={`Call ${siteConfig.displayPhone}`}
-        className="inline-flex items-center justify-center gap-1.5 h-11 px-3.5 rounded-full bg-[#17243D] border border-[#C5A46D]/70 text-[#F7F0E8] text-xs sm:text-sm font-semibold shadow-lg shadow-[#17243D]/25 hover:bg-[#233558] transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
+        className="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full bg-[#0B1B34] border border-[#D4AF37]/60 text-[#F4F7FB] text-xs font-semibold shadow-lg hover:bg-[#071224] transition-colors whitespace-nowrap"
       >
-        <Phone className="w-4 h-4 text-[#C5A46D] shrink-0" aria-hidden="true" />
-        <span className="hidden sm:inline">Call Now</span>
+        <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" aria-hidden="true" />
+        <span className="hidden sm:inline">Call</span>
       </a>
 
-      {/* Floating Green WhatsApp Button */}
       <a
         href={priceDetailsWhatsAppUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Message Record Writing 4YLL on WhatsApp for price details"
-        className="inline-flex items-center justify-center gap-2 h-11 px-4 rounded-full bg-[#16a34a] text-[#FFFFFF] text-xs sm:text-sm font-semibold shadow-lg shadow-black/25 hover:bg-[#15803d] transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
+        className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[#16A34A] text-white text-xs font-semibold shadow-lg hover:bg-[#15803D] transition-colors whitespace-nowrap"
       >
         <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>WhatsApp</span>

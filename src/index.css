@@ -1,33 +1,56 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  /* Official Record Writing 4YLL High-Contrast Colour Palette */
-  --color-brand-navy: #17243D;
-  --color-brand-cream: #F7F0E8;
-  --color-brand-blush: #F2DCE6;
-  --color-brand-powder: #DDE5F1;
-  --color-brand-lavender: #E9DFF0;
-  --color-brand-gold: #C5A46D;
-  --color-brand-stone: #E7E0D5;
-  --color-brand-ink: #302B32;
-  --color-brand-muted: #625966;
-  --color-brand-rose: #D94F87;
+  /* Record Writing 4YLL — Deep Navy, Royal Blue, Teal & Subtle Gold */
+  --color-navy: #0B1B34;
+  --color-navy-deep: #071224;
+  --color-navy-surface: #112647;
+  --color-royal: #1D4ED8;
+  --color-royal-deep: #1E40AF;
+  --color-teal: #0D9488;
+  --color-teal-bright: #14B8A6;
+  --color-teal-glow: #2DD4BF;
+  --color-gold: #D4AF37;
+  --color-gold-muted: #C5A46D;
+  --color-canvas: #F4F7FB;
+  --color-surface-blue: #EEF4FA;
+  --color-surface-teal: #EAF6F5;
+  --color-surface-warm: #F8F5EE;
+  --color-ink: #0F172A;
+  --color-muted: #475569;
+}
+
+:root {
+  --bg: #F4F7FB;
+  --surface: #EEF4FA;
+  --navy: #0B1B34;
+  --navy-deep: #071224;
+  --navy-surface: #112647;
+  --royal: #1D4ED8;
+  --royal-deep: #1E40AF;
+  --teal: #0D9488;
+  --teal-bright: #14B8A6;
+  --teal-glow: #2DD4BF;
+  --gold: #D4AF37;
+  --gold-muted: #C5A46D;
+  --ink: #0F172A;
+  --ink-muted: #475569;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #F7F0E8;
-    color: #302B32;
+    background-color: #F4F7FB;
+    color: #0F172A;
   }
 
   body {
-    background-color: #F7F0E8;
-    color: #302B32;
+    background-color: #F4F7FB;
+    color: #0F172A;
   }
 
   h1, h2, h3, .font-display {
@@ -35,15 +58,68 @@
     text-wrap: balance;
   }
 
+  ::selection {
+    background-color: #CCFBF1;
+    color: #0B1B34;
+  }
+
   *:focus-visible {
-    outline: 2px solid #D94F87;
+    outline: 2px solid #0D9488;
     outline-offset: 2px;
   }
+
+  select option {
+    background-color: #FFFFFF;
+    color: #0F172A;
+  }
+}
+
+/* Lightweight CSS 3D & subtle floating motion helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0) rotate(-1.2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-reverse {
+    animation: none;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

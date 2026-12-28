@@ -24,10 +24,12 @@ import {
 import { siteConfig, buildServiceEnquiryUrl } from '../config/siteConfig';
 import { ScrollReveal } from '../components/ScrollReveal';
 
-const galleryCardPalette = [
-  'bg-[#F2DCE6]',
-  'bg-[#DDE5F1]',
-  'bg-[#E9DFF0]',
+// Contrast cleanly against the Soft Lavender (#F1F5F9) gallery background
+const galleryCardTints = [
+  'bg-[#EAF6F5] border-[#0D9488]/20',
+  'bg-[#EEF4FA] border-[#0B1B34]/15',
+  'bg-[#F8F5EE] border-[#0B1B34]/15',
+  'bg-[#F4F7FB] border-[#D4AF37]/45',
 ];
 
 export function GalleryPage() {
@@ -59,7 +61,6 @@ export function GalleryPage() {
     setZoomLevel(1);
   };
 
-  // Lock background scroll & enable keyboard controls when lightbox is open
   useEffect(() => {
     if (lightboxIndex === null) return;
     const prevOverflow = document.body.style.overflow;
@@ -137,22 +138,23 @@ export function GalleryPage() {
         jsonLd={galleryJsonLd}
       />
 
-      {/* Page Header — Deep Navy (#17243D) */}
-      <section className="bg-[#17243D] text-[#F7F0E8] py-12 sm:py-16 border-b border-[#C5A46D]/25">
+      {/* Page Header */}
+      <section className="bg-[#0B1B34] text-[#F4F7FB] py-12 sm:py-16 border-b border-[#D4AF37]/35">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C5A46D] uppercase tracking-wider">
-                <Camera className="w-3.5 h-3.5" aria-hidden="true" />
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#D4AF37]">
+                <Camera className="w-4 h-4" aria-hidden="true" />
                 <span>
-                  {siteConfig.businessName} · {realPhotoCount} Authentic Records &amp; Diagram Photos
+                  {siteConfig.businessName} · {realPhotoCount} Authentic Photos
                 </span>
               </p>
-              <h1 className="mt-2 font-display text-3xl sm:text-5xl font-semibold text-[#F7F0E8] tracking-tight">
+              <h1 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-[#F4F7FB]">
                 Real Practical Records &amp;{' '}
-                <span className="text-[#F2DCE6]">Hand-Drawn Diagrams</span> Gallery
+                <span className="italic font-semibold text-[#D4AF37]">Hand-Drawn Diagrams</span>{' '}
+                Gallery
               </h1>
-              <p className="mt-4 text-sm sm:text-base text-[#DDE5F1] leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base text-[#EEF4FA] leading-relaxed">
                 Explore all 12 practical record photographs and 24 hand-drawn Anatomy, Medical
                 Physiology, Botany, Zoology, and Engineering diagram photos prepared by our
                 Hyderabad team. Tap any image for full-screen zoom or swipe across photos on mobile.
@@ -163,22 +165,22 @@ export function GalleryPage() {
               href={siteConfig.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#D94F87] text-[#FFFFFF] text-sm font-semibold hover:bg-[#BE3B72] shadow-md transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F4F7FB]/10 border border-[#D4AF37]/45 hover:border-[#D4AF37] text-[#F4F7FB] text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
             >
-              <Instagram className="w-4 h-4" aria-hidden="true" />
-              <span>Latest Photos on {siteConfig.instagramHandle}</span>
+              <Instagram className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+              <span>{siteConfig.instagramHandle}</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* Category Filter Strip — Soft Lavender (#E9DFF0) */}
-      <section className="bg-[#E9DFF0] border-b border-[#17243D]/12 py-5">
+      {/* Category Filter Strip */}
+      <section className="bg-[#F4F7FB] border-b border-[#0B1B34]/10 py-5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
             role="tablist"
             aria-label="Filter gallery by academic category"
-            className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap -mx-1 px-1"
+            className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap"
           >
             {galleryCategories.map((category) => {
               const isSelected = activeCategory === category;
@@ -196,10 +198,10 @@ export function GalleryPage() {
                     setLightboxIndex(null);
                     setZoomLevel(1);
                   }}
-                  className={`px-3.5 py-2.5 min-h-[40px] rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 tabular-nums border ${
+                  className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 tabular-nums cursor-pointer ${
                     isSelected
-                      ? 'bg-[#17243D] text-[#F7F0E8] border-[#17243D] shadow-sm'
-                      : 'bg-[#F7F0E8] text-[#17243D] border-[#17243D]/15 hover:border-[#C5A46D] hover:bg-[#F2DCE6]'
+                      ? 'bg-[#0B1B34] text-[#F4F7FB] border-[#0B1B34] shadow-sm'
+                      : 'bg-[#F8F5EE] text-[#0F172A] border-[#0B1B34]/15 hover:border-[#D4AF37]'
                   }`}
                 >
                   {category} ({count})
@@ -207,21 +209,22 @@ export function GalleryPage() {
               );
             })}
           </div>
-          <p className="mt-2 text-[11px] text-[#625966] sm:hidden">
-            Swipe categories horizontally · Showing {filteredItems.length} item
-            {filteredItems.length === 1 ? '' : 's'}
+          <p className="mt-2 text-xs text-[#475569] sm:hidden">
+            Swipe categories · {filteredItems.length} item{filteredItems.length === 1 ? '' : 's'}
           </p>
         </div>
       </section>
 
-      {/* Responsive Image Grid — Warm Cream (#F7F0E8) with Coloured Cards */}
-      <section className="py-12 sm:py-16 bg-[#F7F0E8] text-[#302B32]">
+      {/* Responsive Image Grid — Soft Lavender Section */}
+      <section className="py-12 sm:py-16 bg-[#F1F5F9] text-[#0F172A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredItems.map((item, idx) => (
-              <ScrollReveal key={item.id} delay={Math.min(idx * 0.02, 0.14)}>
+              <ScrollReveal key={item.id} delay={Math.min(idx * 0.015, 0.12)}>
                 <article
-                  className={`h-full group rounded-2xl overflow-hidden ${galleryCardPalette[idx % galleryCardPalette.length]} border border-[#17243D]/15 hover:border-[#C5A46D] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col`}
+                  className={`h-full group rounded-2xl overflow-hidden border shadow-sm hover:shadow-md transition-all flex flex-col ${
+                    galleryCardTints[idx % galleryCardTints.length]
+                  }`}
                 >
                   <button
                     type="button"
@@ -230,14 +233,14 @@ export function GalleryPage() {
                       setZoomLevel(1);
                     }}
                     aria-label={`Open ${item.title} in full-screen lightbox`}
-                    className="relative aspect-[4/3] w-full overflow-hidden text-left focus-visible:outline-none bg-[#17243D]"
+                    className="relative aspect-[4/3] w-full overflow-hidden text-left bg-[#F4F7FB] border-b border-[#0B1B34]/10 cursor-pointer"
                   >
                     {item.imageUrl && !item.isPlaceholder ? (
                       <EditorialImage
                         src={item.imageUrl}
                         alt={`${item.title} – Record Writing 4YLL Hyderabad`}
                         priority={idx < 3}
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                       />
                     ) : (
                       <div className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200">
@@ -249,7 +252,7 @@ export function GalleryPage() {
                     )}
                     <span
                       aria-hidden="true"
-                      className="absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#17243D]/90 text-[#F7F0E8] border border-[#C5A46D]/50 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-sm"
+                      className="absolute top-3 right-3 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#0B1B34]/85 text-[#F4F7FB] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                     >
                       <Maximize2 className="w-4 h-4" />
                     </span>
@@ -257,34 +260,34 @@ export function GalleryPage() {
 
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <p className="text-xs font-semibold text-[#D94F87]">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#0D9488]">
                         {item.category}
-                        {!item.isPlaceholder ? ' · Original Photo' : ' · Category Preview'}
+                        {!item.isPlaceholder ? ' · Original' : ' · Preview'}
                       </p>
-                      <h2 className="mt-1 font-display text-lg font-semibold text-[#17243D] leading-snug">
+                      <h2 className="mt-1.5 font-display text-lg font-bold text-[#0B1B34] leading-snug">
                         {item.title}
                       </h2>
-                      <p className="mt-1.5 text-xs sm:text-sm text-[#302B32] leading-relaxed">
+                      <p className="mt-1.5 text-xs sm:text-sm text-[#0F172A]/85 leading-relaxed">
                         {item.description}
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3.5 border-t border-[#17243D]/12 flex items-center justify-between gap-2">
+                    <div className="mt-4 pt-3.5 border-t border-[#0B1B34]/10 flex items-center justify-between gap-2 text-xs">
                       <button
                         type="button"
                         onClick={() => {
                           setLightboxIndex(idx);
                           setZoomLevel(1);
                         }}
-                        className="text-xs font-semibold text-[#17243D] hover:text-[#D94F87] py-1 transition-colors"
+                        className="font-semibold text-[#475569] hover:text-[#0B1B34] transition-colors cursor-pointer"
                       >
-                        Full-Screen View
+                        Full-Screen
                       </button>
                       <a
                         href={buildServiceEnquiryUrl(item.title, 'Gallery Enquiry')}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D94F87] text-[#FFFFFF] text-xs font-semibold hover:bg-[#BE3B72] transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold transition-colors"
                       >
                         <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Enquire Similar</span>
@@ -298,27 +301,24 @@ export function GalleryPage() {
         </div>
       </section>
 
-      {/* Full-Screen Lightbox with Double-Tap Zoom, Keyboard Nav & Mobile Swipe */}
+      {/* Full-Screen Lightbox */}
       {activeItem && lightboxIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.title}
-          className="fixed inset-0 z-50 bg-[#17243D]/92 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#0B1B34]/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6"
           onClick={closeLightbox}
         >
           <div
-            className="relative w-full max-w-5xl max-h-[94vh] flex flex-col rounded-2xl bg-[#F7F0E8] border border-[#C5A46D]/40 overflow-hidden shadow-2xl"
+            className="relative w-full max-w-5xl max-h-[94vh] flex flex-col rounded-2xl bg-[#F4F7FB] border border-[#D4AF37]/60 overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Top Bar with Zoom & Close Controls */}
-            <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-[#C5A46D]/25 bg-[#17243D] text-[#F7F0E8] shrink-0">
-              <div className="text-xs truncate">
-                <span className="text-[#C5A46D] font-semibold">{activeItem.category}</span>
-                <span className="mx-2 text-[#F7F0E8]/35" aria-hidden="true">
-                  ·
-                </span>
-                <span className="tabular-nums text-[#DDE5F1]">
+            <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-[#0B1B34]/10 bg-[#0B1B34] text-[#F4F7FB] shrink-0">
+              <div className="text-xs font-semibold uppercase tracking-[0.08em] truncate">
+                <span className="text-[#D4AF37]">{activeItem.category}</span>
+                <span className="mx-2 text-[#F4F7FB]/40" aria-hidden="true">·</span>
+                <span className="tabular-nums text-[#EEF4FA]">
                   {lightboxIndex + 1} / {filteredItems.length}
                 </span>
               </div>
@@ -333,11 +333,11 @@ export function GalleryPage() {
                       }
                       disabled={zoomLevel <= 1}
                       aria-label="Zoom out"
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#DDE5F1] hover:bg-white/10 disabled:opacity-40 transition-colors"
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#EEF4FA] hover:text-[#F4F7FB] hover:bg-white/10 disabled:opacity-35 transition-colors cursor-pointer"
                     >
                       <ZoomOut className="w-4 h-4" aria-hidden="true" />
                     </button>
-                    <span className="text-[11px] font-medium text-[#DDE5F1] tabular-nums w-10 text-center">
+                    <span className="text-xs text-[#EEF4FA] tabular-nums w-10 text-center">
                       {Math.round(zoomLevel * 100)}%
                     </span>
                     <button
@@ -347,7 +347,7 @@ export function GalleryPage() {
                       }
                       disabled={zoomLevel >= 2.5}
                       aria-label="Zoom in"
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#DDE5F1] hover:bg-white/10 disabled:opacity-40 transition-colors"
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#EEF4FA] hover:text-[#F4F7FB] hover:bg-white/10 disabled:opacity-35 transition-colors cursor-pointer"
                     >
                       <ZoomIn className="w-4 h-4" aria-hidden="true" />
                     </button>
@@ -356,7 +356,7 @@ export function GalleryPage() {
                         type="button"
                         onClick={() => setZoomLevel(1)}
                         aria-label="Reset zoom"
-                        className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#C5A46D] hover:bg-white/10 transition-colors"
+                        className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#D4AF37] hover:bg-white/10 transition-colors cursor-pointer"
                       >
                         <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -368,18 +368,17 @@ export function GalleryPage() {
                   type="button"
                   onClick={closeLightbox}
                   aria-label="Close lightbox preview"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#DDE5F1] hover:text-white hover:bg-white/10 transition-colors ml-1"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#EEF4FA] hover:text-[#F4F7FB] hover:bg-white/10 ml-1 cursor-pointer"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            {/* Swipeable & Zoomable Image Stage */}
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="relative flex-1 min-h-[48vh] max-h-[64vh] w-full bg-[#E9DFF0] overflow-auto flex items-center justify-center"
+              className="relative flex-1 min-h-[48vh] max-h-[64vh] w-full bg-[#F8F5EE] overflow-auto flex items-center justify-center"
             >
               {activeItem.imageUrl && !activeItem.isPlaceholder ? (
                 <img
@@ -409,7 +408,7 @@ export function GalleryPage() {
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous gallery item"
-                    className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#17243D]/90 text-[#F7F0E8] hover:bg-[#D94F87] hover:text-[#FFFFFF] flex items-center justify-center transition-colors shadow-lg"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0B1B34]/90 text-[#F4F7FB] hover:bg-[#0D9488] border border-[#D4AF37]/40 flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -417,7 +416,7 @@ export function GalleryPage() {
                     type="button"
                     onClick={goNext}
                     aria-label="Next gallery item"
-                    className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#17243D]/90 text-[#F7F0E8] hover:bg-[#D94F87] hover:text-[#FFFFFF] flex items-center justify-center transition-colors shadow-lg"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0B1B34]/90 text-[#F4F7FB] hover:bg-[#0D9488] border border-[#D4AF37]/40 flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -425,24 +424,20 @@ export function GalleryPage() {
               )}
             </div>
 
-            {/* Bottom Caption & WhatsApp CTA */}
-            <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F7F0E8] border-t border-[#17243D]/15 shrink-0">
+            <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F4F7FB] border-t border-[#0B1B34]/10 shrink-0">
               <div className="min-w-0">
-                <h3 className="font-display text-base sm:text-xl font-semibold text-[#17243D]">
+                <h3 className="font-display text-base sm:text-xl font-bold text-[#0B1B34]">
                   {activeItem.title}
                 </h3>
-                <p className="mt-1 text-xs sm:text-sm text-[#625966] leading-relaxed">
+                <p className="mt-1 text-xs sm:text-sm text-[#475569] leading-relaxed">
                   {activeItem.description}
-                </p>
-                <p className="mt-1 text-[11px] text-[#17243D] sm:hidden">
-                  Swipe left or right for more photos · Tap image to zoom
                 </p>
               </div>
               <a
                 href={buildServiceEnquiryUrl(activeItem.title, 'Request Work Samples')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#D94F87] text-[#FFFFFF] text-sm font-semibold hover:bg-[#BE3B72] shadow-sm transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Enquire on WhatsApp</span>

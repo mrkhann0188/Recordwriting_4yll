@@ -7,781 +7,382 @@ import {
   Instagram,
   Send,
   CheckCircle2,
-  Copy,
-  Check,
-  AlertCircle,
+  ExternalLink,
+  Calculator,
+  Building2,
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { AcademicSubpageHeader } from '../components/AcademicSubpageHeader';
+import { Tilt3DCard } from '../components/Tilt3DCard';
+import { DocumentUploadCard } from '../components/DocumentUploadCard';
+import { OrderTrackingCard } from '../components/OrderTrackingCard';
+import { FaqSection } from '../components/FaqSection';
+import {
+  GOOGLE_MAPS_EMBED_URL,
+  GOOGLE_MAPS_LINK_URL,
+} from '../components/ContactPreviewSection';
 import { siteConfig, buildWhatsAppUrl } from '../config/siteConfig';
-
-interface EnquiryFormState {
-  studentName: string;
-  phoneNumber: string;
-  course: string;
-  collegeName: string;
-  serviceRequired: string;
-  contextualDetail: string;
-  subject: string;
-  quantity: string;
-  numberOfPages: string;
-  submissionDate: string;
-  additionalRequirements: string;
-}
-
-const initialFormState: EnquiryFormState = {
-  studentName: '',
-  phoneNumber: '',
-  course: '',
-  collegeName: '',
-  serviceRequired: 'Record Writing Services (Starting at ₹400)',
-  contextualDetail: 'Custom Written from My Manual / Readings',
-  subject: '',
-  quantity: '1',
-  numberOfPages: '',
-  submissionDate: '',
-  additionalRequirements: '',
-};
-
-const courseOptions = [
-  'Intermediate (MPC)',
-  'Intermediate (BiPC)',
-  'Intermediate (CEC / MEC)',
-  'Engineering (B.Tech / BE / Diploma)',
-  'Pharmacy (B.Pharm / Pharm.D / M.Pharm)',
-  'MBBS / Medical',
-  'Nursing (B.Sc Nursing / GNM)',
-  'Degree (B.Sc / B.Com / BBA / BCA / BA)',
-  'Post-Graduation (M.Sc / MBA / MCA / M.Tech)',
-  'PhD / Research Scholar',
-  'Other',
-];
-
-const serviceOptions = [
-  'Record Writing Services (Starting at ₹400)',
-  'Readymade Intermediate Record Books (MPC / BiPC)',
-  'Handwritten Assignments (Starting at ₹50)',
-  'Online Assignment Assistance (Starting at ₹50)',
-  'Assignment Help (Subject-Wise)',
-  'Diagrams and Drawings (Quotation)',
-  'Art and Craft / Charts / Models (Quotation)',
-  'Major Project Support – Guidance, Formatting & PPT (Quotation)',
-  'Minor Project Support – Guidance, Formatting & PPT (Quotation)',
-  'Document Services / Formatting / Typing (Quotation)',
-  'Thesis & Dissertation Support (Quotation)',
-];
-
-function getContextualFieldConfig(service: string): {
-  label: string;
-  options: string[];
-} | null {
-  if (service.includes('Record')) {
-    return {
-      label: 'Record Format Preference',
-      options: [
-        'Custom Written from My Manual / Readings',
-        'Readymade Intermediate Record (MPC / BiPC)',
-        'Observation Book + Practical Record',
-      ],
-    };
-  }
-  if (service.includes('Major Project') || service.includes('Minor Project')) {
-    return {
-      label: 'Project Support Focus',
-      options: [
-        'Complete Guidance + Report Formatting + PPT',
-        'Project Report & Research Paper Formatting Only',
-        'PPT Designing & Presentation Preparation',
-        'Referencing & Documentation Support',
-      ],
-    };
-  }
-  if (service.includes('Thesis')) {
-    return {
-      label: 'Citation / Referencing Style',
-      options: ['APA (7th)', 'Vancouver', 'IEEE', 'Harvard', 'MLA', 'University Custom Format'],
-    };
-  }
-  if (service.includes('Online Assignment')) {
-    return {
-      label: 'Preferred Digital Deliverable',
-      options: ['Word (.docx) + PDF', 'PDF Only', 'Programming / Code + Report', 'PPT / Presentation'],
-    };
-  }
-  if (service.includes('Handwritten')) {
-    return {
-      label: 'Paper Format Preference',
-      options: ['A4 Ruled Sheets', 'A4 Unruled Sheets', 'College Assignment Booklet'],
-    };
-  }
-  return null;
-}
+import { buildQuickEstimationWhatsAppUrl } from '../data/navigationData';
+import { useEstimateModal } from '../context/EstimateModalContext';
 
 export function ContactPage() {
-  const [form, setForm] = useState<EnquiryFormState>(initialFormState);
-  const [errors, setErrors] = useState<Partial<Record<keyof EnquiryFormState, string>>>({});
-  const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
-  const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const { openEstimateModal } = useEstimateModal();
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [course, setCourse] = useState('');
+  const [service, setService] = useState('Record Writing (From ₹400)');
+  const [pages, setPages] = useState('');
+  const [deadline, setDeadline] = useState('');
+  const [details, setDetails] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
-  const contextualConfig = getContextualFieldConfig(form.serviceRequired);
-
-  const validate = (): boolean => {
-    const nextErrors: Partial<Record<keyof EnquiryFormState, string>> = {};
-
-    if (!form.studentName.trim()) {
-      nextErrors.studentName = 'Please enter your full name.';
-    }
-
-    const digitsOnly = form.phoneNumber.replace(/\D/g, '');
-    if (digitsOnly.length < 10) {
-      nextErrors.phoneNumber = 'Please enter a valid 10-digit mobile or WhatsApp number.';
-    }
-
-    if (!form.course.trim()) {
-      nextErrors.course = 'Please select your course.';
-    }
-
-    if (!form.serviceRequired.trim()) {
-      nextErrors.serviceRequired = 'Please select the service required.';
-    }
-
-    if (!form.subject.trim()) {
-      nextErrors.subject = 'Please enter the subject name.';
-    }
-
-    const qty = Number(form.quantity);
-    if (!form.quantity.trim() || Number.isNaN(qty) || qty < 1) {
-      nextErrors.quantity = 'Please enter at least 1 record or assignment.';
-    }
-
-    const pages = Number(form.numberOfPages);
-    if (!form.numberOfPages.trim() || Number.isNaN(pages) || pages < 1) {
-      nextErrors.numberOfPages = 'Please enter the approximate number of pages.';
-    }
-
-    if (!form.submissionDate.trim()) {
-      nextErrors.submissionDate = 'Please choose your required submission date.';
-    }
-
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
-  };
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
-
-    const lines = [
-      `Hello ${siteConfig.businessName},`,
-      'I would like to submit a new academic enquiry:',
+    const msg = [
+      `Hello ${siteConfig.businessName}!`,
       '',
-      `*Full Name:* ${form.studentName.trim()}`,
-      `*Mobile Number:* ${form.phoneNumber.trim()}`,
-      `*Course:* ${form.course.trim()}`,
-      form.collegeName.trim() ? `*College Name:* ${form.collegeName.trim()}` : null,
-      `*Service Required:* ${form.serviceRequired.trim()}`,
-      contextualConfig && form.contextualDetail.trim()
-        ? `*${contextualConfig.label}:* ${form.contextualDetail.trim()}`
-        : null,
-      `*Subject:* ${form.subject.trim()}`,
-      `*Quantity:* ${form.quantity.trim()}`,
-      `*Number of Pages:* ${form.numberOfPages.trim()}`,
-      `*Submission Date:* ${form.submissionDate.trim()}`,
-      form.additionalRequirements.trim()
-        ? `*Additional Requirements:* ${form.additionalRequirements.trim()}`
-        : null,
+      'New Academic Quote Request:',
+      `• Student Name: ${name.trim()}`,
+      `• Phone / WhatsApp: ${phone.trim()}`,
+      course.trim() ? `• Course / Subject: ${course.trim()}` : null,
+      `• Service Required: ${service}`,
+      pages.trim() ? `• Number of Pages: ${pages.trim()}` : null,
+      deadline.trim() ? `• Submission Date: ${deadline.trim()}` : null,
+      details.trim() ? `• Special Requirements: ${details.trim()}` : null,
       '',
-      'Please confirm pricing, availability, and delivery details.',
-    ].filter(Boolean) as string[];
+      'Please confirm timeline and quotation. Thank you!',
+    ]
+      .filter(Boolean)
+      .join('\n');
 
-    const formattedMessage = lines.join('\n');
-    const waUrl = buildWhatsAppUrl(formattedMessage);
-
-    setSubmittedMessage(formattedMessage);
-    setSubmittedWhatsAppUrl(waUrl);
-    setCopied(false);
-
-    const link = document.createElement('a');
-    link.href = waUrl;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    const url = buildWhatsAppUrl(msg);
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setSubmitted(true);
   };
-
-  const handleCopyMessage = async () => {
-    if (!submittedMessage) return;
-    try {
-      await navigator.clipboard.writeText(submittedMessage);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      // Clipboard may be unavailable in restricted contexts
-    }
-  };
-
-  const updateField = <K extends keyof EnquiryFormState>(key: K, value: EnquiryFormState[K]) => {
-    setForm((prev) => ({ ...prev, [key]: value }));
-    if (errors[key]) {
-      setErrors((prev) => {
-        const next = { ...prev };
-        delete next[key];
-        return next;
-      });
-    }
-  };
-
-  const inputClass =
-    'w-full px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#17243D]/20 text-sm text-[#302B32] placeholder:text-[#625966]/70 focus:border-[#D94F87] shadow-2xs';
 
   return (
     <>
       <SeoHead
-        title="Contact Us & WhatsApp Enquiry Form | Record Writing 4YLL Hyderabad"
-        description="Contact Record Writing 4YLL in Habsiguda, Tarnaka, Hyderabad via WhatsApp (8019612300), email (recordwriting4yll@gmail.com), phone, Instagram (@recordwriting_4yll), or our enquiry form."
-        keywords="Contact Record Writing 4YLL, Habsiguda Record Writing, Tarnaka Record Writing, Record Writing WhatsApp Hyderabad, Assignment Enquiry Form Hyderabad"
+        title="Contact Us – WhatsApp, Email, Upload Requirements & Track Order | Record Writing 4YLL"
+        description="Contact Record Writing 4YLL in VST Colony, Road No. 5, Tarnaka, Habsiguda, Hyderabad. WhatsApp +91 80196 12300, email recordwriting4yll@gmail.com, upload requirement files, or check live order status."
+        keywords="Contact Record Writing 4YLL, WhatsApp +91 80196 12300, Tarnaka Habsiguda Record Writing, Upload Requirements Record Writing, Track Order Record Writing 4YLL"
       />
 
-      {/* Page Header — Deep Navy (#17243D) */}
-      <section className="bg-[#17243D] text-[#F7F0E8] py-14 sm:py-16 border-b border-[#C5A46D]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#C5A46D] uppercase tracking-wider">
-            Direct Communication · Habsiguda, Tarnaka, Hyderabad
-          </p>
-          <h1 className="mt-2 font-display text-3xl sm:text-5xl font-semibold text-[#F7F0E8] tracking-tight">
-            Contact <span className="text-[#F2DCE6]">{siteConfig.businessName}</span>
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-[#DDE5F1] max-w-2xl leading-relaxed">
-            Fill out the enquiry form below to automatically generate a neatly formatted WhatsApp
-            message with all your academic details, or reach out directly via WhatsApp, Phone,
-            Email, or Instagram.
-          </p>
+      <AcademicSubpageHeader
+        eyebrow="Direct Support Desk · Tarnaka, Habsiguda, Hyderabad"
+        breadcrumbLabel="Contact"
+        title={
+          <>
+            Contact{' '}
+            <span className="italic font-semibold text-[#D4AF37]">
+              {siteConfig.businessName}
+            </span>
+          </>
+        }
+        description="Reach us directly on WhatsApp or Email, submit a detailed quote enquiry, prepare your requirement documents, check live order status, or visit our Hyderabad location."
+        actions={
+          <>
+            <a
+              href={buildQuickEstimationWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-bold shadow-lg transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>WhatsApp Enquiry</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => openEstimateModal()}
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-[#2DD4BF]/50 text-xs sm:text-sm font-semibold cursor-pointer transition-colors"
+            >
+              <Calculator className="w-4 h-4 text-[#FDE68A]" aria-hidden="true" />
+              <span>Quick Estimate Popup</span>
+            </button>
+          </>
+        }
+      />
+
+      {/* Contact Information Cards */}
+      <section id="contact-info" className="scroll-mt-24 py-12 bg-[#F4F7FB] border-b border-[#CBD5E1]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <Tilt3DCard maxTilt={5} className="rounded-2xl bg-white border border-[#CBD5E1] p-5 shadow-sm">
+            <Building2 className="w-6 h-6 text-[#1D4ED8] mb-3" aria-hidden="true" />
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Business Name</p>
+            <p className="font-display text-lg font-bold text-[#0B1B34] mt-1">{siteConfig.businessName}</p>
+            <p className="text-xs text-[#475569] mt-1">{siteConfig.tagline}</p>
+          </Tilt3DCard>
+
+          <div id="whatsapp-enquiry" className="scroll-mt-24 h-full">
+            <Tilt3DCard maxTilt={5} className="rounded-2xl bg-[#EAF6F5] border border-[#99F6E4] p-5 shadow-sm">
+              <MessageCircle className="w-6 h-6 text-[#0D9488] mb-3" aria-hidden="true" />
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">WhatsApp Enquiry</p>
+              <p className="font-display text-lg font-bold text-[#0B1B34] mt-1 tabular-nums">
+                {siteConfig.displayPhone}
+              </p>
+              <a
+                href={buildQuickEstimationWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0D9488] hover:text-[#0B1B34] mt-2"
+              >
+                <span>Open WhatsApp Chat</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </Tilt3DCard>
+          </div>
+
+          <div id="email-support" className="scroll-mt-24 h-full">
+            <Tilt3DCard maxTilt={5} className="rounded-2xl bg-[#FBF7F0] border border-[#E6D5A9] p-5 shadow-sm">
+              <Mail className="w-6 h-6 text-[#B45309] mb-3" aria-hidden="true" />
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#92400E]">Email Support</p>
+              <p className="text-sm font-bold text-[#0B1B34] mt-1 break-all">{siteConfig.email}</p>
+              <a
+                href={siteConfig.emailHref}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#B45309] hover:text-[#0B1B34] mt-2"
+              >
+                <span>Send Email</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </Tilt3DCard>
+          </div>
+
+          <Tilt3DCard maxTilt={5} className="rounded-2xl bg-[#EEF4FA] border border-[#BFDBFE] p-5 shadow-sm">
+            <MapPin className="w-6 h-6 text-[#1D4ED8] mb-3" aria-hidden="true" />
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#1E40AF]">Location</p>
+            <p className="text-sm font-semibold text-[#0B1B34] mt-1 leading-snug">
+              VST Colony, Road No. 5, Tarnaka, Habsiguda, Hyderabad
+            </p>
+            <a
+              href={GOOGLE_MAPS_LINK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#1D4ED8] hover:text-[#0B1B34] mt-2"
+            >
+              <span>Open in Google Maps</span>
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </Tilt3DCard>
         </div>
       </section>
 
-      {/* Main Content Split — Warm Stone (#E7E0D5) Contact Section */}
-      <section className="py-14 sm:py-16 bg-[#E7E0D5] text-[#302B32]">
+      {/* Request a Quote Form + Upload & Tracking */}
+      <section className="py-14 bg-white border-b border-[#CBD5E1]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Contact Information Column */}
-          <aside className="lg:col-span-4 space-y-5">
-            <div className="rounded-2xl bg-[#F2DCE6] border border-[#17243D]/15 shadow-sm p-6 space-y-5">
-              <div className="flex items-center gap-3 pb-4 border-b border-[#17243D]/12">
-                <img
-                  src={siteConfig.logoPath}
-                  alt="Record Writing 4YLL logo"
-                  className="w-12 h-12 rounded-full object-cover ring-2 ring-[#C5A46D] bg-white shrink-0"
-                />
+          {/* Request a Quote Form */}
+          <div id="request-quote" className="scroll-mt-24 lg:col-span-6">
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-2xl bg-[#F4F7FB] border border-[#CBD5E1] shadow-md p-6 sm:p-8 space-y-4"
+            >
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0D9488]">
+                  Direct WhatsApp Handover
+                </p>
+                <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#0B1B34]">
+                  Request a Quote
+                </h2>
+                <p className="text-xs text-[#475569] mt-1">
+                  Submit your details to open WhatsApp with a pre-filled quotation request.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <h2 className="font-display text-lg font-semibold text-[#17243D]">
-                    {siteConfig.businessName}
-                  </h2>
-                  <p className="text-xs font-semibold text-[#D94F87]">{siteConfig.tagline}</p>
+                  <label htmlFor="c-name" className="block text-xs font-semibold text-[#0B1B34] mb-1">
+                    Student Name *
+                  </label>
+                  <input
+                    id="c-name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Full name"
+                    className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm focus:border-[#0D9488] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="c-phone" className="block text-xs font-semibold text-[#0B1B34] mb-1">
+                    Phone / WhatsApp *
+                  </label>
+                  <input
+                    id="c-phone"
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="10-digit number"
+                    className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm focus:border-[#0D9488] focus:outline-none tabular-nums"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="c-course" className="block text-xs font-semibold text-[#0B1B34] mb-1">
+                    Subject / Course
+                  </label>
+                  <input
+                    id="c-course"
+                    type="text"
+                    value={course}
+                    onChange={(e) => setCourse(e.target.value)}
+                    placeholder="e.g., B.Tech CSE / BiPC"
+                    className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm focus:border-[#0D9488] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="c-pages" className="block text-xs font-semibold text-[#0B1B34] mb-1">
+                    Number of Pages
+                  </label>
+                  <input
+                    id="c-pages"
+                    type="number"
+                    min={1}
+                    value={pages}
+                    onChange={(e) => setPages(e.target.value)}
+                    placeholder="e.g., 100"
+                    className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm focus:border-[#0D9488] focus:outline-none tabular-nums"
+                  />
                 </div>
               </div>
 
-              <dl className="space-y-4 text-sm">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#17243D] shrink-0 mt-1" aria-hidden="true" />
-                  <div>
-                    <dt className="text-xs text-[#625966]">Address</dt>
-                    <dd className="text-[#17243D] font-semibold">{siteConfig.location}</dd>
-                  </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="c-service" className="block text-xs font-semibold text-[#0B1B34] mb-1">
+                    Service Required *
+                  </label>
+                  <select
+                    id="c-service"
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                    className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm focus:border-[#0D9488] focus:outline-none"
+                  >
+                    <option>Record Writing (From ₹400)</option>
+                    <option>Assignment Support (From ₹50)</option>
+                    <option>Online Academic Support</option>
+                    <option>Thesis &amp; Dissertation Support</option>
+                    <option>International Student Support</option>
+                    <option>Project Reports &amp; PPT</option>
+                    <option>PDF to Word Conversion</option>
+                    <option>Diagrams, Charts &amp; Models</option>
+                    <option>Proofreading &amp; Formatting</option>
+                  </select>
                 </div>
-
-                <div className="flex items-start gap-3">
-                  <MessageCircle
-                    className="w-4 h-4 text-[#16a34a] shrink-0 mt-1"
-                    aria-hidden="true"
+                <div>
+                  <label htmlFor="c-date" className="block text-xs font-semibold text-[#0B1B34] mb-1">
+                    Submission Date
+                  </label>
+                  <input
+                    id="c-date"
+                    type="date"
+                    value={deadline}
+                    onChange={(e) => setDeadline(e.target.value)}
+                    className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm focus:border-[#0D9488] focus:outline-none tabular-nums"
                   />
-                  <div>
-                    <dt className="text-xs text-[#625966]">WhatsApp (Price Details &amp; Orders)</dt>
-                    <dd>
-                      <a
-                        href={buildWhatsAppUrl(
-                          `Hello ${siteConfig.businessName}, please share price details for your services.`,
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#17243D] font-semibold hover:text-[#D94F87] transition-colors tabular-nums"
-                      >
-                        {siteConfig.whatsappRawDisplay} ({siteConfig.displayPhone})
-                      </a>
-                    </dd>
-                  </div>
                 </div>
+              </div>
 
-                <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-[#17243D] shrink-0 mt-1" aria-hidden="true" />
-                  <div>
-                    <dt className="text-xs text-[#625966]">Phone</dt>
-                    <dd>
-                      <a
-                        href={siteConfig.telHref}
-                        className="text-[#17243D] font-semibold hover:text-[#D94F87] transition-colors tabular-nums"
-                      >
-                        {siteConfig.displayPhone}
-                      </a>
-                    </dd>
-                  </div>
-                </div>
+              <div>
+                <label htmlFor="c-details" className="block text-xs font-semibold text-[#0B1B34] mb-1">
+                  Special Requirements
+                </label>
+                <textarea
+                  id="c-details"
+                  rows={3}
+                  value={details}
+                  onChange={(e) => setDetails(e.target.value)}
+                  placeholder="Mention diagrams needed, readymade set, citation style, delivery area, etc."
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm focus:border-[#0D9488] focus:outline-none resize-none"
+                />
+              </div>
 
-                <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-[#17243D] shrink-0 mt-1" aria-hidden="true" />
-                  <div>
-                    <dt className="text-xs text-[#625966]">Email</dt>
-                    <dd>
-                      <a
-                        href={siteConfig.emailHref}
-                        className="text-[#17243D] font-semibold hover:text-[#D94F87] transition-colors break-all"
-                      >
-                        {siteConfig.email}
-                      </a>
-                    </dd>
-                  </div>
-                </div>
+              <button
+                type="submit"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#0D9488] to-[#1D4ED8] hover:from-[#0F766E] hover:to-[#1E40AF] text-white text-sm font-bold shadow-md cursor-pointer transition-all"
+              >
+                <Send className="w-4 h-4" aria-hidden="true" />
+                <span>Send Quote Request on WhatsApp</span>
+              </button>
 
-                <div className="flex items-start gap-3">
-                  <Instagram className="w-4 h-4 text-[#17243D] shrink-0 mt-1" aria-hidden="true" />
-                  <div>
-                    <dt className="text-xs text-[#625966]">Instagram</dt>
-                    <dd>
-                      <a
-                        href={siteConfig.instagramUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#17243D] font-semibold hover:text-[#D94F87] transition-colors"
-                      >
-                        {siteConfig.instagramHandle}
-                      </a>
-                    </dd>
-                  </div>
-                </div>
-              </dl>
-
-              <div className="pt-4 border-t border-[#17243D]/12 grid grid-cols-1 gap-2.5">
-                <a
-                  href={buildWhatsAppUrl(
-                    `Hello ${siteConfig.businessName}, I would like to know the price details for records / assignments.`,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#D94F87] text-[#FFFFFF] text-sm font-semibold hover:bg-[#BE3B72] shadow-sm transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>Message on WhatsApp</span>
+              <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold pt-1">
+                <a href={siteConfig.telHref} className="inline-flex items-center gap-1.5 text-[#0B1B34] hover:text-[#1D4ED8]">
+                  <Phone className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+                  <span>Call {siteConfig.displayPhone}</span>
+                </a>
+                <a href={siteConfig.emailHref} className="inline-flex items-center gap-1.5 text-[#0B1B34] hover:text-[#0D9488]">
+                  <Mail className="w-3.5 h-3.5 text-[#0D9488]" aria-hidden="true" />
+                  <span>Email Us</span>
                 </a>
                 <a
                   href={siteConfig.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#17243D] text-[#F7F0E8] text-sm font-semibold hover:bg-[#233558] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[#0B1B34] hover:text-[#1D4ED8]"
                 >
-                  <Instagram className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
-                  <span>DM on Instagram</span>
+                  <Instagram className="w-3.5 h-3.5 text-[#1D4ED8]" aria-hidden="true" />
+                  <span>{siteConfig.instagramHandle}</span>
                 </a>
               </div>
-            </div>
 
-            <div className="rounded-2xl bg-[#E9DFF0] border border-[#17243D]/15 shadow-sm p-6">
-              <h3 className="font-display text-base font-semibold text-[#17243D]">
-                Starting Price Reference
-              </h3>
-              <ul className="mt-3 space-y-2 text-sm text-[#302B32] tabular-nums">
-                <li>• Record Writing: Starting at ₹400 / record</li>
-                <li>• Assignments (Handwritten &amp; Online): Starting at ₹50</li>
-                <li>• Thesis, Diagrams &amp; Projects: Custom quotation</li>
-              </ul>
-            </div>
-          </aside>
-
-          {/* Right Warm Cream Framed Enquiry Form Column */}
-          <div className="lg:col-span-8">
-            <div className="rounded-2xl bg-[#F7F0E8] border border-[#17243D]/18 shadow-md p-6 sm:p-8">
-              <h2 className="font-display text-2xl font-semibold text-[#17243D]">
-                Student Enquiry Form
-              </h2>
-              <p className="mt-1.5 text-sm text-[#625966]">
-                Submitting this form prepares a complete WhatsApp enquiry message for{' '}
-                <span className="text-[#17243D] font-semibold">{siteConfig.businessName}</span>.
-              </p>
-
-              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* 1. Student Name */}
-                  <div>
-                    <label
-                      htmlFor="studentName"
-                      className="block text-xs font-semibold text-[#17243D] mb-1.5"
-                    >
-                      1. Student Name <span className="text-[#D94F87]">*</span>
-                    </label>
-                    <input
-                      id="studentName"
-                      type="text"
-                      required
-                      value={form.studentName}
-                      onChange={(e) => updateField('studentName', e.target.value)}
-                      placeholder="Enter your full name"
-                      aria-invalid={Boolean(errors.studentName)}
-                      className={inputClass}
-                    />
-                    {errors.studentName && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-700">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.studentName}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  {/* 2. Phone Number */}
-                  <div>
-                    <label
-                      htmlFor="phoneNumber"
-                      className="block text-xs font-semibold text-[#17243D] mb-1.5"
-                    >
-                      2. Phone Number <span className="text-[#D94F87]">*</span>
-                    </label>
-                    <input
-                      id="phoneNumber"
-                      type="tel"
-                      required
-                      value={form.phoneNumber}
-                      onChange={(e) => updateField('phoneNumber', e.target.value)}
-                      placeholder="e.g., 9876543210"
-                      aria-invalid={Boolean(errors.phoneNumber)}
-                      className={`${inputClass} tabular-nums`}
-                    />
-                    {errors.phoneNumber && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-700">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.phoneNumber}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  {/* 3. Course */}
-                  <div>
-                    <label
-                      htmlFor="course"
-                      className="block text-xs font-semibold text-[#17243D] mb-1.5"
-                    >
-                      3. Course <span className="text-[#D94F87]">*</span>
-                    </label>
-                    <select
-                      id="course"
-                      required
-                      value={form.course}
-                      onChange={(e) => updateField('course', e.target.value)}
-                      aria-invalid={Boolean(errors.course)}
-                      className={inputClass}
-                    >
-                      <option value="">Select your course</option>
-                      {courseOptions.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.course && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-700">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.course}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  {/* 4. College Name (optional) */}
-                  <div>
-                    <label
-                      htmlFor="collegeName"
-                      className="block text-xs font-semibold text-[#17243D] mb-1.5"
-                    >
-                      4. College Name <span className="text-[#625966] font-normal">(optional)</span>
-                    </label>
-                    <input
-                      id="collegeName"
-                      type="text"
-                      value={form.collegeName}
-                      onChange={(e) => updateField('collegeName', e.target.value)}
-                      placeholder="Your college or university name"
-                      className={inputClass}
-                    />
-                  </div>
-
-                  {/* 5. Service Required */}
-                  <div>
-                    <label
-                      htmlFor="serviceRequired"
-                      className="block text-xs font-semibold text-[#17243D] mb-1.5"
-                    >
-                      5. Service Required <span className="text-[#D94F87]">*</span>
-                    </label>
-                    <select
-                      id="serviceRequired"
-                      required
-                      value={form.serviceRequired}
-                      onChange={(e) => {
-                        const nextService = e.target.value;
-                        const nextConfig = getContextualFieldConfig(nextService);
-                        setForm((prev) => ({
-                          ...prev,
-                          serviceRequired: nextService,
-                          contextualDetail: nextConfig ? nextConfig.options[0] : '',
-                        }));
-                      }}
-                      aria-invalid={Boolean(errors.serviceRequired)}
-                      className={inputClass}
-                    >
-                      {serviceOptions.map((s) => (
-                        <option key={s} value={s}>
-                          {s}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {/* Dynamic Service-Specific Field */}
-                  {contextualConfig && (
-                    <div className="sm:col-span-2">
-                      <label
-                        htmlFor="contextualDetail"
-                        className="block text-xs font-semibold text-[#17243D] mb-1.5"
-                      >
-                        {contextualConfig.label}
-                      </label>
-                      <select
-                        id="contextualDetail"
-                        value={form.contextualDetail}
-                        onChange={(e) => updateField('contextualDetail', e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#DDE5F1] border border-[#17243D]/20 text-sm text-[#17243D] font-semibold focus:border-[#D94F87]"
-                      >
-                        {contextualConfig.options.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
-
-                  {/* 6. Subject */}
-                  <div>
-                    <label
-                      htmlFor="subject"
-                      className="block text-xs font-semibold text-[#17243D] mb-1.5"
-                    >
-                      6. Subject <span className="text-[#D94F87]">*</span>
-                    </label>
-                    <input
-                      id="subject"
-                      type="text"
-                      required
-                      value={form.subject}
-                      onChange={(e) => updateField('subject', e.target.value)}
-                      placeholder="e.g., Physics, Botany, Anatomy, Python"
-                      aria-invalid={Boolean(errors.subject)}
-                      className={inputClass}
-                    />
-                    {errors.subject && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-700">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.subject}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  {/* 7. Number of Records or Assignments */}
-                  <div>
-                    <label
-                      htmlFor="quantity"
-                      className="block text-xs font-semibold text-[#17243D] mb-1.5"
-                    >
-                      7. Number of Records or Assignments <span className="text-[#D94F87]">*</span>
-                    </label>
-                    <input
-                      id="quantity"
-                      type="number"
-                      min={1}
-                      max={100}
-                      required
-                      value={form.quantity}
-                      onChange={(e) => updateField('quantity', e.target.value)}
-                      aria-invalid={Boolean(errors.quantity)}
-                      className={`${inputClass} tabular-nums`}
-                    />
-                    {errors.quantity && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-700">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.quantity}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  {/* 8. Number of Pages */}
-                  <div>
-                    <label
-                      htmlFor="numberOfPages"
-                      className="block text-xs font-semibold text-[#17243D] mb-1.5"
-                    >
-                      8. Number of Pages <span className="text-[#D94F87]">*</span>
-                    </label>
-                    <input
-                      id="numberOfPages"
-                      type="number"
-                      min={1}
-                      max={2000}
-                      required
-                      value={form.numberOfPages}
-                      onChange={(e) => updateField('numberOfPages', e.target.value)}
-                      placeholder="e.g., 100 pages (1 record = 24 hrs)"
-                      aria-invalid={Boolean(errors.numberOfPages)}
-                      className={`${inputClass} tabular-nums`}
-                    />
-                    {errors.numberOfPages && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-700">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.numberOfPages}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  {/* 9. Required Submission Date */}
-                  <div className="sm:col-span-2">
-                    <label
-                      htmlFor="submissionDate"
-                      className="block text-xs font-semibold text-[#17243D] mb-1.5"
-                    >
-                      9. Required Submission Date <span className="text-[#D94F87]">*</span>
-                    </label>
-                    <input
-                      id="submissionDate"
-                      type="date"
-                      required
-                      value={form.submissionDate}
-                      onChange={(e) => updateField('submissionDate', e.target.value)}
-                      aria-invalid={Boolean(errors.submissionDate)}
-                      className={`${inputClass} tabular-nums`}
-                    />
-                    {errors.submissionDate && (
-                      <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-700">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.submissionDate}</span>
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {/* 10. Additional Requirements */}
-                <div>
-                  <label
-                    htmlFor="additionalRequirements"
-                    className="block text-xs font-semibold text-[#17243D] mb-1.5"
-                  >
-                    10. Additional Requirements{' '}
-                    <span className="text-[#625966] font-normal">
-                      (diagrams, readymade Inter record, college/Rapido delivery area, etc.)
-                    </span>
-                  </label>
-                  <textarea
-                    id="additionalRequirements"
-                    rows={4}
-                    value={form.additionalRequirements}
-                    onChange={(e) => updateField('additionalRequirements', e.target.value)}
-                    placeholder="Mention number of experiments, diagrams needed, ruled/unruled sheets, citation style, or pickup/delivery location in Hyderabad..."
-                    className={`${inputClass} py-3`}
-                  />
-                </div>
-
-                <div className="pt-2 flex flex-wrap items-center gap-3">
-                  <button
-                    type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#D94F87] text-[#FFFFFF] text-sm font-semibold hover:bg-[#BE3B72] transition-colors shadow-sm"
-                  >
-                    <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>Generate &amp; Send WhatsApp Enquiry</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setForm(initialFormState);
-                      setErrors({});
-                      setSubmittedMessage(null);
-                      setSubmittedWhatsAppUrl(null);
-                    }}
-                    className="px-4 py-3.5 rounded-xl text-xs font-semibold text-[#625966] hover:text-[#17243D] transition-colors"
-                  >
-                    Reset Form
-                  </button>
-                </div>
-              </form>
-
-              {/* Confirmation & Formatted WhatsApp Preview Box */}
-              {submittedMessage && submittedWhatsAppUrl && (
-                <div
-                  role="status"
-                  aria-live="polite"
-                  className="mt-8 rounded-2xl bg-[#DDE5F1] border-2 border-[#C5A46D] p-5 sm:p-6"
-                >
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2
-                      className="w-5 h-5 text-[#16a34a] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-display text-lg font-semibold text-[#17243D]">
-                        WhatsApp Enquiry Prepared (Not Yet Confirmed as an Order)
-                      </h3>
-                      <p className="mt-1 text-xs sm:text-sm text-[#302B32] leading-relaxed">
-                        Submitting this form prepares your enquiry message—it does not automatically
-                        confirm an order. Send the message below to{' '}
-                        <span className="text-[#17243D] font-semibold tabular-nums">
-                          {siteConfig.whatsappRawDisplay}
-                        </span>{' '}
-                        so our team can confirm exact pricing, availability, and delivery details
-                        with you on WhatsApp.
-                      </p>
-
-                      <pre className="mt-4 p-4 rounded-xl bg-[#F7F0E8] border border-[#17243D]/15 text-xs text-[#302B32] whitespace-pre-wrap font-sans leading-relaxed">
-                        {submittedMessage}
-                      </pre>
-
-                      <div className="mt-4 flex flex-wrap items-center gap-3">
-                        <a
-                          href={submittedWhatsAppUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#16a34a] text-[#FFFFFF] text-sm font-semibold hover:bg-[#15803d] transition-colors"
-                        >
-                          <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                          <span>Open in WhatsApp</span>
-                        </a>
-                        <button
-                          type="button"
-                          onClick={handleCopyMessage}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#17243D] text-[#F7F0E8] text-xs font-semibold hover:bg-[#233558] transition-colors"
-                        >
-                          {copied ? (
-                            <>
-                              <Check className="w-3.5 h-3.5 text-[#C5A46D]" aria-hidden="true" />
-                              <span>Copied</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-3.5 h-3.5 text-[#C5A46D]" aria-hidden="true" />
-                              <span>Copy Message</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              {submitted && (
+                <p className="flex items-start gap-2 rounded-xl bg-[#EAF6F5] border border-[#99F6E4] px-3.5 py-2.5 text-xs text-[#0F766E]">
+                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>
+                    WhatsApp opened with your enquiry! Please tap <strong>Send</strong> manually
+                    inside WhatsApp to deliver it.
+                  </span>
+                </p>
               )}
-            </div>
+            </form>
+          </div>
+
+          {/* Right Column: Upload Requirements + Track Your Order */}
+          <div className="lg:col-span-6 space-y-6">
+            <DocumentUploadCard id="upload-requirements" />
+            <OrderTrackingCard id="track-order" />
           </div>
         </div>
       </section>
+
+      {/* Business Location Google Maps */}
+      <section id="business-location" className="scroll-mt-24 py-14 bg-[#EEF4FA] border-b border-[#CBD5E1]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl overflow-hidden border border-[#CBD5E1] bg-white shadow-lg">
+            <div className="px-6 py-4 bg-[#0B1B34] text-white flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 text-sm font-semibold">
+                <MapPin className="w-4 h-4 text-[#2DD4BF]" aria-hidden="true" />
+                <span>VST Colony, Road No. 5, Tarnaka, Habsiguda, Hyderabad</span>
+              </div>
+              <a
+                href={GOOGLE_MAPS_LINK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold transition-colors"
+              >
+                <span>Open in Google Maps</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+            <iframe
+              title="Record Writing 4YLL Location — VST Colony, Road No. 5, Tarnaka, Habsiguda, Hyderabad"
+              src={GOOGLE_MAPS_EMBED_URL}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-[360px] border-0"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Contact FAQs */}
+      <div id="contact-faq" className="scroll-mt-24">
+        <FaqSection />
+      </div>
     </>
   );
 }
